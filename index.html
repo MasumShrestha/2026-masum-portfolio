@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masum Shrestha — Portfolio 2026</title>
+<meta name="description" content="Masum Shrestha — Project Manager & QA Lead. Scroll to fly.">
+<meta name="theme-color" content="#0a0a0d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<!-- Calendly widget assets -->
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader-word">MASUM</div>
+  <div class="loader-pct" id="loaderPct">0%</div>
+</div>
+
+<!-- ============ WEBGL CANVAS (fixed background) ============ -->
+<div id="sceneRoot"><canvas id="scene"></canvas></div>
+
+<!-- ============ POST OVERLAYS ============ -->
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ FIXED CHROME ============ -->
+<div class="overlay">
+  <header class="chrome-header">
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <span>Masum Shrestha</span>
+    </div>
+    <div class="status">portfolio — 2026</div>
+  </header>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="section-nav">
+    <button class="section-label" id="sectionLabel">section <b id="sectionName">intro</b><i class="chev"></i></button>
+  </div>
+
+  <div class="hint" id="scrollHint">
+    <span>scroll to fly</span>
+    <div class="line"></div>
+  </div>
+
+  <nav class="quick-nav" id="quickNav">
+    <a href="#intro" data-target="intro">Intro</a>
+    <a href="#bio" data-target="bio">Bio</a>
+    <a href="#career" data-target="career">Career</a>
+    <a href="#skills" data-target="skills">Skills</a>
+    <a href="#projects" data-target="projects">Projects</a>
+    <a href="#missions" data-target="missions">Missions</a>
+    <a href="#contact" data-target="contact">Contact</a>
+  </nav>
+</div>
+
+<!-- ============ SCROLL CONTENT (drives the flight) ============ -->
+<main id="scrollTrack">
+
+  <section id="intro" class="panel panel-hero" data-section="intro">
+    <div class="panel-inner">
+      <p class="eyebrow">Product-minded Project Manager &amp; QA Lead</p>
+      <h1 class="hero-title">Masum<br>Shrestha</h1>
+      <p class="hero-role">Project Manager <span class="x">×</span> QA Lead</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary" data-target="contact">Start a project <span class="btn-arrow">→</span></a>
+        <a href="https://calendly.com/fpmasum7/30min" class="btn btn-ghost calendly-trigger" id="bookCallBtn">📅 Book a call</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="bio" class="panel panel-right" data-section="bio">
+    <div class="panel-inner">
+      <span class="panel-index">01</span>
+      <h2>Mission Brief</h2>
+      <p>
+        Results-driven Project Manager and QA Lead managing the full software development lifecycle
+        across e-commerce, publishing, and content-automation businesses. Fluent in client onboarding,
+        requirement gathering (PRD/BRD), sprint planning, budgeting, and cross-functional coordination —
+        with a growing focus on automated workflows, AI-assisted content pipelines, and internal
+        operations dashboards.
+      </p>
+      <div class="stat-row">
+        <div><b>3</b><span>Active engagements now</span></div>
+        <div><b>4</b><span>Shipped projects</span></div>
+        <div><b>4</b><span>Independent freelance projects</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="career" class="panel panel-left" data-section="career">
+    <div class="panel-inner wide">
+      <span class="panel-index">02</span>
+      <h2>Career Map</h2>
+      <p class="panel-sub">Overlapping engagements, not a straight ladder — currently juggling three at once.</p>
+
+      <div class="career-list">
+        <article class="career-item">
+          <div class="career-head">
+            <h3>QA Lead &amp; Project Manager</h3>
+            <span class="career-tag tag-fulltime-active">Full-time Employee · Active</span>
+          </div>
+          <span class="career-org">Wicked Web · May 2025 – Present</span>
+          <p>QA lead and PM, full-time, for a web agency delivering e-commerce, booking, and trip-management sites. Owns requirement gathering, client onboarding, in-sprint &amp; post-deployment QA, and authored the team's QA SOP. Delivered for agency clients including timbertrading.com, celestialaegroup.com, p2pgear.com, kimarutalent.com, turfspa.com, stitchrebellion.com &amp; javafactory.com.</p>
+        </article>
+
+        <article class="career-item">
+          <div class="career-head">
+            <h3>Freelance Automation &amp; Content Ops Manager</h3>
+            <span class="career-tag tag-freelance">Freelance · Active</span>
+          </div>
+          <span class="career-org">Yuanliterature Publishing House · Feb 2025 – Present</span>
+          <p>Automated novel-publishing workflows with Make.com (scraping, translation, scheduled posting), built an internal translation-pipeline dashboard, and set up AI-assisted content tooling.</p>
+        </article>
+
+        <article class="career-item">
+          <div class="career-head">
+            <h3>Project Manager &amp; QA</h3>
+            <span class="career-tag tag-parttime">Part-time · Active</span>
+          </div>
+          <span class="career-org">Bitfoundry Nepal · Jan 2026 – Present</span>
+          <p>Continues the same client portfolio carried over from Digital Mantras — requirement gathering, PM, and QA — in a part-time capacity.</p>
+        </article>
+
+        <article class="career-item career-item-past">
+          <div class="career-head">
+            <h3>Project Manager</h3>
+            <span class="career-tag tag-fulltime">Full-time → Part-time · Ended</span>
+          </div>
+          <span class="career-org">Digital Mantras · Dec 2023 – Dec 2025</span>
+          <p>Owned the full project lifecycle — backlog, sprint planning, financials, contracts, and client onboarding — before handing the same client portfolio to Bitfoundry.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="panel panel-right" data-section="skills">
+    <div class="panel-inner">
+      <span class="panel-index">03</span>
+      <h2>Skill Tree</h2>
+      <div class="skill-list">
+        <div class="skill-row" style="--w:95%"><span>Project Management &amp; Agile Execution</span><i></i></div>
+        <div class="skill-row" style="--w:90%"><span>Quality Assurance</span><i></i></div>
+        <div class="skill-row" style="--w:88%"><span>Workflow Automation &amp; AI Tooling</span><i></i></div>
+        <div class="skill-row" style="--w:90%"><span>Client Relations &amp; Account Management</span><i></i></div>
+        <div class="skill-row" style="--w:87%"><span>Requirement &amp; Contract Documentation</span><i></i></div>
+        <div class="skill-row" style="--w:85%"><span>Financial Planning &amp; Budgeting</span><i></i></div>
+        <div class="skill-row" style="--w:83%"><span>Process Optimization &amp; Risk Management</span><i></i></div>
+      </div>
+      <div class="tool-chips">
+        <span>Jira</span><span>Basecamp</span><span>ClickUp</span><span>Asana</span>
+        <span>Make.com</span><span>Cron</span><span>AI Tooling</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="panel panel-left" data-section="projects">
+    <div class="panel-inner wide">
+      <span class="panel-index">04</span>
+      <h2>Cleared Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <span class="project-tag">LMS / EdTech</span>
+          <h3>GoAcad</h3>
+          <p>LMS and education-aggregator platform — course-management features and cross-institution content comparison.</p>
+        </article>
+        <article class="project-card">
+          <span class="project-tag">Shopify / UX</span>
+          <h3>Bearyfine</h3>
+          <p>Animation-heavy Shopify storefront, optimizing the end-to-end customer experience.</p>
+        </article>
+        <article class="project-card">
+          <span class="project-tag">Logistics / GPS</span>
+          <h3>Himalayan Haulers</h3>
+          <p>Cross-functional truck rental platform — live GPS tracking, multi-stop route management.</p>
+        </article>
+        <article class="project-card">
+          <span class="project-tag">CRM / GIS</span>
+          <h3>MyBaliBricks</h3>
+          <p>Land-plot CRM — Bhumi API data on an interactive map with click-through detail popups.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="missions" class="panel panel-right" data-section="missions">
+    <div class="panel-inner wide">
+      <span class="panel-index">05</span>
+      <h2>Side Missions</h2>
+      <p class="panel-sub">Delivered as a full-time Wicked Web employee, plus independent freelance work on the side.</p>
+
+      <h3 class="mission-group-title">Wicked Web — Agency Clients</h3>
+      <div class="mission-grid">
+        <a href="https://timbertrading.com" target="_blank" rel="noopener">timbertrading.com<small>Wood products &amp; building materials</small></a>
+        <a href="https://celestialaegroup.com" target="_blank" rel="noopener">celestialaegroup.com<small>Talent management &amp; brand partnerships</small></a>
+        <a href="https://p2pgear.com" target="_blank" rel="noopener">p2pgear.com<small>Peer-to-peer outdoor gear rental</small></a>
+        <a href="https://kimarutalent.com" target="_blank" rel="noopener">kimarutalent.com<small>Executive recruitment (AI/gaming/tech)</small></a>
+        <a href="https://turfspa.com" target="_blank" rel="noopener">turfspa.com<small>Artificial grass cleaning &amp; maintenance</small></a>
+        <a href="https://stitchrebellion.com" target="_blank" rel="noopener">stitchrebellion.com<small>Custom embroidered headwear</small></a>
+        <a href="https://javafactory.com" target="_blank" rel="noopener">javafactory.com<small>Coffee roasting &amp; retail</small></a>
+      </div>
+
+      <h3 class="mission-group-title">Independent Freelance</h3>
+      <div class="mission-grid">
+        <a href="https://goacad.com" target="_blank" rel="noopener">goacad.com<small>LMS / education-aggregator — also a Cleared Project ↑</small></a>
+        <a href="https://zeldasecurity.com" target="_blank" rel="noopener">zeldasecurity.com<small>Freelance PM/QA engagement</small></a>
+        <a href="https://karmacoffee.com.np" target="_blank" rel="noopener">karmacoffee.com.np<small>Freelance PM/QA engagement</small></a>
+        <a href="https://onetruevalue.nl" target="_blank" rel="noopener">onetruevalue.nl<small>Freelance PM/QA engagement</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="panel panel-hero panel-final" data-section="contact">
+    <div class="panel-inner">
+      <span class="panel-index">06</span>
+      <h2 class="contact-title">Say hello</h2>
+      <p class="panel-sub">Got a project, a role, or just a question?</p>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <label>Name<input type="text" name="name" required placeholder="Your name"></label>
+          <label>Email<input type="email" name="email" required placeholder="you@example.com"></label>
+        </div>
+        <label>Message<textarea name="message" rows="4" required placeholder="What are we building?"></textarea></label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send message <span class="btn-arrow">→</span></button>
+          <a href="https://calendly.com/fpmasum7/30min" class="btn btn-ghost calendly-trigger" id="bookCallBtn2">📅 Book a call</a>
+        </div>
+        <p class="form-note" id="formNote"></p>
+      </form>
+
+      <div class="contact-meta">
+        <a href="mailto:fpmasum7@gmail.com">fpmasum7@gmail.com</a>
+        <a href="tel:+9779840302341">+977 9840302341</a>
+        <span>Lubhoo, Lalitpur, Nepal</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="scroll-spacer" aria-hidden="true"></div>
+</main>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
