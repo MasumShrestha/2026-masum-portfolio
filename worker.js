@@ -1,4 +1,4 @@
-// Tiny server-side handler so the Web3Forms access key never touches the
+// Tiny server-side handler so the Resend API key never touches the
 // browser or the (public) repo. Everything except /api/contact falls
 // straight through to the static site.
 export default {
@@ -29,28 +29,36 @@ async function handleContact(request, env) {
     return json({ success: false, message: "Missing required fields." }, 400);
   }
 
-  if (!env.WEB3FORMS_ACCESS_KEY) {
+  if (!env.RESEND_API_KEY) {
     return json({ success: false, message: "Form is not configured yet." }, 500);
   }
 
-  const payload = {
-    access_key: env.WEB3FORMS_ACCESS_KEY,
-    subject: `Portfolio contact from ${name}`,
-    from_name: name,
-    name,
-    email,
-    message,
-    to: "fpmasum7@gmail.com"
-  };
+  const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
 
-  const upstream = await fetch("https://api.web3forms.com/submit", {
+  const upstream = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(payload)
+    headers: {
+      "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      from: "Portfolio Contact <onboarding@resend.dev>",
+      to: "fpmasum7@gmail.com",
+      reply_to: email,
+      subject: `Portfolio contact from ${name}`,
+      html: `<p><strong>Name:</strong> ${escapeHtml(name)}</p>
+             <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+             <p><strong>Message:</strong><br>${escapeHtml(message).replace(/\n/g, "<br>")}</p>`
+    })
   });
 
   const data = await upstream.json();
-  return json(data, upstream.status);
+  if (!upstream.ok) {
+    return json({ success: false, message: data.message || "Send failed" }, upstream.status);
+  }
+  return json({ success: true }, 200);
 }
 
 function json(data, status) {
