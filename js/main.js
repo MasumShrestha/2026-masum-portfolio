@@ -182,7 +182,7 @@ updateProgressBar();
 
 /* ---------------- SECTION LABEL + QUICK NAV ---------------- */
 const sectionName = document.getElementById("sectionName");
-const quickNavLinks = document.querySelectorAll(".quick-nav a");
+const navLinks = document.querySelectorAll(".quick-nav a, .section-dropdown a");
 const sections = document.querySelectorAll(".panel[data-section]");
 
 const sectionObserver = new IntersectionObserver((entries) => {
@@ -190,11 +190,30 @@ const sectionObserver = new IntersectionObserver((entries) => {
     if (entry.isIntersecting) {
       const id = entry.target.dataset.section;
       sectionName.textContent = id;
-      quickNavLinks.forEach(l => l.classList.toggle("active", l.dataset.target === id));
+      navLinks.forEach(l => l.classList.toggle("active", l.dataset.target === id));
     }
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
 sections.forEach(s => sectionObserver.observe(s));
+
+/* ---------------- SECTION DROPDOWN (mobile + desktop nav menu) ---------------- */
+const sectionLabel = document.getElementById("sectionLabel");
+const sectionDropdown = document.getElementById("sectionDropdown");
+
+function closeSectionDropdown() {
+  sectionDropdown.classList.remove("open");
+  sectionLabel.setAttribute("aria-expanded", "false");
+}
+sectionLabel.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const isOpen = sectionDropdown.classList.toggle("open");
+  sectionLabel.setAttribute("aria-expanded", isOpen ? "true" : "false");
+});
+sectionDropdown.querySelectorAll("a").forEach(a => a.addEventListener("click", closeSectionDropdown));
+document.addEventListener("click", (e) => {
+  if (!sectionDropdown.contains(e.target) && e.target !== sectionLabel) closeSectionDropdown();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSectionDropdown(); });
 
 /* ---------------- PANEL REVEAL ---------------- */
 const revealObserver = new IntersectionObserver((entries) => {
