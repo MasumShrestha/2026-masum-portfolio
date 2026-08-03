@@ -229,11 +229,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 
-/* ---------------- CONTACT FORM (sends directly via Web3Forms) ---------------- */
-// Get a free access key at https://web3forms.com (just enter fpmasum7@gmail.com, no signup)
-// and paste it below. Until it's set, the form falls back to opening an email draft.
-const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
-
+/* ---------------- CONTACT FORM (sends via our own /api/contact) ---------------- */
+// The Web3Forms key lives server-side only (Cloudflare Worker secret) —
+// never in this file, never in the repo. See worker.js.
 const contactForm = document.getElementById("contactForm");
 const formNote = document.getElementById("formNote");
 const formSubmitBtn = contactForm.querySelector('button[type="submit"]');
@@ -252,29 +250,16 @@ contactForm.addEventListener("submit", async (e) => {
     formNote.textContent = "Opening your email client...";
   };
 
-  if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY") {
-    mailtoFallback();
-    return;
-  }
-
   formSubmitBtn.disabled = true;
   formNote.textContent = "Sending...";
   try {
-    const res = await fetch("https://api.web3forms.com/submit", {
+    const res = await fetch("/api/contact", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `Portfolio contact from ${name}`,
-        from_name: name,
-        name,
-        email,
-        message,
-        to: "fpmasum7@gmail.com"
-      })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, message })
     });
     const result = await res.json();
-    if (result.success) {
+    if (res.ok && result.success) {
       formNote.textContent = "Message sent — thanks! I'll get back to you soon.";
       contactForm.reset();
     } else {
