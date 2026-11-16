@@ -1,0 +1,13 @@
+.git
+.git/**
+.wrangler
+.wrangler/**
+.gitignore
+.assetsignore
+node_modules
+node_modules/**
+*.zip
+worker.js
+wrangler.jsonc
+.playwright-mcp
+.playwright-mcp/**

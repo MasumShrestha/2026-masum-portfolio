@@ -1,266 +1,781 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="vibrant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Masum Shrestha — Portfolio 2026</title>
-<meta name="description" content="Masum Shrestha — Project Manager & QA Lead. Scroll to fly.">
-<meta name="theme-color" content="#0a0a0d">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masum Shrestha — Project Manager (PM) &amp; QA Lead in Nepal</title>
+<meta name="description" content="Masum Shrestha is a project manager (PM) and quality assurance (QA) lead in Lalitpur, Nepal. Clear specs, on-time sprints and bugs caught before launch, across 50+ client platforms.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://masumshrestha.com.np/">
+<meta name="author" content="Masum Shrestha">
+<meta name="theme-color" content="#F6F3EC">
+<!-- Link previews (LinkedIn, WhatsApp, Slack, X) -->
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Masum Shrestha">
+<meta property="og:url" content="https://masumshrestha.com.np/">
+<meta property="og:title" content="Masum Shrestha — Project Manager &amp; QA Lead">
+<meta property="og:description" content="Clear specs, on-time sprints and bugs caught before launch, across 50+ client platforms. Based in Lalitpur, Nepal.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://masumshrestha.com.np/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Masum Shrestha, Project Manager and QA Lead, Lalitpur, Nepal">
+<meta property="profile:first_name" content="Masum">
+<meta property="profile:last_name" content="Shrestha">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Masum Shrestha — Project Manager &amp; QA Lead">
+<meta name="twitter:description" content="Clear specs, on-time sprints and bugs caught before launch, across 50+ client platforms.">
+<meta name="twitter:image" content="https://masumshrestha.com.np/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://masumshrestha.com.np/#website",
+      "url": "https://masumshrestha.com.np/",
+      "name": "Masum Shrestha",
+      "alternateName": ["Masum Shrestha — Project Manager & QA Lead", "masumshrestha.com.np"],
+      "publisher": { "@id": "https://masumshrestha.com.np/#person" }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://masumshrestha.com.np/#profile",
+      "url": "https://masumshrestha.com.np/",
+      "name": "Masum Shrestha — Project Manager (PM) & QA Lead in Nepal",
+      "isPartOf": { "@id": "https://masumshrestha.com.np/#website" },
+      "mainEntity": { "@id": "https://masumshrestha.com.np/#person" },
+      "dateModified": "2026-10-15"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://masumshrestha.com.np/#person",
+      "name": "Masum Shrestha",
+      "givenName": "Masum",
+      "familyName": "Shrestha",
+      "alternateName": "Masum",
+      "url": "https://masumshrestha.com.np/",
+      "image": "https://masumshrestha.com.np/og-image.jpg",
+      "jobTitle": "Project Manager & QA Lead",
+      "hasOccupation": [
+        { "@type": "Occupation", "name": "Project Manager", "alternateName": ["PM", "Technical Project Manager"], "occupationLocation": { "@type": "City", "name": "Lalitpur, Nepal" } },
+        { "@type": "Occupation", "name": "Quality Assurance Lead", "alternateName": ["QA Lead", "QA Engineer", "Software Tester"], "occupationLocation": { "@type": "City", "name": "Lalitpur, Nepal" } }
+      ],
+      "worksFor": [
+        { "@type": "Organization", "name": "Wicked Web" },
+        { "@type": "Organization", "name": "Bitfoundry Nepal" }
+      ],
+      "email": "mailto:fpmasum7@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Lalitpur", "addressRegion": "Bagmati", "addressCountry": "NP" },
+      "nationality": { "@type": "Country", "name": "Nepal" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "St. Xavier's College, Maitighar" },
+      "knowsAbout": ["Project management", "Quality assurance", "Software testing", "QA automation", "Agile and Scrum delivery", "Sprint planning", "PRD and BRD writing", "Accessibility testing", "Workflow automation", "AI-assisted development"],
+      "knowsLanguage": ["English", "Nepali", "Hindi"],
+      "sameAs": ["https://www.linkedin.com/in/masum-shrestha-1bab25232/", "https://github.com/MasumShrestha"]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+  // Collect runtime errors from the very first moment so the on-page QA run can report them.
+  window.__qaErrors = [];
+  addEventListener('error', function (e) { window.__qaErrors.push(e.message || 'resource error'); }, true);
+  document.documentElement.classList.add('js');
+  // Apply the saved colour theme before first paint, so there's no flash.
+  // Vibrant is the default; switch to Paper only if this visitor chose it before.
+  try { if (localStorage.getItem('theme') === 'paper') document.documentElement.removeAttribute('data-theme'); } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<!-- Calendly widget assets -->
-<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 </head>
 <body>
 
-<!-- ============ LOADER ============ -->
-<div class="loader" id="loader">
-  <div class="loader-word">MASUM</div>
-  <div class="loader-pct" id="loaderPct">0%</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ TOP BAR ============ -->
+<header class="bar" id="bar">
+  <a class="bar__mark" href="#top" aria-label="Back to top">
+    <svg class="bar__logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><text x="32" y="44.5" text-anchor="middle">MS</text></svg>
+    <span>Masum Shrestha</span>
+  </a>
+  <nav class="bar__nav" id="barNav" aria-label="Sections">
+    <a href="#method"><i>01</i>Method</a>
+    <a href="#log"><i>02</i>Release log</a>
+    <a href="#shipped"><i>03</i>Shipped</a>
+    <a href="#workshop"><i>04</i>Workshop</a>
+    <a href="#contact"><i>05</i>Contact</a>
+    <div class="bar__nav-foot">
+      <a class="bar__nav-mail" href="mailto:fpmasum7@gmail.com">fpmasum7@gmail.com</a>
+      <div class="bar__nav-actions">
+        <a class="bar__nav-cta" href="https://calendly.com/fpmasum7/30min" target="_blank" rel="noopener">Book a 30-min call ↗</a>
+        <a class="bar__nav-cv" href="Masum-Shrestha-Resume.pdf" download>Résumé ↓</a>
+      </div>
+    </div>
+  </nav>
+  <div class="bar__meta">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Vibrant</span></button>
+    <span class="bar__clock" id="clock" aria-label="Local time in Nepal">Nepal --:--</span>
+    <button class="bar__burger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="barNav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero__rule">
+    <span>Project Manager &amp; QA Lead</span>
+  </div>
+
+  <h1 class="name" aria-label="Masum Shrestha">
+    <span class="name__row name__row--hi">
+      <span class="name__hi" aria-hidden="true">Hey, it's me</span>
+    </span>
+    <span class="name__row name__row--name">
+      <span class="mask"><span class="name__line"><span class="name__word" id="nameFirst">Masum</span> <span class="name__word" id="nameLast">Shrestha</span></span></span>
+    </span>
+  </h1>
+  <p class="hero__tag">
+    <span><span class="hero__tag-x">From </span>discovery</span>
+    <span class="hero__track" aria-hidden="true"><i></i></span>
+    <span><span class="hero__tag-x">to </span>verified release</span>
+    <b class="hero__check" aria-hidden="true">✓</b>
+  </p>
+
+  <div class="hero__grid">
+    <div class="hero__lede">
+      <p class="lede">Project manager and quality assurance (QA) lead. I run software projects and test what they ship. Clear specs, on-time sprints, bugs caught before launch.</p>
+      <div class="cta">
+        <a class="btn btn--ink" href="#log">Release log <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="https://calendly.com/fpmasum7/30min" target="_blank" rel="noopener">Book a call <span class="btn__meta">30 min</span></a>
+      </div>
+    </div>
+
+    <!-- Live QA run: real checks against this page, computed in the visitor's browser -->
+    <aside class="qa" aria-labelledby="qaTitle">
+      <div class="qa__head">
+        <span class="qa__live"><b class="dot dot--signal"></b>Live</span>
+        <span id="qaTitle">This page is under test</span>
+        <span class="qa__id" id="qaId">run #----</span>
+      </div>
+      <ol class="qa__list" id="qaList" aria-live="polite"></ol>
+      <div class="qa__foot">
+        <span id="qaSummary">Waiting for the page to load…</span>
+        <button class="qa__rerun" id="qaRerun" type="button" disabled>Run again</button>
+      </div>
+      <p class="qa__note">These checks are real. Your browser runs them on this page each time it loads.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ STATUS RIBBON ============ -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon__track">
+    <div class="ribbon__seq">
+      <span><b class="dot dot--signal"></b>Sprint 24 — in review</span>
+      <span>Blockers: 0</span>
+      <span>AI pair: Claude Code</span>
+      <span>Change requests: 1 pending</span>
+      <span>Acceptance criteria: 100% covered</span>
+      <span>Deploy: Fri 17:00 NPT</span>
+      <span>Rollbacks: 0</span>
+      <span>Status: <b>green</b></span>
+    </div>
+    <div class="ribbon__seq">
+      <span><b class="dot dot--signal"></b>Sprint 24 — in review</span>
+      <span>Blockers: 0</span>
+      <span>AI pair: Claude Code</span>
+      <span>Change requests: 1 pending</span>
+      <span>Acceptance criteria: 100% covered</span>
+      <span>Deploy: Fri 17:00 NPT</span>
+      <span>Rollbacks: 0</span>
+      <span>Status: <b>green</b></span>
+    </div>
+  </div>
 </div>
 
-<!-- ============ WEBGL CANVAS (fixed background) ============ -->
-<div id="sceneRoot"><canvas id="scene"></canvas></div>
+<!-- ============ STATEMENT ============ -->
+<section class="statement" aria-label="Summary">
+  <div class="statement__inner">
+    <figure class="portrait">
+      <!-- Swap for a photo later: <img src="img/masum.jpg" alt="Masum Shrestha"> -->
+      <svg class="art" viewBox="0 0 400 500" aria-hidden="true">
+        <g fill="none" stroke="#0E0E0C" stroke-width="1.5">
+          <path d="M20 44V20h24M356 20h24v24M380 456v24h-24M44 480H20v-24"/>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#0E0E0C">
+          <text x="40" y="62">ID — MS/001</text>
+          <text x="360" y="62" text-anchor="end" fill="#6A6862">PM · QA LEAD</text>
+        </g>
+        <text x="200" y="296" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="212" letter-spacing="-10" fill="#0E0E0C">MS</text>
+        <line x1="40" y1="326" x2="360" y2="326" stroke="#0E0E0C"/>
+        <g font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1.2" fill="#2B2A27">
+          <text x="40" y="350">27.67°N 85.32°E</text>
+          <text x="360" y="350" text-anchor="end">LALITPUR, NP</text>
+        </g>
+        <text x="40" y="378" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="500" letter-spacing="1.8" fill="#0E0E0C">MASUM SHRESTHA</text>
+        <g fill="#0E0E0C"><rect x="232" y="404" width="3" height="36"/><rect x="237" y="404" width="1" height="36"/><rect x="240" y="404" width="2" height="36"/><rect x="244" y="404" width="1" height="36"/><rect x="247" y="404" width="4" height="36"/><rect x="253" y="404" width="1" height="36"/><rect x="256" y="404" width="1" height="36"/><rect x="259" y="404" width="3" height="36"/><rect x="264" y="404" width="2" height="36"/><rect x="268" y="404" width="1" height="36"/><rect x="271" y="404" width="3" height="36"/><rect x="276" y="404" width="1" height="36"/><rect x="279" y="404" width="2" height="36"/><rect x="283" y="404" width="4" height="36"/><rect x="289" y="404" width="1" height="36"/><rect x="292" y="404" width="2" height="36"/><rect x="296" y="404" width="1" height="36"/><rect x="299" y="404" width="3" height="36"/><rect x="304" y="404" width="1" height="36"/><rect x="307" y="404" width="2" height="36"/><rect x="311" y="404" width="1" height="36"/><rect x="314" y="404" width="4" height="36"/><rect x="320" y="404" width="2" height="36"/><rect x="324" y="404" width="1" height="36"/><rect x="327" y="404" width="3" height="36"/><rect x="332" y="404" width="1" height="36"/><rect x="335" y="404" width="2" height="36"/></g>
+        <text x="232" y="456" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="2" fill="#6A6862">0 2 6 1 0 2 4 · QA</text>
+        <g transform="rotate(-8 98 424)">
+          <rect x="44" y="407" width="108" height="34" fill="#EEEBE3" stroke="#17834A" stroke-width="2"/>
+          <text x="98" y="429" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" letter-spacing="2.5" fill="#17834A">VERIFIED</text>
+        </g>
+        <rect class="art__scan" x="20" y="20" width="360" height="2" fill="#FF4A1C"/>
+      </svg>
+    </figure>
+    <p class="statement__text" id="statementText">I turn vague requests into specs, sprints and software that holds up on launch day. AI helps build; I spec it and test it.</p>
+  </div>
 
-<!-- ============ POST OVERLAYS ============ -->
-<div class="vignette" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+  <dl class="figures">
+    <div><dt>50+</dt><dd>client platforms delivered as PM or QA</dd></div>
+    <div><dt>04</dt><dd>engagements at once, none dropped</dd></div>
+    <div><dt>60+</dt><dd>projects across PM, QA and automation</dd></div>
+    <div><dt>09</dt><dd>side products built with AI</dd></div>
+  </dl>
+</section>
 
-<!-- ============ FIXED CHROME ============ -->
-<div class="overlay">
-  <header class="chrome-header">
-    <div class="brand">
-      <span class="brand-mark">✦</span>
-      <span class="brand-name">Masum Shrestha</span>
-    </div>
+<!-- ============ 01 METHOD ============ -->
+<section class="section" id="method">
+  <header class="section__head">
+    <span class="section__no">01</span>
+    <h2>Method</h2>
+    <p class="section__kicker">Five stages. Each one produces something you can see.</p>
   </header>
 
-  <div class="progress-track" aria-hidden="true">
-    <div class="progress-fill" id="progressFill"></div>
+  <ol class="pipeline">
+    <li class="stage">
+      <span class="stage__no">01</span>
+      <h3>Discover</h3>
+      <p>Find out what the client actually needs, not just what they asked for.</p>
+      <dl class="stage__spec">
+        <div><dt>Output</dt><dd>Meeting notes, scope draft</dd></div>
+        <div><dt>Done when</dt><dd>The problem fits in one sentence</dd></div>
+      </dl>
+    </li>
+    <li class="stage">
+      <span class="stage__no">02</span>
+      <h3>Specify</h3>
+      <p>PRDs, BRDs, contracts and scope. One signed version before any code.</p>
+      <dl class="stage__spec">
+        <div><dt>Output</dt><dd>PRD / BRD, contract</dd></div>
+        <div><dt>Done when</dt><dd>One version, signed by everyone</dd></div>
+      </dl>
+    </li>
+    <li class="stage">
+      <span class="stage__no">03</span>
+      <h3>Plan</h3>
+      <p>Backlog, sprints, budget and invoices. Every risk logged with a fix.</p>
+      <dl class="stage__spec">
+        <div><dt>Output</dt><dd>Backlog, sprint board, budget</dd></div>
+        <div><dt>Done when</dt><dd>Every risk has an owner</dd></div>
+      </dl>
+    </li>
+    <li class="stage">
+      <span class="stage__no">04</span>
+      <h3>Ship</h3>
+      <p>Devs, QA and content on one board. The client hears from me weekly.</p>
+      <dl class="stage__spec">
+        <div><dt>Output</dt><dd>Increments, weekly status reports</dd></div>
+        <div><dt>Done when</dt><dd>No surprises on the status call</dd></div>
+      </dl>
+    </li>
+    <li class="stage stage--verify">
+      <span class="stage__no">05</span>
+      <h3>Verify</h3>
+      <p>QA in-sprint and after deploy, against a written SOP.</p>
+      <dl class="stage__spec">
+        <div><dt>Output</dt><dd>Test plan, client sign-off</dd></div>
+        <div><dt>Done when</dt><dd>It passes the written SOP</dd></div>
+      </dl>
+    </li>
+  </ol>
+
+  <div class="rules">
+    <p class="rules__head"><span>House rules</span><span>Apply to every project · no exceptions</span></p>
+    <ol class="rules__list">
+      <li><span class="rules__no">R.01</span><h3>No code before sign-off</h3><p>One signed scope. Then we build.</p></li>
+      <li><span class="rules__no">R.02</span><h3>No “done” without a test</h3><p>If it hasn't been tested, it's still in progress.</p></li>
+      <li><span class="rules__no">R.03</span><h3>AI drafts, a human verifies</h3><p>AI speeds it up. A person decides what ships.</p></li>
+      <li><span class="rules__no">R.04</span><h3>Written beats remembered</h3><p>Decisions live in the doc, not in memory.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 02 RELEASE LOG ============ -->
+<section class="section" id="log">
+  <header class="section__head">
+    <span class="section__no">02</span>
+    <h2>Release log</h2>
+    <p class="section__kicker">Overlapping roles since 2025. Solid = full-time, hatched = part-time or contract.</p>
+  </header>
+
+  <div class="gantt" id="gantt" role="img" aria-label="Timeline of roles from December 2023 to today. Digital Mantras December 2023 to December 2025; Yuanliterature February 2025 to October 2026; Wicked Web from May 2025; Bitfoundry Nepal from January 2026.">
+    <div class="gantt__axis" id="ganttAxis"></div>
+    <div class="gantt__lanes" id="ganttLanes"></div>
   </div>
 
-  <div class="section-nav">
-    <button class="section-label" id="sectionLabel" aria-expanded="false" aria-haspopup="true">section <b id="sectionName">intro</b><i class="chev"></i></button>
-    <nav class="section-dropdown" id="sectionDropdown">
-      <a href="#intro" data-target="intro">Intro</a>
-      <a href="#bio" data-target="bio">Bio</a>
-      <a href="#career" data-target="career">Career</a>
-      <a href="#skills" data-target="skills">Skills</a>
-      <a href="#projects" data-target="projects">Projects</a>
-      <a href="#missions" data-target="missions">Missions</a>
-      <a href="#contact" data-target="contact">Contact</a>
-    </nav>
+  <div class="log">
+    <details class="entry" open>
+      <summary>
+        <span class="entry__ver">v5.0</span>
+        <span class="entry__date">2026.01 — now</span>
+        <span class="entry__role">Project Manager &amp; QA</span>
+        <span class="entry__org">Bitfoundry Nepal · Part-time</span>
+        <span class="entry__toggle" aria-hidden="true"></span>
+      </summary>
+      <ul>
+        <li>Client calls, PRDs/BRDs, project management and QA.</li>
+      </ul>
+      <div class="notes">
+        <p class="notes__head"><span>Release notes</span><span>v5.0</span></p>
+        <p class="notes__row"><span class="chg chg--add">Added</span>Client calls and requirements (PRDs/BRDs)</p>
+        <p class="notes__row"><span class="chg chg--add">Added</span>Project management and QA</p>
+        <p class="notes__row"><span class="chg">Changed</span>Status shared before the client has to ask</p>
+      </div>
+    </details>
+
+    <details class="entry">
+      <summary>
+        <span class="entry__ver">v4.0</span>
+        <span class="entry__date">2025.05 — now</span>
+        <span class="entry__role">QA Lead &amp; Project Manager</span>
+        <span class="entry__org">Wicked Web · Full-time</span>
+        <span class="entry__toggle" aria-hidden="true"></span>
+      </summary>
+      <ul>
+        <li>QA lead and PM for e-commerce, booking and travel sites on WordPress and Shopify.</li>
+        <li>Requirements, client docs, onboarding and account calls.</li>
+        <li>Assign work across devs and QA; track every project to delivery.</li>
+        <li>Turn client asks into dev tickets, and dev constraints back into plain English.</li>
+        <li>Wrote the team's <b>QA SOP</b>, now used on every release.</li>
+        <li>Clients: timbertrading, celestialaegroup, p2pgear, kimarutalent, turfspa, stitchrebellion, javafactory.</li>
+      </ul>
+      <div class="notes">
+        <p class="notes__head"><span>Release notes</span><span>v4.0</span></p>
+        <p class="notes__row"><span class="chg chg--add">Added</span>QA SOP, used on every release</p>
+        <p class="notes__row"><span class="chg chg--add">Added</span>Signed requirements before any build</p>
+        <p class="notes__row"><span class="chg">Changed</span>Client calls on a fixed cadence</p>
+      </div>
+    </details>
+
+    <details class="entry">
+      <summary>
+        <span class="entry__ver">v3.0</span>
+        <span class="entry__date">2025.02 — 2026.10</span>
+        <span class="entry__role">Automation &amp; Content Ops Manager</span>
+        <span class="entry__org">Yuanliterature Publishing · Contract</span>
+        <span class="entry__toggle" aria-hidden="true"></span>
+      </summary>
+      <ul>
+        <li>Automated novel publishing in Make.com: scrape, translate, post on schedule.</li>
+        <li>Built a dashboard to run translation by novel, section or chapter.</li>
+        <li>Cron jobs for Yuan and Yong Library that trigger the pipeline on new chapters.</li>
+        <li>Tooling: Claude Code, DeepSeek, n8n and Make.com.</li>
+        <li>AI blog pipeline, AI promo videos, site operations and SEO.</li>
+        <li>Explained each pipeline change to the publisher in plain terms.</li>
+      </ul>
+      <div class="notes">
+        <p class="notes__head"><span>Release notes</span><span>v3.0</span></p>
+        <p class="notes__row"><span class="chg chg--add">Added</span>Scrape → translate → publish, unattended</p>
+        <p class="notes__row"><span class="chg chg--add">Added</span>LLM translation through multiple LLMs: DeepSeek, Anthropic and OpenAI</p>
+        <p class="notes__row"><span class="chg chg--del">Removed</span>Manual copy-paste, permanently</p>
+      </div>
+    </details>
+
+    <details class="entry">
+      <summary>
+        <span class="entry__ver">v2.0</span>
+        <span class="entry__date">2023.12 — 2025.12</span>
+        <span class="entry__role">Project Manager</span>
+        <span class="entry__org">Digital Mantras · Kathmandu</span>
+        <span class="entry__toggle" aria-hidden="true"></span>
+      </summary>
+      <ul>
+        <li>Full lifecycle: backlog, sprints, delivery. Full-time to April 2025, then part-time.</li>
+        <li>Proforma invoices, budgets and financial reports.</li>
+        <li>Onboarding, discovery, contracts and scopes.</li>
+        <li>Agile delivery in Basecamp and Asana.</li>
+      </ul>
+      <div class="notes">
+        <p class="notes__head"><span>Release notes</span><span>v2.0</span></p>
+        <p class="notes__row"><span class="chg chg--add">Added</span>Budget tracking on every account</p>
+        <p class="notes__row"><span class="chg chg--add">Added</span>Discovery → contract → scope, in that order</p>
+        <p class="notes__row"><span class="chg">Changed</span>Scope changes agreed in writing, not in passing</p>
+      </div>
+    </details>
+
+    <details class="entry entry--fork">
+      <summary>
+        <span class="entry__ver">fork</span>
+        <span class="entry__date">alongside all roles</span>
+        <span class="entry__role">Freelance Project Manager &amp; QA Lead</span>
+        <span class="entry__org">Independent · direct clients</span>
+        <span class="entry__toggle" aria-hidden="true"></span>
+      </summary>
+      <ul>
+        <li>Independent PM and QA lead, alongside my main roles.</li>
+        <li>Discovery to sign-off, directly with the client.</li>
+        <li>Clients: goacad, karmacoffee, zeldasecurity, onetruevalue, rsca.</li>
+      </ul>
+      <div class="notes">
+        <p class="notes__head"><span>Release notes</span><span>parallel branch</span></p>
+        <p class="notes__row"><span class="chg chg--add">Added</span>Direct client relationships, end to end</p>
+        <p class="notes__row"><span class="chg">Kept</span>Same QA SOP on every release</p>
+        <p class="notes__row"><span class="chg">Kept</span>One point of contact, first call to handover</p>
+      </div>
+    </details>
+
+    <details class="entry entry--edu">
+      <summary>
+        <span class="entry__ver">v1.0</span>
+        <span class="entry__date">2019 — 2024</span>
+        <span class="entry__role">Bachelor of Information Management</span>
+        <span class="entry__org">St. Xavier's College · CGPA 3.5</span>
+        <span class="entry__toggle" aria-hidden="true"></span>
+      </summary>
+      <ul>
+        <li>BIM at St. Xavier's College, Maitighar, Kathmandu.</li>
+        <li>Before: +2 Science, Omega International College (3.3); SEE, West Wing Secondary (3.65).</li>
+      </ul>
+      <div class="notes">
+        <p class="notes__head"><span>Release notes</span><span>v1.0</span></p>
+        <p class="notes__row"><span class="chg chg--add">Added</span>The habit of writing it down first</p>
+      </div>
+    </details>
   </div>
 
-  <div class="hint" id="scrollHint">
-    <span>scroll to fly</span>
-    <div class="line"></div>
+  <div class="issues">
+    <div class="issues__head">
+      <h3>Known issues</h3>
+      <span>Filed against me, not the software</span>
+    </div>
+    <div class="tickets">
+      <article class="ticket">
+        <p class="ticket__top"><span>KI-01</span><span class="sev sev--minor">minor</span></p>
+        <h4>Asks about your users before quoting a price</h4>
+        <dl class="ticket__ea"><div><dt>Expected</dt><dd>A number on the first call</dd></div><div><dt>Actual</dt><dd>“Who is this for, and what do they do first?”</dd></div></dl>
+        <p class="ticket__res">Working as intended</p>
+      </article>
+      <article class="ticket">
+        <p class="ticket__top"><span>KI-02</span><span class="sev sev--major">major</span></p>
+        <h4>Won't call it done because it looks finished</h4>
+        <dl class="ticket__ea"><div><dt>Expected</dt><dd>“Looks good, ship it.”</dd></div><div><dt>Actual</dt><dd>“Show me the test.”</dd></div></dl>
+        <p class="ticket__res ticket__res--wont">Won't fix</p>
+      </article>
+      <article class="ticket">
+        <p class="ticket__top"><span>KI-03</span><span class="sev">cosmetic</span></p>
+        <h4>Says “verified” more than most people</h4>
+        <dl class="ticket__ea"><div><dt>Expected</dt><dd>Normal vocabulary</dd></div><div><dt>Actual</dt><dd>“Verified”, “signed off”, “per the SOP”</dd></div></dl>
+        <p class="ticket__res">No fix planned</p>
+      </article>
+      <article class="ticket">
+        <p class="ticket__top"><span>KI-04</span><span class="sev">info</span></p>
+        <h4>Reads AI output line by line</h4>
+        <dl class="ticket__ea"><div><dt>Expected</dt><dd>Generate, paste, ship</dd></div><div><dt>Actual</dt><dd>Every AI-written line is reviewed and tested</dd></div></dl>
+        <p class="ticket__res">By design</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 SHIPPED ============ -->
+<section class="section" id="shipped">
+  <header class="section__head">
+    <span class="section__no">03</span>
+    <h2>Shipped</h2>
+    <p class="section__kicker">Platforms I delivered as PM or QA lead. The four most complex first.</p>
+  </header>
+
+  <div class="features">
+    <article class="feature">
+      <div class="feature__shot">
+        <svg class="art" viewBox="0 0 320 178" aria-hidden="true">
+          <rect x="18" y="14" width="124" height="150" fill="#EEEBE3" stroke="rgba(14,14,12,.22)"/><rect x="18" y="14" width="124" height="20" fill="#0E0E0C"/><rect x="28" y="48" width="36" height="5" fill="rgba(14,14,12,.25)"/><rect class="art__bar" style="animation-delay:0.00s" x="28" y="57" width="92" height="6" fill="#0E0E0C"/><rect x="28" y="75" width="36" height="5" fill="rgba(14,14,12,.25)"/><rect class="art__bar" style="animation-delay:0.15s" x="28" y="84" width="70" height="6" fill="#0E0E0C"/><rect x="28" y="102" width="36" height="5" fill="rgba(14,14,12,.25)"/><rect class="art__bar" style="animation-delay:0.30s" x="28" y="111" width="100" height="6" fill="#FF4A1C"/><rect x="28" y="129" width="36" height="5" fill="rgba(14,14,12,.25)"/><rect class="art__bar" style="animation-delay:0.45s" x="28" y="138" width="56" height="6" fill="#0E0E0C"/><rect x="178" y="14" width="124" height="150" fill="#EEEBE3" stroke="rgba(14,14,12,.22)"/><rect x="178" y="14" width="124" height="20" fill="#0E0E0C"/><rect x="188" y="48" width="36" height="5" fill="rgba(14,14,12,.25)"/><rect class="art__bar" style="animation-delay:0.00s" x="188" y="57" width="78" height="6" fill="#0E0E0C"/><rect x="188" y="75" width="36" height="5" fill="rgba(14,14,12,.25)"/><rect class="art__bar" style="animation-delay:0.15s" x="188" y="84" width="96" height="6" fill="#0E0E0C"/><rect x="188" y="102" width="36" height="5" fill="rgba(14,14,12,.25)"/><rect class="art__bar" style="animation-delay:0.30s" x="188" y="111" width="40" height="6" fill="#FF4A1C"/><rect x="188" y="129" width="36" height="5" fill="rgba(14,14,12,.25)"/><rect class="art__bar" style="animation-delay:0.45s" x="188" y="138" width="88" height="6" fill="#0E0E0C"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.4" fill="#EEEBE3"><text x="28" y="27">COURSE · UNI A</text><text x="188" y="27">COURSE · UNI B</text></g>
+          <circle cx="160" cy="89" r="13" fill="#FF4A1C"/>
+          <text x="160" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="500" fill="#0E0E0C">VS</text>
+        </svg>
+      </div>
+      <span class="feature__tag">LMS · Aggregator · Freelance</span>
+      <h3>GoAcad</h3>
+      <p>An LMS that compares courses across institutions. Managed from spec to release.</p>
+      <a class="feature__link" href="https://goacad.com" target="_blank" rel="noopener">goacad.com ↗</a>
+    </article>
+    <article class="feature">
+      <div class="feature__shot">
+        <svg class="art" viewBox="0 0 320 178" aria-hidden="true">
+          <path d="M0 30H320M0 70H320M0 110H320M0 150H320M40 0V178M100 0V178M160 0V178M220 0V178M280 0V178" stroke="rgba(14,14,12,.08)"/>
+          <path d="M-10 120 C80 110 120 160 330 130M60 -10 C80 60 40 120 90 190" fill="none" stroke="rgba(14,14,12,.12)" stroke-width="7"/>
+          <path d="M34 140 C70 140 70 96 112 92 S170 40 206 52 S262 120 290 44" fill="none" stroke="#0E0E0C" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path class="art__route" d="M34 140 C70 140 70 96 112 92 S170 40 206 52 S262 120 290 44" fill="none" stroke="#FF4A1C" stroke-width="2.5" pathLength="100"/>
+          <circle cx="34" cy="140" r="6" fill="#17834A"/>
+          <g fill="#EEEBE3" stroke="#0E0E0C" stroke-width="1.5"><circle cx="112" cy="92" r="8"/><circle cx="206" cy="52" r="8"/></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="500" text-anchor="middle" fill="#0E0E0C"><text x="112" y="95">1</text><text x="206" y="55">2</text></g>
+          <path d="M283.5 32c0-9 13-9 13 0 0 7-6.5 12-6.5 12s-6.5-5-6.5-12z" fill="#FF4A1C"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.2" fill="#2B2A27"><text x="22" y="164">PICKUP</text><text x="248" y="20">DROP-OFF</text></g>
+          <rect x="226" y="140" width="80" height="22" fill="#0E0E0C"/>
+          <circle class="art__blink" cx="237" cy="151" r="3" fill="#3DDC84"/>
+          <text x="245" y="154" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.2" fill="#EEEBE3">GPS LIVE</text>
+        </svg>
+      </div>
+      <span class="feature__tag">Logistics · Marketplace</span>
+      <h3>Himalayan Haulers</h3>
+      <p>Truck rental for owners, customers and drivers, with live GPS and multi-stop routes.</p>
+      <span class="feature__link feature__link--muted">Private platform</span>
+    </article>
+    <article class="feature">
+      <div class="feature__shot">
+        <svg class="art" viewBox="0 0 320 178" aria-hidden="true">
+          <g fill="#EEEBE3" stroke="rgba(14,14,12,.3)"><path d="M12 14H84L78 70H12Z"/><path d="M84 14H150L156 62L78 70Z"/><path d="M150 14H228V54L156 62Z"/><path d="M228 14H308V66L228 54Z"/><path d="M12 70H78L86 122H12Z"/><path d="M156 62L228 54L236 112L162 116Z"/><path d="M228 54L308 66V120L236 112Z"/><path d="M12 122H86L90 166H12Z"/><path d="M86 122L162 116L166 166H90Z"/><path d="M162 116L236 112L240 166H166Z"/><path d="M236 112L308 120V166H240Z"/></g>
+          <path class="art__parcel" d="M78 70L156 62L162 116L86 122Z" fill="#FF4A1C" stroke="#0E0E0C" stroke-width="1.5"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="6.5" letter-spacing="1" fill="#6A6862"><text x="20" y="28">P-101</text><text x="92" y="28">P-102</text><text x="236" y="28">P-104</text><text x="20" y="136">P-109</text></g>
+          <line x1="120" y1="92" x2="182" y2="64" stroke="#0E0E0C"/>
+          <circle cx="120" cy="92" r="3.5" fill="#0E0E0C"/>
+          <g transform="translate(182 30)">
+            <rect width="118" height="66" fill="#0E0E0C"/>
+            <text x="10" y="17" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="1.3" fill="#FF4A1C">PARCEL P-106</text>
+            <g font-family="IBM Plex Mono, monospace" font-size="7" fill="#EEEBE3"><text x="10" y="33">Area · 4.2 aana</text><text x="10" y="45">Owner · on record</text><text x="10" y="57">Source · Bhumi API</text></g>
+          </g>
+        </svg>
+      </div>
+      <span class="feature__tag">CRM · GIS</span>
+      <h3>MyBaliBricks</h3>
+      <p>A land-plot CRM fed by the Bhumi API, with parcels on an interactive map.</p>
+      <span class="feature__link feature__link--muted">Private platform</span>
+    </article>
+    <article class="feature">
+      <div class="feature__shot">
+        <svg class="art" viewBox="0 0 320 178" aria-hidden="true">
+          <rect x="20" y="14" width="148" height="150" fill="#E5E1D7" stroke="rgba(14,14,12,.22)"/>
+          <ellipse class="art__shadow" cx="94" cy="142" rx="34" ry="6" fill="rgba(14,14,12,.18)"/>
+          <g class="art__bounce">
+            <circle cx="68" cy="56" r="12" fill="#FF4A1C"/><circle cx="120" cy="56" r="12" fill="#FF4A1C"/><circle cx="94" cy="86" r="36" fill="#FF4A1C"/>
+            <circle cx="82" cy="82" r="3.5" fill="#0E0E0C"/><circle cx="106" cy="82" r="3.5" fill="#0E0E0C"/>
+            <path d="M86 96q8 7 16 0" fill="none" stroke="#0E0E0C" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <text x="184" y="30" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.3" fill="#6A6862">NEW · PLUSH</text>
+          <rect x="184" y="40" width="104" height="10" fill="#0E0E0C"/>
+          <rect x="184" y="56" width="70" height="10" fill="#0E0E0C"/>
+          <g fill="rgba(14,14,12,.22)"><rect x="184" y="78" width="116" height="4"/><rect x="184" y="88" width="96" height="4"/><rect x="184" y="98" width="106" height="4"/></g>
+          <rect x="184" y="128" width="116" height="26" fill="#0E0E0C"/>
+          <text x="242" y="144" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="1.6" fill="#EEEBE3">ADD TO CART</text>
+        </svg>
+      </div>
+      <span class="feature__tag">Shopify · Motion</span>
+      <h3>Bearyfine</h3>
+      <p>An animation-heavy Shopify store, tuned so the motion never slows shopping.</p>
+      <a class="feature__link" href="https://bearyfine.com" target="_blank" rel="noopener">bearyfine.com ↗</a>
+    </article>
   </div>
 
-  <nav class="quick-nav" id="quickNav">
-    <a href="#intro" data-target="intro">Intro</a>
-    <a href="#bio" data-target="bio">Bio</a>
-    <a href="#career" data-target="career">Career</a>
-    <a href="#skills" data-target="skills">Skills</a>
-    <a href="#projects" data-target="projects">Projects</a>
-    <a href="#missions" data-target="missions">Missions</a>
-    <a href="#contact" data-target="contact">Contact</a>
-  </nav>
-</div>
-
-<!-- ============ SCROLL CONTENT (drives the flight) ============ -->
-<main id="scrollTrack">
-
-  <section id="intro" class="panel panel-hero" data-section="intro">
-    <div class="panel-inner">
-      <p class="eyebrow">Product-minded Project Manager &amp; QA Lead</p>
-      <h1 class="hero-title">Masum<br>Shrestha</h1>
-      <p class="hero-role">Project Manager <span class="x">×</span> QA Lead</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary" data-target="contact">Start a project <span class="btn-arrow">→</span></a>
-        <a href="https://calendly.com/fpmasum7/30min" class="btn btn-ghost calendly-trigger" id="bookCallBtn">📅 Book a call</a>
-        <a href="Masum-Shrestha-Resume.pdf" class="btn btn-ghost" download="Masum-Shrestha-Resume.pdf">⬇ Download CV</a>
-      </div>
+  <div class="index" role="table" aria-label="Other client sites" data-more="5" data-more-items="a.index__row" data-more-label="sites">
+    <div class="index__row index__row--head" role="row">
+      <span role="columnheader">Site</span><span role="columnheader">Role</span><span role="columnheader">Via</span>
     </div>
-  </section>
+    <a class="index__row" role="row" href="https://karmacoffee.com.np" target="_blank" rel="noopener"><span role="cell">karmacoffee.com.np</span><span role="cell">PM · QA</span><span role="cell">Freelance</span></a>
+    <a class="index__row" role="row" href="https://zeldasecurity.com" target="_blank" rel="noopener"><span role="cell">zeldasecurity.com</span><span role="cell">PM · QA</span><span role="cell">Freelance</span></a>
+    <a class="index__row" role="row" href="https://stitchrebellion.com" target="_blank" rel="noopener"><span role="cell">stitchrebellion.com</span><span role="cell">QA · PM</span><span role="cell">Wicked Web</span></a>
+    <a class="index__row" role="row" href="https://timbertrading.com" target="_blank" rel="noopener"><span role="cell">timbertrading.com</span><span role="cell">QA · PM</span><span role="cell">Wicked Web</span></a>
+    <a class="index__row" role="row" href="https://rsca.com.np" target="_blank" rel="noopener"><span role="cell">rsca.com.np</span><span role="cell">PM · QA</span><span role="cell">Freelance</span></a>
+    <a class="index__row" role="row" href="https://celestialaegroup.com" target="_blank" rel="noopener"><span role="cell">celestialaegroup.com</span><span role="cell">QA · PM</span><span role="cell">Wicked Web</span></a>
+    <a class="index__row" role="row" href="https://kimarutalent.com" target="_blank" rel="noopener"><span role="cell">kimarutalent.com</span><span role="cell">QA · PM</span><span role="cell">Wicked Web</span></a>
+    <a class="index__row" role="row" href="https://javafactory.com" target="_blank" rel="noopener"><span role="cell">javafactory.com</span><span role="cell">QA · PM</span><span role="cell">Wicked Web</span></a>
+    <a class="index__row" role="row" href="https://onetruevalue.nl" target="_blank" rel="noopener"><span role="cell">onetruevalue.nl</span><span role="cell">PM · QA</span><span role="cell">Freelance</span></a>
+    <a class="index__row" role="row" href="https://p2pgear.com" target="_blank" rel="noopener"><span role="cell">p2pgear.com</span><span role="cell">QA · PM</span><span role="cell">Wicked Web</span></a>
+    <a class="index__row" role="row" href="https://turfspa.com" target="_blank" rel="noopener"><span role="cell">turfspa.com</span><span role="cell">QA · PM</span><span role="cell">Wicked Web</span></a>
+  </div>
 
-  <section id="bio" class="panel panel-right" data-section="bio">
-    <div class="panel-inner">
-      <span class="panel-index">01</span>
-      <h2>Mission Brief</h2>
-      <p>
-        Results-driven Project Manager and QA Lead managing the full software development lifecycle
-        across e-commerce, publishing, and content-automation businesses. Fluent in client onboarding,
-        requirement gathering (PRD/BRD), sprint planning, budgeting, and cross-functional coordination —
-        with a growing focus on automated workflows, AI-assisted content pipelines, and internal
-        operations dashboards.
-      </p>
-      <div class="stat-row">
-        <div><b>3</b><span>Active engagements </span></div>
-        <div><b>20+</b><span>Shipped projects</span></div>
-        <div><b>10+</b><span>Independent freelance projects</span></div>
-      </div>
-    </div>
-  </section>
+  <!-- HIDDEN: references section. Uncomment and fill in once real quotes are supplied.
+  
+  <div class="refs">
+    <blockquote class="ref ph" data-ph="Reference quote · to be supplied">
+      <p>“A short reference from a client or manager goes here. One or two sentences about how Masum works.”</p>
+      <footer>Name Surname — Title, Company</footer>
+    </blockquote>
+    <blockquote class="ref ph" data-ph="Reference quote · to be supplied">
+      <p>“A second reference, ideally from a developer or QA engineer who worked under Masum on a sprint.”</p>
+      <footer>Name Surname — Title, Company</footer>
+    </blockquote>
+  </div>
+  -->
+</section>
 
-  <section id="career" class="panel panel-left" data-section="career">
-    <div class="panel-inner wide">
-      <span class="panel-index">02</span>
-      <h2>Career Map</h2>
-      <p class="panel-sub">Overlapping engagements, not a straight ladder — currently juggling three at once.</p>
+<!-- ============ 04 WORKSHOP ============ -->
+<section class="section section--quiet" id="workshop">
+  <header class="section__head">
+    <span class="section__no">04</span>
+    <h2>Workshop</h2>
+    <p class="section__kicker">Side projects built with Claude Code, shipped on Vercel and Cloudflare. They taught me what a good spec must say.</p>
+  </header>
 
-      <div class="career-list">
-        <article class="career-item">
-          <div class="career-head">
-            <h3>QA Lead &amp; Project Manager</h3>
-            <span class="career-tag tag-fulltime-active">Full-time Employee · Active</span>
-          </div>
-          <span class="career-org">Wicked Web · May 2025 – Present</span>
-          <p>QA lead and PM, full-time, for a web agency delivering e-commerce, booking, and trip-management sites. Owns requirement gathering, client onboarding, in-sprint &amp; post-deployment QA, and authored the team's QA SOP. Delivered for agency clients including timbertrading.com, celestialaegroup.com, p2pgear.com, kimarutalent.com, turfspa.com, stitchrebellion.com &amp; javafactory.com.</p>
-        </article>
+  <div class="builds" data-more="6" data-more-items=".build" data-more-label="builds">
+    <article class="build">
+      <header><span class="build__no">W.01</span><span class="build__plat">Product · QA Feedback Tool</span></header>
+      <h3>Errorlog</h3>
+      <p>A free web app for visual QA feedback: open any live site in the browser, pin comments with marked-up screenshots, run QA with Claude, and send clients one review link. No extension needed.</p>
+      <ul class="build__stack"><li>Cloudflare Workers</li><li>Live site review</li><li>Client review links</li><li>Claude Code</li></ul>
+      <a class="build__cta" href="https://errorlog.masumshrestha.com.np/" target="_blank" rel="noopener">Live site ↗</a>
+    </article>
 
-        <article class="career-item">
-          <div class="career-head">
-            <h3>Freelance Automation &amp; Content Ops Manager</h3>
-            <span class="career-tag tag-freelance">Freelance · Active</span>
-          </div>
-          <span class="career-org">Yuanliterature Publishing House · Feb 2025 – Present</span>
-          <p>Automated novel-publishing workflows with Make.com (scraping, translation, scheduled posting), built an internal translation-pipeline dashboard, and set up AI-assisted content tooling.</p>
-        </article>
+    <article class="build">
+      <header><span class="build__no">W.02</span><span class="build__plat">QA tooling</span></header>
+      <h3>runQA — QA SOP Kit</h3>
+      <p>My QA SOP as a tool: cross-browser captures, accessibility, SEO and security checks, design diffs and an annotated report.</p>
+      <ul class="build__stack"><li>Playwright</li><li>axe-core</li><li>pixelmatch</li><li>Claude Code skill</li></ul>
+      <a class="build__cta is-pending" aria-disabled="true">Used on client runs · demo on request</a>
+    </article>
 
-        <article class="career-item">
-          <div class="career-head">
-            <h3>Project Manager &amp; QA</h3>
-            <span class="career-tag tag-parttime">Part-time · Active</span>
-          </div>
-          <span class="career-org">Bitfoundry Nepal · Jan 2026 – Present</span>
-          <p>Continues the same client portfolio carried over from Digital Mantras — requirement gathering, PM, and QA — in a part-time capacity.</p>
-        </article>
+    <article class="build">
+      <header><span class="build__no">W.03</span><span class="build__plat">Product · Web app</span></header>
+      <h3>Taskboard</h3>
+      <p>A Jira-style board for my sprints: backlog, burndown, velocity, timeline. Supabase auth with row-level security.</p>
+      <ul class="build__stack"><li>React</li><li>TypeScript</li><li>dnd-kit</li><li>Supabase</li></ul>
+      <a class="build__cta" href="https://taskboard.masumshrestha.com.np/" target="_blank" rel="noopener">Live site ↗</a>
+    </article>
 
-        <article class="career-item career-item-past">
-          <div class="career-head">
-            <h3>Project Manager</h3>
-            <span class="career-tag tag-fulltime">Full-time → Part-time · Ended</span>
-          </div>
-          <span class="career-org">Digital Mantras · Dec 2023 – Dec 2025</span>
-          <p>Owned the full project lifecycle — backlog, sprint planning, financials, contracts, and client onboarding — before handing the same client portfolio to Bitfoundry.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+    <article class="build">
+      <header><span class="build__no">W.04</span><span class="build__plat">In progress</span></header>
+      <h3>AI-ready Design Kit</h3>
+      <p>A design kit documented so well that AI builds on-brand work the first time.</p>
+      <ul class="build__stack"><li>Design system</li><li>Claude Code</li><li>Docs</li></ul>
+      <a class="build__cta is-pending" aria-disabled="true">In process</a>
+    </article>
 
-  <section id="skills" class="panel panel-right" data-section="skills">
-    <div class="panel-inner">
-      <span class="panel-index">03</span>
-      <h2>Skill Tree</h2>
-      <div class="skill-list">
-        <div class="skill-row" style="--w:95%"><span>Project Management &amp; Agile Execution</span><i></i></div>
-        <div class="skill-row" style="--w:90%"><span>Quality Assurance</span><i></i></div>
-        <div class="skill-row" style="--w:88%"><span>Workflow Automation &amp; AI Tooling</span><i></i></div>
-        <div class="skill-row" style="--w:90%"><span>Client Relations &amp; Account Management</span><i></i></div>
-        <div class="skill-row" style="--w:87%"><span>Requirement &amp; Contract Documentation</span><i></i></div>
-        <div class="skill-row" style="--w:85%"><span>Financial Planning &amp; Budgeting</span><i></i></div>
-        <div class="skill-row" style="--w:83%"><span>Process Optimization &amp; Risk Management</span><i></i></div>
-      </div>
-      <div class="tool-chips">
-        <span>Jira</span><span>Basecamp</span><span>ClickUp</span><span>Asana</span>
-        <span>Make.com</span><span>Cron</span><span>AI Tooling</span>
-      </div>
-    </div>
-  </section>
+    <article class="build">
+      <header><span class="build__no">W.05</span><span class="build__plat">Web platform</span></header>
+      <h3>Commerce Platform</h3>
+      <p>My Shopify alternative: roles, 2FA, audit trail, locked inventory, and Khalti, eSewa and QR payments.</p>
+      <ul class="build__stack"><li>Next.js</li><li>Postgres</li><li>Drizzle</li><li>NextAuth</li></ul>
+      <a class="build__cta is-pending" aria-disabled="true">Live demo · soon</a>
+    </article>
 
-  <section id="projects" class="panel panel-left" data-section="projects">
-    <div class="panel-inner wide">
-      <span class="panel-index">04</span>
-      <h2>Cleared Projects</h2>
-      <div class="project-grid">
-        <article class="project-card">
-          <span class="project-tag">LMS / EdTech</span>
-          <h3>GoAcad</h3>
-          <p>LMS and education-aggregator platform — course-management features and cross-institution content comparison.</p>
-        </article>
-        <article class="project-card">
-          <span class="project-tag">Shopify / UX</span>
-          <h3>Bearyfine</h3>
-          <p>Animation-heavy Shopify storefront, optimizing the end-to-end customer experience.</p>
-        </article>
-        <article class="project-card">
-          <span class="project-tag">Logistics / GPS</span>
-          <h3>Himalayan Haulers</h3>
-          <p>Cross-functional truck rental platform — live GPS tracking, multi-stop route management.</p>
-        </article>
-        <article class="project-card">
-          <span class="project-tag">CRM / GIS</span>
-          <h3>MyBaliBricks</h3>
-          <p>Land-plot CRM — Bhumi API data on an interactive map with click-through detail popups.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+    <article class="build">
+      <header><span class="build__no">W.06</span><span class="build__plat">Web platform</span></header>
+      <h3>HRMS</h3>
+      <p>Payroll and tax engines in TypeScript with property-based tests. Pluggable country rules, Nepal first.</p>
+      <ul class="build__stack"><li>NestJS</li><li>Next.js</li><li>TypeScript</li><li>Playwright</li></ul>
+      <a class="build__cta is-pending" aria-disabled="true">Live demo · soon</a>
+    </article>
 
-  <section id="missions" class="panel panel-right" data-section="missions">
-    <div class="panel-inner wide">
-      <span class="panel-index">05</span>
-      <h2>Side Missions</h2>
-      <p class="panel-sub">Delivered as a full-time Wicked Web employee, plus independent freelance work on the side.</p>
+    <article class="build">
+      <header><span class="build__no">W.07</span><span class="build__plat">Android</span></header>
+      <h3>PDF Maker</h3>
+      <p>Scan, reorder, rotate and export to PDF. Also compresses existing PDFs.</p>
+      <ul class="build__stack"><li>Kotlin</li><li>CameraX</li><li>ML Kit scanner</li></ul>
+      <!-- PLACEHOLDER: point href at the APK once hosted -->
+      <a class="build__cta is-pending" aria-disabled="true">APK download · soon</a>
+    </article>
 
-      <h3 class="mission-group-title">Wicked Web — Agency Clients</h3>
-      <div class="mission-grid">
-        <a href="https://timbertrading.com" target="_blank" rel="noopener">timbertrading.com<small>Wood products &amp; building materials</small></a>
-        <a href="https://celestialaegroup.com" target="_blank" rel="noopener">celestialaegroup.com<small>Talent management &amp; brand partnerships</small></a>
-        <a href="https://p2pgear.com" target="_blank" rel="noopener">p2pgear.com<small>Peer-to-peer outdoor gear rental</small></a>
-        <a href="https://kimarutalent.com" target="_blank" rel="noopener">kimarutalent.com<small>Executive recruitment (AI/gaming/tech)</small></a>
-        <a href="https://turfspa.com" target="_blank" rel="noopener">turfspa.com<small>Artificial grass cleaning &amp; maintenance</small></a>
-        <a href="https://stitchrebellion.com" target="_blank" rel="noopener">stitchrebellion.com<small>Custom embroidered headwear</small></a>
-        <a href="https://javafactory.com" target="_blank" rel="noopener">javafactory.com<small>Coffee roasting &amp; retail</small></a>
-      </div>
+    <article class="build">
+      <header><span class="build__no">W.08</span><span class="build__plat">Android</span></header>
+      <h3>Media Compressor</h3>
+      <p>Compress photos and videos to a target size. H.265/AV1, HDR→SDR, originals untouched.</p>
+      <ul class="build__stack"><li>Kotlin</li><li>MediaCodec</li><li>HEVC / AV1</li></ul>
+      <a class="build__cta is-pending" aria-disabled="true">APK download · soon</a>
+    </article>
 
-      <h3 class="mission-group-title">Independent Freelance</h3>
-      <div class="mission-grid">
-        <a href="https://goacad.com" target="_blank" rel="noopener">goacad.com<small>LMS / education-aggregator — also a Cleared Project ↑</small></a>
-        <a href="https://zeldasecurity.com" target="_blank" rel="noopener">zeldasecurity.com<small>Freelance PM/QA engagement</small></a>
-        <a href="https://karmacoffee.com.np" target="_blank" rel="noopener">karmacoffee.com.np<small>Freelance PM/QA engagement</small></a>
-        <a href="https://onetruevalue.nl" target="_blank" rel="noopener">onetruevalue.nl<small>Freelance PM/QA engagement</small></a>
-      </div>
-    </div>
-  </section>
+    <article class="build">
+      <header><span class="build__no">W.09</span><span class="build__plat">Android</span></header>
+      <h3>Bill Splitter</h3>
+      <p>Group expenses by event, split exactly to the cent, and see who pays whom to settle up.</p>
+      <ul class="build__stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li></ul>
+      <a class="build__cta is-pending" aria-disabled="true">APK download · soon</a>
+    </article>
 
-  <section id="contact" class="panel panel-hero panel-final" data-section="contact">
-    <div class="panel-inner">
-      <span class="panel-index">06</span>
-      <h2 class="contact-title">Say hello</h2>
-      <p class="panel-sub">Got a project, a role, or just a question?</p>
+    <article class="build">
+      <header><span class="build__no">W.10</span><span class="build__plat">Python tool</span></header>
+      <h3>Catalog Image Scraper</h3>
+      <p>Pulls every product image from a retailer's sitemap, sorted by product and device.</p>
+      <ul class="build__stack"><li>Python</li><li>Scraping</li><li>Automation</li></ul>
+      <a class="build__cta is-pending" aria-disabled="true">Source · on request</a>
+    </article>
+  </div>
+</section>
 
-      <form class="contact-form" id="contactForm">
-        <div class="form-row">
-          <label>Name<input type="text" name="name" required placeholder="Your name"></label>
-          <label>Email<input type="email" name="email" required placeholder="you@example.com"></label>
-        </div>
-        <label>Message<textarea name="message" rows="4" required placeholder="What are we building?"></textarea></label>
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Send message <span class="btn-arrow">→</span></button>
-          <a href="https://calendly.com/fpmasum7/30min" class="btn btn-ghost calendly-trigger" id="bookCallBtn2">📅 Book a call</a>
-        </div>
-        <p class="form-note" id="formNote"></p>
-      </form>
+<!-- ============ TOOLKIT ============ -->
+<section class="section toolkit" aria-labelledby="toolkitTitle">
+  <header class="section__head">
+    <span class="section__no">—</span>
+    <h2 id="toolkitTitle">Toolkit</h2>
+  </header>
+  <div class="stack">
+    <div class="stack__row"><span class="stack__no">01</span><h3>Delivery</h3><ul class="stack__tools"><li>Jira</li><li>ClickUp</li><li>Asana</li><li>Basecamp</li></ul><p>Backlogs, sprint planning, SDLC, risk registers</p></div>
+    <div class="stack__row"><span class="stack__no">02</span><h3>Quality</h3><ul class="stack__tools"><li>Playwright</li><li>axe-core</li><li>pixelmatch</li><li>runQA</li></ul><p>Test plans, in-sprint and post-deploy QA, SOPs</p></div>
+    <div class="stack__row stack__row--ai"><span class="stack__no">03</span><h3>AI &amp; LLMs</h3><ul class="stack__tools"><li>Claude Code</li><li>Codex</li><li>ChatGPT</li><li>DeepSeek API</li><li>MCP</li></ul><p>Building with agents. A good prompt is a good spec.</p></div>
+    <div class="stack__row"><span class="stack__no">04</span><h3>Automation</h3><ul class="stack__tools"><li>n8n</li><li>Make.com</li><li>Cron</li></ul><p>Pipelines that run on a schedule, internal dashboards</p></div>
+    <div class="stack__row"><span class="stack__no">05</span><h3>Ship &amp; host</h3><ul class="stack__tools"><li>Vercel</li><li>Cloudflare</li><li>Supabase</li><li>GitHub</li></ul><p>Where everything I build goes live</p></div>
+    <div class="stack__row"><span class="stack__no">06</span><h3>Documents</h3><ul class="stack__tools"><li>PRD</li><li>BRD</li><li>Contracts</li><li>Scopes</li></ul><p>One signed version</p></div>
+    <div class="stack__row"><span class="stack__no">07</span><h3>Finance</h3><ul class="stack__tools"><li>Budgets</li><li>Proforma invoices</li></ul><p>Tracking spend against plan</p></div>
+    <div class="stack__row"><span class="stack__no">08</span><h3>Languages</h3><ul class="stack__tools"><li>English</li><li>Nepali</li><li>Hindi</li></ul><p>Client calls in all three</p></div>
+  </div>
+</section>
 
-      <div class="contact-meta">
-        <a href="mailto:fpmasum7@gmail.com">fpmasum7@gmail.com</a>
-        <a href="tel:+9779840302341">+977 9840302341</a>
-        <span>Lubhoo, Lalitpur, Nepal</span>
-        <a href="Masum-Shrestha-Resume.pdf" download="Masum-Shrestha-Resume.pdf">⬇ Download CV</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="scroll-spacer" aria-hidden="true"></div>
 </main>
 
-<script src="js/vendor/three.min.js"></script>
-<script src="js/main.js"></script>
+<!-- ============ 05 CONTACT ============ -->
+<footer class="contact" id="contact">
+  <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="badgeRing" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+    <g class="badge__ring"><text font-family="IBM Plex Mono, monospace" font-size="14.5" font-weight="500" letter-spacing="3.2" class="badge__text"><textPath href="#badgeRing" textLength="470" lengthAdjust="spacing">OPEN TO ROLES · PM · QA LEAD · LALITPUR ·</textPath></text></g>
+    <circle class="badge__dot" cx="100" cy="100" r="44"/>
+    <path d="M80 101l14 14 27-30" fill="none" stroke="#121212" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="contact__inner">
+    <span class="section__no">05</span>
+    <h2 class="contact__title">Let's build<br>it right.</h2>
+
+    <div class="contact__grid">
+      <div class="contact__direct">
+        <button class="mail" id="copyMail" type="button" data-mail="fpmasum7@gmail.com">
+          <span class="mail__addr">fpmasum7@gmail.com</span>
+          <span class="mail__hint" id="copyHint">Click to copy</span>
+        </button>
+        <a class="book" href="https://calendly.com/fpmasum7/30min" target="_blank" rel="noopener">
+          <span class="book__label">Book a 30-min call</span>
+          <span class="book__arrow" aria-hidden="true">↗</span>
+        </a>
+        <p class="book__note">Calendly · pick any open slot</p>
+        <ul class="links">
+          <li><a href="tel:+9779840302341">+977 984 030 2341</a></li>
+          <li><a href="https://www.linkedin.com/in/masum-shrestha-1bab25232/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="Masum-Shrestha-Resume.pdf" download>Résumé (PDF) ↓</a></li>
+        </ul>
+        <dl class="give">
+          <div><dt>You send</dt><dd>The problem, in your words. Rough is fine.</dd></div>
+          <div><dt>You get back</dt><dd>A signed scope, a date I keep, a test plan.</dd></div>
+        </dl>
+      </div>
+
+      <form class="form" id="contactForm" novalidate>
+        <p class="form__hint">Open a ticket · question or project</p>
+        <label><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+        <div class="form__foot">
+          <button class="btn btn--signal" type="submit">Send message</button>
+          <span class="form__status" id="formStatus" role="status"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="colophon">
+      <span>© 2026 Masum Shrestha · Lalitpur, Nepal</span>
+      <span id="colophonQa">Tested in your browser</span>
+      <span>Prepared &amp; checked by Masum: same person, different hat</span>
+      <span class="hide-sm">Press <kbd>G</kbd> to show the grid</span>
+    </div>
+  </div>
+</footer>
+
+<a class="resume-fab" href="Masum-Shrestha-Resume.pdf" download>Résumé <span>PDF ↓</span></a>
+
+<div class="grid-overlay" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<script src="js/main.js" defer></script>
 </body>
 </html>
