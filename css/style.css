@@ -1456,3 +1456,5 @@ html.menu-open .resume-fab { opacity: 0; visibility: hidden; }
   .hero__tag { margin-top: 22px; margin-bottom: 26px; }
 }
 @media (max-width: 600px) { .hero__grid { margin-top: 0; } }
+/* The name row is the page's h1; keep it looking like the old wrapper did. */
+h1.name__row--name { font-weight: inherit; font-size: inherit; }
