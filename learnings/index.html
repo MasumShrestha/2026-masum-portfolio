@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web dev cheat code</title>
+<meta name="claude:search" content="A plain-English course for planning, building and shipping web apps, laid out like documentation with a side menu of lessons. Covers the web and HTTPS, terminal, Git and GitHub, APIs, auth and security, webhooks and jobs, databases and SQL, caching and Redis, frontend builds, CI/CD, hosting, Docker and Kubernetes, scaling, and system design. Includes a Git branch simulator, an architecture picker, 57 this-versus-that trade-off cards, a glossary, a launch checklist and a scored quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--side:light-dark(#f4f5f7,#141820);--ink:light-dark(#14171c,#e8ebf0);--mut:light-dark(#545d6a,#a3acb8);--rule:light-dark(#e1e4e9,#272c36);--card:light-dark(#f4f5f7,#181c24);--acc:light-dark(#0a5cff,#7aa2ff);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--ok:light-dark(#00804a,#45d39a);--bad:light-dark(#c8191f,#ff8a83);--short:light-dark(#eef3ff,#16203a);--tip:light-dark(#e8f6ef,#11261c);--warnbg:light-dark(#fdeeee,#2b1616);--term:#0f1115}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}
+.skip:focus{left:8px}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f1115)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+select,input[type=text],input[type=search]{min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);width:100%}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+code{font-size:.86em;background:var(--card);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+
+/* layout */
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);border-right:1px solid var(--rule);padding:20px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.brand{font-weight:800;font-size:22px;line-height:1.1;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.brand i{flex:none;width:22px;height:22px;border-radius:50%;border:6px solid var(--acc)}
+.prog{font-size:14px;color:var(--mut)}
+.prog .bar{height:8px;border-radius:4px;background:var(--rule);overflow:hidden;margin-top:6px}
+.prog .bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+nav.menu h3{font-size:13px;font-weight:600;color:var(--mut);margin:14px 8px 4px}
+nav.menu a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.3;min-height:40px}
+nav.menu a:hover{background:light-dark(#e8eaee,#1d222c)}
+nav.menu a[aria-current=page]{background:var(--bg);box-shadow:inset 4px 0 0 var(--acc);font-weight:600}
+nav.menu a .d{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+nav.menu a .ck{margin-left:auto;color:var(--ok);font-weight:800;font-size:15px}
+nav.menu a .hits{margin-left:auto;font-size:13px;background:var(--acc);color:light-dark(#fff,#0f1115);border-radius:999px;padding:0 8px}
+nav.menu .none{font-size:14px;color:var(--mut);padding:8px 10px}
+.topbar{display:none}
+main{padding:40px clamp(16px,5vw,64px) 80px}
+article{max-width:880px;margin:0 auto}
+article[hidden]{display:none}
+.kicker{font-size:15px;font-weight:600;color:var(--c,var(--acc));margin:0 0 6px;display:flex;gap:12px;flex-wrap:wrap}
+.kicker span{color:var(--mut);font-weight:500}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;font-weight:800;margin:0 0 18px}
+h2{font-size:26px;line-height:1.2;font-weight:800;margin:44px 0 12px;padding-top:4px}
+h3{font-size:20px;line-height:1.3;margin:28px 0 8px}
+p,ul,ol{max-width:70ch}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin-bottom:6px}
+.lead{font-size:19px;color:var(--mut);margin-bottom:22px}
+.box{border-radius:12px;padding:16px 20px;margin:18px 0;max-width:none}
+.box>:last-child{margin-bottom:0}
+.box b.t{display:block;margin-bottom:4px}
+.short{background:var(--short);border-left:6px solid var(--acc)}
+.tip{background:var(--tip);border-left:6px solid var(--green)}
+.warn{background:var(--warnbg);border-left:6px solid var(--red)}
+.remember{background:var(--card);border-left:6px solid var(--amber)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin:14px 0}
+.card{background:var(--card);border-radius:12px;padding:14px 16px}
+.card h4{margin:0 0 4px;font-size:17px;line-height:1.3}
+.card p{margin:0 0 6px;font-size:16px;line-height:1.55}
+.card .like{color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--rule);vertical-align:middle}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0 18px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td:first-child code{white-space:nowrap}
+figure.code{margin:14px 0 20px;border-radius:12px;overflow:hidden;background:var(--term)}
+figure.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 6px 14px;background:#1b202a;color:#b8c0cc;font-size:14px}
+figure.code figcaption button{min-height:34px;padding:4px 12px;font-size:14px;background:#2a303c;color:#e8ebf0;border:0}
+pre{margin:0;padding:14px 16px;color:#e8ebf0;font-size:14.5px;line-height:1.6;overflow-x:auto}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:16px 0}
+.flow div{background:var(--card);border-top:5px solid var(--c,var(--blue));border-radius:10px;padding:10px 12px;font-weight:600;font-size:16px;flex:1 1 130px;line-height:1.35}
+.flow div small{display:block;font-weight:400;color:var(--mut);font-size:14px;margin-top:3px}
+.flow i{align-self:center;font-style:normal;font-weight:800;color:var(--mut)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0;display:grid;gap:10px;max-width:none}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:var(--card);border-radius:12px;padding:14px 16px;margin:0}
+.steps>li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--c,var(--acc));color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block;font-size:17px;line-height:1.35}
+.steps p{margin:4px 0 0;font-size:16px}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.areas div{background:var(--card);border-radius:12px;padding:12px 14px;border-left:7px solid var(--c);line-height:1.4}
+.areas small{display:block;color:var(--mut);font-size:15px;margin-top:4px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);flex-wrap:wrap}
+.pager a{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--rule);border-radius:12px;padding:10px 16px;flex:1 1 220px}
+.pager a:hover{border-color:var(--acc)}
+.pager small{display:block;color:var(--mut);font-size:14px}
+.pager a.next{text-align:right}
+.donebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:36px;padding:16px 18px;border-radius:12px;background:var(--card)}
+.donebar p{margin:0;flex:1 1 240px}
+details{background:var(--card);border-radius:12px;padding:0 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+details[open] summary{border-bottom:1px solid var(--rule);margin-bottom:10px}
+details>:last-child{padding-bottom:12px}
+
+/* roadmap */
+.metro{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;max-width:none}
+.metro::before{content:"";position:absolute;left:7%;right:7%;top:20px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--red) 0 28%,var(--blue) 28% 58%,var(--amber) 58% 80%,var(--green) 80%)}
+.metro li{position:relative;text-align:center;padding:0 4px;margin:0}
+.metro a{text-decoration:none;color:var(--ink);display:block}
+.metro .dot{display:block;width:50px;height:50px;margin:0 auto 8px;border-radius:50%;background:var(--bg);border:8px solid var(--c)}
+.metro b{display:block;font-size:17px}
+.metro span{display:block;font-size:14px;color:var(--mut);line-height:1.35}
+
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.graph{background:var(--card);border-radius:12px;padding:8px;min-height:250px}
+.graph svg{display:block}
+.term{background:var(--term);color:#e8ebf0;border-radius:12px;padding:14px;display:flex;flex-direction:column;min-height:250px}
+.term .out{flex:1;overflow:auto;max-height:300px;font-size:14px;font-family:"JetBrains Mono",ui-monospace,monospace;line-height:1.5}
+.term .out>div{margin-bottom:8px}
+.term .cmd{color:#8ab4ff}.term .ok{color:#cfe8d9}.term .err{color:#ff9a94}
+.term form{display:flex;gap:8px;margin-top:8px}
+.term input{background:#181c24;color:#e8ebf0;border-color:#2a303c;font-family:"JetBrains Mono",ui-monospace,monospace}
+.term button{border-color:#e8ebf0;background:#e8ebf0;color:#0f1115}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:15px}
+.status span{background:var(--card);padding:4px 12px;border-radius:999px}
+
+/* trade-offs */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--rule);font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vsgrid{display:grid;gap:14px;margin-top:14px}
+.vs{background:var(--card);border-radius:12px;padding:16px 18px}
+.vs h4{font-size:19px;margin:0 0 10px;line-height:1.25}
+.vs .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.vs .side{background:var(--bg);border-radius:10px;padding:12px 14px;border-top:5px solid var(--c)}
+.vs .side b{display:block;font-size:17px;line-height:1.3}
+.vs .side p{font-size:15.5px;margin:8px 0 0;line-height:1.55}
+.vs .side em{font-style:normal;font-weight:700}
+.vs .def{max-width:none;margin:12px 0 0;font-size:16px;padding:10px 14px;border-radius:10px;border-left:6px solid var(--green);background:var(--bg)}
+
+/* picker, checklist, codes */
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:14px 0}
+.result{background:var(--card);border-radius:12px;padding:18px;border-left:7px solid var(--green)}
+.result h4{margin:0 0 6px;font-size:22px}
+.checks{list-style:none;padding:0;display:grid;gap:8px;max-width:none}
+.checks li{margin:0}
+.checks label{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;background:var(--card);padding:12px 14px;border-radius:10px;cursor:pointer;min-height:44px;margin:0}
+.checks input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin:12px 0}
+.codes div{background:var(--card);border-radius:10px;padding:8px 12px;font-size:15.5px}
+.codes b{font-family:"JetBrains Mono",monospace;margin-right:8px}
+
+/* quiz */
+.qtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin:14px 0}
+.qcard{background:var(--card);border-radius:14px;padding:20px;margin-top:10px}
+.qmeta{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--mut);flex-wrap:wrap}
+.qbar{height:8px;border-radius:4px;background:var(--rule);overflow:hidden;margin:8px 0 16px}
+.qbar i{display:block;height:100%;background:var(--acc)}
+.qq{font-size:21px;font-weight:600;line-height:1.4;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;font-weight:500;border:2px solid var(--rule);background:var(--bg);display:flex;gap:12px;align-items:flex-start;padding:12px 14px;line-height:1.45}
+.opts button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:14px}
+.opts button:not(:disabled):hover{border-color:var(--acc)}
+.opts button.right{border-color:var(--ok);background:var(--tip)}
+.opts button.wrong{border-color:var(--bad);background:var(--warnbg)}
+.opts button:disabled{opacity:1;cursor:default}
+.why{margin-top:14px}
+.qend{text-align:center;padding:10px}
+.qend .big{font-size:56px;font-weight:800;line-height:1}
+.scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;margin-top:16px}
+.scores div{background:var(--card);border-radius:10px;padding:8px 12px;font-size:15px}
+.scores b{float:right}
+
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .topbar{display:flex;position:sticky;top:0;z-index:20;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px 16px}
+ .topbar b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ aside{position:fixed;z-index:30;left:0;top:0;bottom:0;width:min(86vw,320px);transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.25)}
+ body.menu aside{transform:none}
+ .veil{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:25}
+ body.menu .veil{display:block}
+ main{padding-top:24px}
+ .sim{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .metro{grid-template-columns:1fr;gap:12px}
+ .metro::before{left:20px;right:auto;top:18px;bottom:18px;width:10px;height:auto;background:linear-gradient(180deg,var(--red) 0 28%,var(--blue) 28% 58%,var(--amber) 58% 80%,var(--green) 80%)}
+ .metro li{text-align:left;padding:0}
+ .metro a{display:grid;grid-template-columns:50px 1fr;gap:0 14px;align-items:center}
+ .metro .dot{margin:0;grid-row:span 2}
+ .areas{grid-template-columns:1fr 1fr}
+ .vs .ab{grid-template-columns:1fr}
+ .qtop{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){body{font-size:16.5px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="topbar"><button type="button" id="menuBtn" aria-controls="side" aria-expanded="false">Menu</button><b id="topTitle">Web dev cheat code</b><span></span></div>
+<div class="veil" id="veil"></div>
+<div class="app">
+<aside id="side" aria-label="Lessons">
+ <a class="brand" href="#start"><i></i>Web dev cheat code</a>
+ <input type="search" id="q" placeholder="Search all lessons" aria-label="Search all lessons">
+ <div class="prog" id="prog"></div>
+ <nav class="menu" id="menu" aria-label="Lessons"></nav>
+</aside>
+<main id="main" tabindex="-1">
+
+<!-- ================= START ================= -->
+<article id="start" data-g="Start here" data-t="Welcome">
+ <p class="kicker">Start here</p>
+ <h1>Learn to plan, build and ship web apps</h1>
+ <p class="lead">A course in plain English. Every topic explains what a thing is, how it works, when to use it, and why you would pick it over the alternative.</p>
+ <ol class="metro">
+  <li style="--c:var(--red)"><a href="#design"><i class="dot"></i><b>Plan</b><span>What and for whom</span></a></li>
+  <li style="--c:var(--red)"><a href="#web"><i class="dot"></i><b>Understand</b><span>How the web works</span></a></li>
+  <li style="--c:var(--blue)"><a href="#cli"><i class="dot"></i><b>Build</b><span>Terminal, code, APIs</span></a></li>
+  <li style="--c:var(--blue)"><a href="#git"><i class="dot"></i><b>Save</b><span>Git snapshots</span></a></li>
+  <li style="--c:var(--amber)"><a href="#github"><i class="dot"></i><b>Review</b><span>Pull requests</span></a></li>
+  <li style="--c:var(--amber)"><a href="#cicd"><i class="dot"></i><b>Ship</b><span>CI/CD, hosting</span></a></li>
+  <li style="--c:var(--green)"><a href="#scale"><i class="dot"></i><b>Run</b><span>Scale, monitor, back up</span></a></li>
+ </ol>
+ <h2>How to use this</h2>
+ <ol class="steps">
+  <li><div><b>Read one lesson at a time</b><p>The menu on the left lists lessons in a sensible order. Each one opens with an "In short" box, then explains the topic properly, then lists common mistakes and what to remember.</p></div></li>
+  <li><div><b>Try things</b><p>Use the Git simulator to see branches and merges happen. Copy the code samples into your own terminal.</p></div></li>
+  <li><div><b>Look at the choices</b><p>Each lesson ends with "Choices in this topic": both options side by side, when to pick each and what each costs. All 57 are also on the This vs that page.</p></div></li>
+  <li><div><b>Mark it done and quiz yourself</b><p>Tick "Mark as done" at the end of a lesson to track progress. Then take the quiz for that topic. Wrong answers explain why.</p></div></li>
+ </ol>
+ <h2>Suggested path</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Week</th><th>Lessons</th><th>Goal</th></tr></thead><tbody>
+  <tr><td>1</td><td>How the web works, Terminal, Git basics, Git simulator, GitHub</td><td>Push a small project to GitHub through a pull request.</td></tr>
+  <tr><td>2</td><td>APIs, Auth and security, Databases and SQL</td><td>Read an API's docs, call it with curl, write SQL queries in SQLite.</td></tr>
+  <tr><td>3</td><td>Webhooks and jobs, Caching and Redis, Frontend and builds</td><td>Explain what happens when a Stripe payment completes.</td></tr>
+  <tr><td>4</td><td>CI/CD, Hosting and deploy, Scaling and reliability, System design</td><td>Deploy a site with automatic deploys, then design an app on paper.</td></tr>
+ </tbody></table></div>
+ <div class="box tip"><b class="t">One rule above all</b>Pick the simplest thing that solves the real problem today. Every extra piece (a cache, a queue, another server) adds cost and new ways to break. Add it only when a real need shows up.</div>
+</article>
+
+<!-- ================= WEB ================= -->
+<article id="web" data-g="Foundations" data-t="How the web works" hidden>
+ <p class="kicker">Foundations</p>
+ <h1>How the web works</h1>
+ <div class="box short"><b class="t">In short</b>A browser asks DNS for the server's address, opens an encrypted connection, sends an HTTP request, and the server sends back a response with a status code and content. HTTPS keeps that conversation private and proves the server is real.</div>
+ <h2>What happens when you open a website</h2>
+ <ol class="steps">
+  <li><div><b>You type example.com</b><p>The browser needs a numeric IP address, like 93.184.215.14, to reach the server.</p></div></li>
+  <li><div><b>DNS lookup</b><p>The browser asks a DNS resolver: "what is the IP for example.com?" The answer is cached for a time called the TTL.</p></div></li>
+  <li><div><b>Connect and encrypt</b><p>It opens a connection to port 443 and does a TLS handshake: the server shows its certificate, the browser checks it, and both agree on encryption keys.</p></div></li>
+  <li><div><b>HTTP request</b><p>The browser sends something like <code>GET /pricing</code> with headers (cookies, language, browser type).</p></div></li>
+  <li><div><b>The server works</b><p>A CDN may answer from cache. Otherwise your app runs: it checks the login, reads the database and builds the response.</p></div></li>
+  <li><div><b>HTTP response</b><p>Status code (200, 404...), headers, and a body: HTML, JSON or an image.</p></div></li>
+  <li><div><b>The browser renders</b><p>It reads the HTML, then requests every CSS, JS, image and font file it mentions, and draws the page.</p></div></li>
+ </ol>
+ <h2>HTTP and HTTPS</h2>
+ <p><b>HTTP</b> is the language browsers and servers use: a request goes one way, a response comes back. <b>HTTPS</b> is HTTP inside an encrypted TLS tunnel. It gives three things:</p>
+ <ul><li><b>Privacy:</b> people on the same Wi-Fi, or your internet provider, cannot read passwords, cookies or pages.</li><li><b>Integrity:</b> nobody can change the page in transit, for example injecting ads or malware.</li><li><b>Identity:</b> the certificate proves you are talking to the real example.com.</li></ul>
+ <p>Certificates come from a certificate authority. <b>Let's Encrypt</b> gives them free and renews them automatically; Vercel, Netlify, Cloudflare and most hosts set this up for you. Add <b>HSTS</b> (a header telling browsers "always use HTTPS here") once HTTPS works.</p>
+ <div class="box warn"><b class="t">Why not plain HTTP?</b>Browsers label it "Not secure", Google ranks it lower, logins can be stolen, and many browser features (geolocation, service workers, HTTP/2) refuse to work without HTTPS. Use HTTP only on localhost.</div>
+ <h2>Domains and DNS records</h2>
+ <p>You rent a <b>domain</b> yearly from a registrar (Namecheap, Cloudflare, GoDaddy). Its DNS settings hold <b>records</b> that say where things go.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Record</th><th>What it does</th><th>Example</th></tr></thead><tbody>
+  <tr><td><code>A</code></td><td>Points a name at an IPv4 address.</td><td><code>example.com → 203.0.113.10</code></td></tr>
+  <tr><td><code>AAAA</code></td><td>Same, for IPv6.</td><td><code>example.com → 2001:db8::1</code></td></tr>
+  <tr><td><code>CNAME</code></td><td>Points one name at another name. Common for hosting platforms.</td><td><code>www → mysite.netlify.app</code></td></tr>
+  <tr><td><code>MX</code></td><td>Where email for the domain is delivered.</td><td><code>Google Workspace mail servers</code></td></tr>
+  <tr><td><code>TXT</code></td><td>Free text: proves you own the domain, and email security (SPF, DKIM, DMARC).</td><td><code>v=spf1 include:_spf.google.com ~all</code></td></tr>
+  <tr><td><code>NS</code></td><td>Which company's DNS servers are in charge.</td><td><code>Cloudflare nameservers</code></td></tr>
+ </tbody></table></div>
+ <p><b>TTL</b> is how long others cache a record. After a change, some people see the old value until the TTL runs out; that delay is called "DNS propagation". Lower the TTL a day before a planned move.</p>
+ <h2>Ports and localhost</h2>
+ <p>An IP address finds the computer; a <b>port</b> finds the program on it. Web traffic uses 80 (HTTP) and 443 (HTTPS); databases use others (PostgreSQL 5432, MySQL 3306, Redis 6379). <b>localhost</b> (127.0.0.1) means "this computer". So <code>http://localhost:3000</code> is the dev server running on your own machine on port 3000.</p>
+ <h2>HTTP status codes</h2>
+ <p>Every response has a number. 2xx worked, 3xx go elsewhere, 4xx the request was wrong (client's fault), 5xx the server broke (your fault).</p>
+ <div class="codes" id="codes"></div>
+ <h2>CDN</h2>
+ <p>A <b>CDN</b> (Cloudflare, CloudFront, Fastly) keeps copies of your files on servers around the world. A visitor in Sydney gets images from Sydney instead of your server in Virginia. It also absorbs traffic spikes and many attacks. Static files (images, CSS, JS) are always worth putting on a CDN; private, per-user pages must never be cached there.</p>
+ <div class="box remember"><b class="t">Remember</b><ul><li>DNS turns names into addresses; changes take up to the TTL to spread.</li><li>Always HTTPS; it is free.</li><li>4xx means the caller sent something wrong, 5xx means your server failed.</li><li>Put public files behind a CDN.</li></ul></div>
+ <div class="choices" data-l="web"></div>
+</article>
+
+<!-- ================= CLI ================= -->
+<article id="cli" data-g="Foundations" data-t="Terminal (CLI)" hidden>
+ <p class="kicker">Foundations</p>
+ <h1>Terminal (CLI)</h1>
+ <div class="box short"><b class="t">In short</b>The terminal is where you type commands instead of clicking. Developers use it to run projects, use Git, install packages and control servers, which have no screen or mouse.</div>
+ <h2>Why bother?</h2>
+ <p>Most tools are built for the command line first: Git, npm, Docker, SSH. Commands can be copied, repeated and scripted, so CI robots and servers run exactly what you ran. On Windows you have <b>PowerShell</b>; Mac uses <b>zsh</b>; Linux servers use <b>bash</b>. Most basic commands look the same in all three.</p>
+ <h2>Anatomy of a command</h2>
+ <figure class="code"><figcaption>Terminal</figcaption><pre>git  commit  -m "Fix footer"   --amend
+│    │       │  │              └ a flag on its own (an option)
+│    │       │  └ the value for -m
+│    │       └ a short flag (one dash)
+│    └ subcommand
+└ program</pre></figure>
+ <p>Flags change behaviour. One dash for short flags (<code>-m</code>), two for long ones (<code>--message</code>). Add <code>--help</code> to almost any command to see its options.</p>
+ <h2>Paths: where you are</h2>
+ <ul><li><code>.</code> is the current folder, <code>..</code> is the folder above, <code>~</code> is your home folder.</li><li><b>Absolute path:</b> starts from the root, like <code>C:\Users\sam\site</code> or <code>/var/www/site</code>.</li><li><b>Relative path:</b> starts from where you are, like <code>src/index.js</code>.</li><li>Paths with spaces need quotes: <code>cd "My Projects"</code>.</li></ul>
+ <h2>Everyday commands</h2>
+ <div class="scroll"><table class="stack" id="cliTable"><thead><tr><th>bash / zsh</th><th>What it does</th><th>PowerShell</th></tr></thead><tbody></tbody></table></div>
+ <h2>Project commands</h2>
+ <div class="scroll"><table class="stack" id="pkgTable"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody></tbody></table></div>
+ <h2>Pipes, redirects and variables</h2>
+ <figure class="code"><figcaption>bash</figcaption><pre>ls | grep ".js"            # | sends one command's output into the next
+npm run build > log.txt    # > writes output to a file (overwrites)
+echo "done" >> log.txt     # >> appends to a file
+export API_URL=https://api.example.com   # set an environment variable
+echo $API_URL              # read it</pre></figure>
+ <figure class="code"><figcaption>PowerShell</figcaption><pre>$env:API_URL = "https://api.example.com"
+echo $env:API_URL</pre></figure>
+ <h2>Keyboard tricks</h2>
+ <div class="grid">
+  <div class="card"><h4>Tab</h4><p>Completes file and folder names. Press twice to see options.</p></div>
+  <div class="card"><h4>Up arrow</h4><p>Brings back previous commands.</p></div>
+  <div class="card"><h4>Ctrl + C</h4><p>Stops the running program, such as a dev server.</p></div>
+  <div class="card"><h4>Ctrl + R</h4><p>Searches command history in bash and PowerShell.</p></div>
+ </div>
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li>Running a command in the wrong folder. Check with <code>pwd</code> first.</li><li><code>rm -rf</code> has no recycle bin. Read the path twice.</li><li>Pasting commands from the internet without reading them, especially ones with <code>sudo</code> or <code>curl ... | bash</code>.</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li><code>pwd</code>, <code>ls</code>, <code>cd</code> get you around.</li><li><code>--help</code> explains any command.</li><li>Tab and the up arrow save most of your typing.</li></ul></div>
+</article>
+
+<!-- ================= GIT ================= -->
+<article id="git" data-g="Code" data-t="Git basics" hidden>
+ <p class="kicker">Code</p>
+ <h1>Git basics</h1>
+ <div class="box short"><b class="t">In short</b>Git is a save system for code. Each <b>commit</b> is a snapshot you can return to. <b>Branches</b> let you work on something without touching the main code, and <b>merging</b> brings the work back together.</div>
+ <h2>Why Git?</h2>
+ <ul><li><b>Undo anything:</b> every commit can be restored.</li><li><b>Work in parallel:</b> five people, five branches, no overwriting each other's files.</li><li><b>History:</b> see who changed a line, when and why.</li><li><b>Deploys:</b> hosts and CI deploy straight from Git.</li></ul>
+ <h2>The four places your changes live</h2>
+ <div class="areas">
+  <div style="--c:var(--red)"><b>Working folder</b><small>Files you are editing now.</small></div>
+  <div style="--c:var(--amber)"><b>Staging area</b><small>The box of changes you will save. <code>git add</code></small></div>
+  <div style="--c:var(--blue)"><b>Local repo</b><small>Snapshots on your PC. <code>git commit</code></small></div>
+  <div style="--c:var(--green)"><b>Remote</b><small>The shared copy on GitHub. <code>git push</code></small></div>
+ </div>
+ <p>The staging area exists so you can choose what goes in a commit. You changed five files but only three belong to this fix? Stage those three, commit, then commit the rest separately.</p>
+ <h2>The daily routine</h2>
+ <figure class="code"><figcaption>Terminal</figcaption><pre>git switch main          # go to main
+git pull                 # get the team's latest work
+git switch -c fix-footer # start your own branch
+# ...edit files...
+git status               # see what changed
+git add .                # put changes in the box
+git commit -m "Fix footer links on mobile"
+git push -u origin fix-footer   # upload, then open a pull request</pre></figure>
+ <h2>Good commits</h2>
+ <ul><li><b>Small and focused:</b> one idea per commit makes review and undo easy.</li><li><b>Message says what and why:</b> "Fix footer links on mobile", not "changes" or "update".</li><li><b>Never commit secrets:</b> passwords and API keys stay in <code>.env</code>, which is listed in <code>.gitignore</code>.</li></ul>
+ <h2>Merge conflicts</h2>
+ <p>A conflict happens when two branches changed the <b>same lines</b>. Git cannot guess which is right, so it marks the file and asks you:</p>
+ <figure class="code"><figcaption>footer.html during a conflict</figcaption><pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+&lt;a href="/contact"&gt;Contact us&lt;/a&gt;
+=======
+&lt;a href="/contact"&gt;Get in touch&lt;/a&gt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-copy</pre></figure>
+ <p>Edit the file to the version you want, delete the three marker lines, then <code>git add footer.html</code> and <code>git commit</code>. VS Code shows buttons for "Accept current", "Accept incoming" or "Accept both".</p>
+ <h2>Undo cheat sheet</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Situation</th><th>Command</th><th>Safe?</th></tr></thead><tbody>
+  <tr><td>Throw away edits to one file</td><td><code>git restore file.js</code></td><td>Edits are lost</td></tr>
+  <tr><td>Un-stage a file, keep the edits</td><td><code>git restore --staged file.js</code></td><td>Safe</td></tr>
+  <tr><td>Fix the last commit's message or add a forgotten file</td><td><code>git commit --amend</code></td><td>Only before pushing</td></tr>
+  <tr><td>Undo a commit that is already pushed</td><td><code>git revert ID</code></td><td>Safe: adds a new commit</td></tr>
+  <tr><td>Park work to switch branch</td><td><code>git stash</code>, later <code>git stash pop</code></td><td>Safe</td></tr>
+  <tr><td>Delete the last commit and all changes</td><td><code>git reset --hard HEAD~1</code></td><td>Dangerous</td></tr>
+ </tbody></table></div>
+ <h2>All commands</h2>
+ <input type="search" id="gitFilter" placeholder="Filter commands, for example undo or branch" aria-label="Filter Git commands">
+ <div class="scroll"><table class="stack" id="gitTable"><thead><tr><th>Command</th><th>What it does</th><th>Group</th></tr></thead><tbody></tbody></table></div>
+ <div class="box warn"><b class="t">Danger commands</b><code>git reset --hard</code>, <code>git push --force</code> and <code>git clean -fd</code> delete work, usually for good. Run <code>git status</code> first, and never force-push to a shared branch.</div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Edit, <code>add</code>, <code>commit</code>, <code>push</code>.</li><li>Always work on a branch, never straight on main.</li><li>Pull before you start; commit small and often.</li><li>Revert, don't reset, anything already pushed.</li></ul></div>
+ <div class="choices" data-l="git"></div>
+</article>
+
+<!-- ================= SIM ================= -->
+<article id="sim" data-g="Code" data-t="Git simulator" hidden>
+ <p class="kicker">Code</p>
+ <h1>Git simulator</h1>
+ <div class="box short"><b class="t">In short</b>Type real Git commands or tap the buttons and watch the history tree change. Each dot is a commit, each coloured line a branch, and <b>HEAD</b> marks where you are. Nothing on your computer changes.</div>
+ <div class="btns">
+  <button type="button" data-run="git add . && git commit -m &quot;Update&quot;">Save work</button>
+  <button type="button" id="bNew">New branch</button>
+  <button type="button" data-run="git switch main">Go to main</button>
+  <button type="button" id="bMerge">Merge into main</button>
+  <button type="button" id="bStory" class="go">Play a feature story</button>
+  <button type="button" data-run="git init">Start over</button>
+ </div>
+ <div class="status" id="simStatus"></div>
+ <div class="sim">
+  <div class="graph scroll" id="graph" aria-label="Commit graph"></div>
+  <div class="term">
+   <div class="out" id="out" aria-live="polite"></div>
+   <form id="cmdForm"><input type="text" id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="git switch -c login" aria-label="Git command"><button type="submit">Run</button></form>
+  </div>
+ </div>
+ <h2>Try these exercises</h2>
+ <ol class="steps">
+  <li><div><b>Make a feature branch</b><p>Type <code>git switch -c login</code>, then <code>git add .</code> and <code>git commit -m "Login form"</code>. A new coloured line appears.</p></div></li>
+  <li><div><b>Fast-forward merge</b><p><code>git switch main</code> then <code>git merge login</code>. Main had no new commits, so its label just slides forward.</p></div></li>
+  <li><div><b>A real merge commit</b><p>Make a branch, commit on it, go back to main, commit on main too, then merge. Now the merge commit has two parents.</p></div></li>
+  <li><div><b>Undo safely</b><p><code>git revert</code> adds a commit that undoes the last one. Compare with <code>git reset --hard HEAD~1</code>, which drops it.</p></div></li>
+  <li><div><b>Clean up</b><p><code>git branch -d login</code> removes the label after merging. The commits stay in history.</p></div></li>
+ </ol>
+ <p>Supported: <code>add</code> <code>commit -m</code> <code>branch</code> <code>branch -d</code> <code>switch</code> <code>switch -c</code> <code>checkout -b</code> <code>merge</code> <code>revert</code> <code>reset --hard HEAD~1</code> <code>log</code> <code>status</code> <code>push</code> <code>pull</code> <code>help</code>. Chain commands with <code>&amp;&amp;</code>.</p>
+</article>
+
+<!-- ================= GITHUB ================= -->
+<article id="github" data-g="Code" data-t="GitHub and pull requests" hidden>
+ <p class="kicker">Code</p>
+ <h1>GitHub and pull requests</h1>
+ <div class="box short"><b class="t">In short</b>Git is the tool on your PC; GitHub is the website where the team shares repos, reviews each other's work in pull requests, tracks tasks and runs automation. GitLab and Bitbucket do the same job.</div>
+ <h2>The pull request flow</h2>
+ <div class="flow">
+  <div style="--c:var(--blue)">Branch<small>git switch -c name</small></div><i>›</i>
+  <div style="--c:var(--blue)">Commit<small>Small steps</small></div><i>›</i>
+  <div style="--c:var(--blue)">Push<small>Upload branch</small></div><i>›</i>
+  <div style="--c:var(--amber)">Open PR<small>Please merge this</small></div><i>›</i>
+  <div style="--c:var(--amber)">Review + CI<small>People and robots check</small></div><i>›</i>
+  <div style="--c:var(--green)">Merge<small>Into main, then deploy</small></div>
+ </div>
+ <h2>Writing a good pull request</h2>
+ <ul><li><b>Title:</b> what it does, such as "Add contact form with spam check".</li><li><b>Description:</b> why it is needed, what changed, how to test it, and screenshots for anything visual.</li><li><b>Size:</b> under about 400 changed lines. Big PRs get skimmed, not reviewed.</li><li><b>Link the task:</b> "Closes #42" closes that issue when merged.</li></ul>
+ <h2>Reviewing someone's PR</h2>
+ <ul><li>Read the description first, then the code.</li><li>Check that it does what it says, handles errors and has no secrets.</li><li>Comment on lines, ask questions, suggest; approve or request changes.</li><li>For visual work, open the preview link and check phone and desktop.</li></ul>
+ <h2>Key GitHub features</h2>
+ <div class="grid" id="ghCards"></div>
+ <h2>Connect with an SSH key</h2>
+ <p>So GitHub knows it is you without typing a password each time:</p>
+ <figure class="code"><figcaption>Terminal</figcaption><pre>ssh-keygen -t ed25519 -C "my laptop"   # make a key pair, once
+cat ~/.ssh/id_ed25519.pub              # copy this PUBLIC key
+# GitHub > Settings > SSH and GPG keys > New SSH key > paste
+ssh -T git@github.com                  # test: "Hi username!"</pre></figure>
+ <h2>The gh command line</h2>
+ <figure class="code"><figcaption>Terminal</figcaption><pre>gh auth login            # sign in once
+gh repo clone org/repo   # download a repo
+gh pr create --fill      # open a PR from your branch
+gh pr list               # open PRs
+gh pr checkout 42        # try someone's PR locally
+gh pr merge 42 --squash  # merge it
+gh run watch             # watch CI live</pre></figure>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Nothing reaches main without a PR.</li><li>Small PRs with a clear description get fast, real reviews.</li><li>Protect main: require review and passing checks.</li></ul></div>
+ <div class="choices" data-l="github"></div>
+</article>
+
+<!-- ================= API ================= -->
+<article id="api" data-g="Build" data-t="APIs" hidden>
+ <p class="kicker">Build</p>
+ <h1>APIs</h1>
+ <div class="box short"><b class="t">In short</b>An API is a set of URLs that lets one program ask another for data or actions. Your frontend, a mobile app or a partner sends a <b>request</b> (method, URL, headers, body) and gets a <b>response</b> (status code, headers, body), usually in JSON.</div>
+ <h2>Why APIs?</h2>
+ <p>They separate who shows data from who owns it. One backend can serve your website, your mobile app and partners at once. You also use other companies' APIs instead of building everything: Stripe for payments, Google Maps, SendGrid for email.</p>
+ <h2>A real request and response</h2>
+ <figure class="code"><figcaption>Request</figcaption><pre>POST https://api.example.com/v1/orders?notify=true
+Authorization: Bearer eyJhbGciOi...
+Content-Type: application/json
+Idempotency-Key: 7f3c2a90-order-981
+
+{"product_id": 42, "qty": 2}</pre></figure>
+ <figure class="code"><figcaption>Response</figcaption><pre>HTTP/1.1 201 Created
+Content-Type: application/json
+Location: /v1/orders/981
+X-RateLimit-Remaining: 98
+
+{"id": 981, "status": "pending"}</pre></figure>
+ <h2>Parts of a request</h2>
+ <div class="scroll"><table class="stack" id="apiParts"><thead><tr><th>Part</th><th>In the example</th><th>What it is for</th></tr></thead><tbody></tbody></table></div>
+ <h2>Methods</h2>
+ <p><b>Safe</b> means it changes nothing. <b>Idempotent</b> means sending it twice has the same effect as once, so retrying after a timeout is harmless.</p>
+ <div class="scroll"><table class="stack" id="apiMethods"><thead><tr><th>Method</th><th>Does</th><th>Example</th><th>Safe</th><th>Idempotent</th></tr></thead><tbody></tbody></table></div>
+ <h2>JSON</h2>
+ <p>JSON is the text format almost every API uses. Objects in <code>{ }</code>, lists in <code>[ ]</code>, keys in double quotes. Types: string, number, true/false, null, object, array.</p>
+ <figure class="code"><figcaption>JSON</figcaption><pre>{
+  "id": 42,
+  "name": "Sam",
+  "active": true,
+  "tags": ["vip", "newsletter"],
+  "address": {"city": "Austin", "zip": "78701"}
+}</pre></figure>
+ <h2>Ways to prove who is calling</h2>
+ <div class="grid" id="apiAuth"></div>
+ <h2>Retries and idempotency keys</h2>
+ <p>Networks fail. A client sends "charge $50", the connection drops, and it does not know if the charge happened. If it retries, the customer might pay twice. The fix: the client sends a unique <code>Idempotency-Key</code> header. The server stores the key with the result; if the same key arrives again, it returns the saved result instead of charging again. Stripe works exactly this way.</p>
+ <h2>Rules for a good API</h2>
+ <ol class="steps" id="apiRules"></ol>
+ <h2>An error format that helps the caller</h2>
+ <figure class="code"><figcaption>Response</figcaption><pre>HTTP/1.1 422 Unprocessable Entity
+{
+  "error": {
+    "code": "qty_too_high",
+    "message": "Only 3 left in stock.",
+    "field": "qty"
+  }
+}</pre></figure>
+ <h2>Try an API yourself</h2>
+ <figure class="code"><figcaption>Terminal</figcaption><pre>curl https://api.github.com/repos/vercel/next.js
+curl -X POST https://httpbin.org/post -H "Content-Type: application/json" -d '{"hi":1}'</pre></figure>
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li>Checking permissions only in the frontend. Anyone can call the API directly.</li><li>Returning 200 with an error message inside. Use the right status code.</li><li>Lists with no limit that return 50,000 rows.</li><li>API keys inside frontend code, where anyone can read them.</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Nouns in URLs, verbs in methods: <code>GET /users/42</code>.</li><li>Validate and check permissions on every request.</li><li>Paginate, version (<code>/v1</code>), rate-limit, document.</li></ul></div>
+ <div class="choices" data-l="api"></div>
+</article>
+
+<!-- ================= AUTH ================= -->
+<article id="auth" data-g="Build" data-t="Auth and security" hidden>
+ <p class="kicker">Build</p>
+ <h1>Auth and security</h1>
+ <div class="box short"><b class="t">In short</b><b>Authentication</b> proves who someone is. <b>Authorization</b> decides what they may do. The app remembers a login with a <b>session</b> (server keeps the state) or a <b>token</b> such as a JWT (the client carries signed proof). Then you defend against the common attacks: XSS, CSRF, SQL injection and stolen secrets.</div>
+ <h2>Passwords</h2>
+ <p>Never store a password, not even encrypted. Store a <b>hash</b>: a one-way fingerprint made with <b>bcrypt</b> or <b>argon2</b>. At login you hash what was typed and compare. If the database leaks, attackers get fingerprints, not passwords. Frameworks (Laravel, Django, Rails) and auth providers do this for you.</p>
+ <h2>How sessions work</h2>
+ <ol class="steps">
+  <li><div><b>Log in</b><p>The user sends email and password; the server checks the hash.</p></div></li>
+  <li><div><b>Server stores a session</b><p>It saves "session abc123 = user 42" in the database or Redis.</p></div></li>
+  <li><div><b>Browser gets a cookie</b><p><code>Set-Cookie: sid=abc123; HttpOnly; Secure; SameSite=Lax</code></p></div></li>
+  <li><div><b>Every request</b><p>The browser sends the cookie; the server looks up abc123 and knows it is user 42.</p></div></li>
+  <li><div><b>Log out</b><p>The server deletes the session. It stops working at once, everywhere.</p></div></li>
+ </ol>
+ <h2>How JWTs work</h2>
+ <ol class="steps">
+  <li><div><b>Log in</b><p>The server checks the password, then creates a token holding <code>{"sub": 42, "exp": ...}</code>, signed with a secret.</p></div></li>
+  <li><div><b>Client keeps it</b><p>A mobile app stores it securely; it is sent as <code>Authorization: Bearer ...</code>.</p></div></li>
+  <li><div><b>Any server verifies it</b><p>It checks the signature and expiry. No database lookup needed.</p></div></li>
+  <li><div><b>Expiry and refresh</b><p>Access tokens live minutes; a longer-lived refresh token gets new ones. Logging out means deleting the refresh token.</p></div></li>
+ </ol>
+ <p>A JWT is <b>signed, not encrypted</b>: anyone can read what is inside, so never put secrets in it.</p>
+ <h2>Cookie flags that matter</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Flag</th><th>What it does</th></tr></thead><tbody>
+  <tr><td><code>HttpOnly</code></td><td>Page JavaScript cannot read the cookie, so an XSS attack cannot steal it.</td></tr>
+  <tr><td><code>Secure</code></td><td>Only sent over HTTPS.</td></tr>
+  <tr><td><code>SameSite=Lax</code></td><td>Not sent on most requests started by other sites, which blocks most CSRF.</td></tr>
+  <tr><td><code>Max-Age</code></td><td>How long it lasts.</td></tr>
+ </tbody></table></div>
+ <h2>OAuth: "Log in with Google"</h2>
+ <ol class="steps">
+  <li><div><b>Redirect</b><p>Your app sends the user to Google with your app id and the permissions (scopes) you want.</p></div></li>
+  <li><div><b>User agrees</b><p>Google shows "App wants to see your email". The user clicks Allow.</p></div></li>
+  <li><div><b>Code back</b><p>Google redirects to your callback URL with a one-time code.</p></div></li>
+  <li><div><b>Swap code for tokens</b><p>Your server exchanges the code (plus your client secret) for tokens, then reads the user's profile.</p></div></li>
+ </ol>
+ <h2>The attacks you must know</h2>
+ <div class="grid">
+  <div class="card"><h4>SQL injection</h4><p>User input pasted into SQL runs as SQL: <code>' OR 1=1 --</code>. Fix: parameterised queries or an ORM, always.</p></div>
+  <div class="card"><h4>XSS</h4><p>An attacker gets their script onto your page (via a comment field, say) and it runs for every visitor. Fix: escape output (frameworks do this by default), a Content-Security-Policy header, HttpOnly cookies.</p></div>
+  <div class="card"><h4>CSRF</h4><p>Another site makes the user's browser send a request to yours with their cookie. Fix: SameSite cookies plus CSRF tokens on forms.</p></div>
+  <div class="card"><h4>Broken access control</h4><p>User 5 changes the URL to /orders/6 and sees it. Fix: check ownership on the server in every handler.</p></div>
+  <div class="card"><h4>Leaked secrets</h4><p>Keys committed to Git or shipped in frontend code. Fix: env vars, .gitignore, secret scanning, rotate anything leaked.</p></div>
+  <div class="card"><h4>Brute force</h4><p>Bots guessing passwords. Fix: rate-limit logins, lock after repeated failures, offer 2FA.</p></div>
+ </div>
+ <h2>CORS</h2>
+ <p>Browsers block a page on <code>site-a.com</code> from reading responses from <code>api.site-b.com</code> unless the API says it is allowed, with a header like <code>Access-Control-Allow-Origin: https://site-a.com</code>. CORS errors are fixed on the <b>API server</b>, by allowing your frontend's exact origin. Do not use <code>*</code> on APIs that use cookies. CORS protects browser users; it does not stop curl or other servers.</p>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Hash passwords with bcrypt or argon2, or use a provider.</li><li>Sessions in HttpOnly, Secure, SameSite cookies by default.</li><li>Check authorization on every request on the server.</li><li>Parameterised queries, escaped output, secrets in env vars.</li></ul></div>
+ <div class="choices" data-l="auth"></div>
+</article>
+
+<!-- ================= REALTIME ================= -->
+<article id="realtime" data-g="Build" data-t="Webhooks, real-time and jobs" hidden>
+ <p class="kicker">Build</p>
+ <h1>Webhooks, real-time and background jobs</h1>
+ <div class="box short"><b class="t">In short</b>Some work doesn't fit "user asks, server answers right away". <b>Webhooks</b> let other services tell you about events. <b>Polling</b>, <b>SSE</b> and <b>WebSockets</b> keep screens live. <b>Queues</b>, <b>workers</b> and <b>cron jobs</b> do slow or scheduled work in the background.</div>
+ <h2>Webhooks</h2>
+ <p>A webhook is a URL on your server that another service calls when something happens: Stripe when a payment succeeds, GitHub when code is pushed, a form tool when someone submits.</p>
+ <div class="flow">
+  <div style="--c:var(--amber)">Event<small>Payment succeeds</small></div><i>›</i>
+  <div style="--c:var(--amber)">POST to you<small>JSON to /webhooks/stripe</small></div><i>›</i>
+  <div style="--c:var(--blue)">Verify<small>Check the signature</small></div><i>›</i>
+  <div style="--c:var(--blue)">Reply 200 fast<small>Queue the real work</small></div><i>›</i>
+  <div style="--c:var(--green)">Process<small>Mark paid, email receipt</small></div>
+ </div>
+ <h3>Doing webhooks properly</h3>
+ <ol class="steps">
+  <li><div><b>Verify the signature</b><p>Anyone can POST to your URL. The provider signs each request with a shared secret; recompute it and reject mismatches.</p></div></li>
+  <li><div><b>Reply within seconds</b><p>Return 200 quickly and put slow work on a queue. Slow replies count as failures and get retried.</p></div></li>
+  <li><div><b>Expect duplicates</b><p>Providers retry, so the same event can arrive twice. Store each event id and skip ones you have already handled.</p></div></li>
+  <li><div><b>Expect wrong order</b><p>"Payment refunded" can arrive before "payment succeeded". Check the current state instead of trusting the order.</p></div></li>
+  <li><div><b>Have a safety net</b><p>A nightly job asks the provider's API for anything you missed while you were down.</p></div></li>
+ </ol>
+ <h2>Polling</h2>
+ <p>Polling is the opposite of a webhook: you ask "anything new?" every few minutes. It is simple and works behind firewalls, but it is slower and wastes requests. Use it when no webhook exists or updates are rare.</p>
+ <h2>Live updates in the browser</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Method</th><th>How it works</th><th>Use for</th></tr></thead><tbody>
+  <tr><td><b>Polling</b></td><td>The browser asks every N seconds.</td><td>Slow-changing status, simple dashboards.</td></tr>
+  <tr><td><b>Long polling</b></td><td>The browser asks and the server holds the request until there is news.</td><td>Older fallback; rarely chosen today.</td></tr>
+  <tr><td><b>Server-Sent Events</b></td><td>One long HTTP response that streams events, server to browser only.</td><td>Notifications, progress, live feeds, AI text streaming.</td></tr>
+  <tr><td><b>WebSocket</b></td><td>A two-way connection that stays open.</td><td>Chat, multiplayer, live collaboration and cursors.</td></tr>
+ </tbody></table></div>
+ <h2>Background jobs</h2>
+ <p>Anything slow (emails, PDFs, image resizing, imports, AI calls) should not make the user wait. The web request puts a <b>job</b> on a <b>queue</b>; a separate <b>worker</b> process takes jobs and runs them.</p>
+ <div class="flow">
+  <div style="--c:var(--blue)">User signs up<small>Request</small></div><i>›</i>
+  <div style="--c:var(--amber)">Add job<small>"send welcome email"</small></div><i>›</i>
+  <div style="--c:var(--green)">Reply at once<small>Account created</small></div><i>›</i>
+  <div style="--c:var(--blue)">Worker<small>Sends email; retries if it fails</small></div>
+ </div>
+ <ul><li><b>Retries with backoff:</b> wait 1s, 4s, 16s between tries, so you don't hammer a struggling service.</li><li><b>Dead-letter queue:</b> jobs that fail every retry are parked for a human to inspect.</li><li><b>Idempotent jobs:</b> running one twice must not double-charge or double-email.</li><li>Tools: BullMQ (Node + Redis), Celery (Python), Laravel Queues, Sidekiq (Ruby), AWS SQS.</li></ul>
+ <h2>Cron jobs</h2>
+ <p>Cron runs tasks on a schedule. The pattern has five fields: minute, hour, day of month, month, day of week.</p>
+ <figure class="code"><figcaption>crontab</figcaption><pre>0 2 * * *     node scripts/nightly-report.js   # every day at 02:00
+*/15 * * * *  node scripts/sync-orders.js      # every 15 minutes
+0 9 * * 1     node scripts/weekly-digest.js    # Mondays at 09:00</pre></figure>
+ <p>Hosts offer this without a server: Vercel Cron, GitHub Actions <code>schedule</code>, Render cron jobs, Cloudflare Cron Triggers.</p>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Webhooks: verify, reply fast, skip duplicates, add a nightly catch-up.</li><li>SSE for one-way live data; WebSocket for two-way.</li><li>Slow work goes to a queue; scheduled work goes to cron.</li></ul></div>
+ <div class="choices" data-l="realtime"></div>
+</article>
+
+<!-- ================= DB ================= -->
+<article id="db" data-g="Build" data-t="Databases and SQL" hidden>
+ <p class="kicker">Build</p>
+ <h1>Databases and SQL</h1>
+ <div class="box short"><b class="t">In short</b>A database stores your app's data safely so it survives restarts and many users can read and write it at once. Relational databases keep data in linked <b>tables</b>, and <b>SQL</b> is the language for reading and changing it.</div>
+ <h2>Tables, keys and relations</h2>
+ <div class="scroll"><table class="stack" id="dbTable"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody></tbody></table></div>
+ <h3>Three kinds of relation</h3>
+ <ul><li><b>One-to-one:</b> a user has one profile. Put <code>user_id</code> on profiles, marked unique.</li><li><b>One-to-many:</b> a user has many orders. Put <code>user_id</code> on orders.</li><li><b>Many-to-many:</b> students take many courses, and courses have many students. Use a <b>join table</b>, <code>enrollments(student_id, course_id)</code>.</li></ul>
+ <h2>Designing a schema, step by step</h2>
+ <ol class="steps">
+  <li><div><b>List the nouns</b><p>From the user stories: users, products, orders, reviews.</p></div></li>
+  <li><div><b>Give each a table and fields</b><p>orders: id, user_id, status, total, created_at.</p></div></li>
+  <li><div><b>Link them</b><p>Foreign keys for one-to-many; join tables for many-to-many.</p></div></li>
+  <li><div><b>Add rules</b><p>NOT NULL, UNIQUE (email), CHECK (qty &gt; 0), defaults.</p></div></li>
+  <li><div><b>Index what you search</b><p>Foreign keys and columns used in WHERE or ORDER BY.</p></div></li>
+ </ol>
+ <h2>SQL you will use every day</h2>
+ <figure class="code"><figcaption>SQL</figcaption><pre>-- make tables
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE orders (
+  id INTEGER PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id),
+  total REAL
+);
+
+-- Create, Read, Update, Delete (CRUD)
+INSERT INTO users (name, email) VALUES ('Sam', 'sam@example.com');
+SELECT * FROM users WHERE id = 1;
+SELECT name FROM users ORDER BY created_at DESC LIMIT 10;
+UPDATE users SET name = 'Sam K' WHERE id = 1;
+DELETE FROM users WHERE id = 1;
+
+-- combine tables
+SELECT u.name, o.total
+FROM orders o JOIN users u ON u.id = o.user_id;
+
+-- users with no orders (LEFT JOIN keeps unmatched rows)
+SELECT u.name FROM users u
+LEFT JOIN orders o ON o.user_id = u.id
+WHERE o.id IS NULL;
+
+-- totals per person
+SELECT user_id, COUNT(*) AS orders, SUM(total) AS spent
+FROM orders GROUP BY user_id HAVING SUM(total) &gt; 100;
+
+-- faster lookups
+CREATE INDEX idx_orders_user ON orders(user_id);</pre></figure>
+ <h2>Transactions</h2>
+ <p>A transaction groups changes so they all succeed or none do. Moving $50 between accounts is two updates; if the server crashes between them, money must not vanish.</p>
+ <figure class="code"><figcaption>SQL</figcaption><pre>BEGIN;
+UPDATE accounts SET bal = bal - 50 WHERE id = 1;
+UPDATE accounts SET bal = bal + 50 WHERE id = 2;
+COMMIT;   -- or ROLLBACK to cancel both</pre></figure>
+ <p>Databases promise <b>ACID</b>: Atomic (all or nothing), Consistent (rules always hold), Isolated (transactions don't see each other's half-done work), Durable (committed means saved, even after a crash).</p>
+ <h2>Indexes</h2>
+ <p>Without an index, finding <code>WHERE email = ...</code> means reading every row. An index is a sorted lookup like the index at the back of a book. Add one on foreign keys and on columns you filter or sort by. Too many indexes slow down writes, so add them where queries are slow.</p>
+ <h2>Migrations</h2>
+ <p>A migration is a file that changes the structure: "add column phone to users". Files are numbered and committed to Git, and every environment (your PC, staging, production) runs them in order, so all databases match. Tools: Prisma Migrate, Laravel and Django migrations, Knex, Flyway.</p>
+ <h2>SQLite in the terminal</h2>
+ <figure class="code"><figcaption>sqlite3</figcaption><pre>sqlite3 app.db        # open (or create) the file
+.tables               # list tables
+.schema users         # show a table's columns
+.headers on
+.mode column          # readable output
+.import data.csv users
+.backup backup.db     # copy the database
+.quit</pre></figure>
+ <p>From code, always pass values as parameters (the <code>?</code>). That stops SQL injection.</p>
+ <figure class="code"><figcaption>Python</figcaption><pre>import sqlite3
+con = sqlite3.connect("app.db")
+rows = con.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchall()</pre></figure>
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li><code>UPDATE</code> or <code>DELETE</code> without <code>WHERE</code> changes every row. Run the WHERE as a SELECT first.</li><li>No backups, or backups never test-restored.</li><li>The N+1 problem: loading 100 orders, then running one query per order for its user. Use a JOIN or the ORM's eager loading.</li><li>Storing money as floating-point numbers. Use integers (cents) or DECIMAL.</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>PostgreSQL is the default for web apps; SQLite for small, single-machine apps.</li><li>Foreign keys link tables; join tables for many-to-many.</li><li>Index what you search; use transactions for multi-step changes.</li><li>Schema changes go through migrations in Git.</li></ul></div>
+ <div class="choices" data-l="db"></div>
+</article>
+
+<!-- ================= CACHE ================= -->
+<article id="cache" data-g="Build" data-t="Caching and Redis" hidden>
+ <p class="kicker">Build</p>
+ <h1>Caching and Redis</h1>
+ <div class="box short"><b class="t">In short</b>A cache keeps a ready-made answer so you don't rebuild it on every request. Caches live in the browser, on a CDN, in your app's memory, or in <b>Redis</b>, a very fast in-memory store. The hard part is not caching; it is knowing when the cached answer is out of date.</div>
+ <h2>Where caches live</h2>
+ <div class="flow">
+  <div style="--c:var(--red)">Browser<small>Cache-Control headers</small></div><i>›</i>
+  <div style="--c:var(--amber)">CDN<small>Pages, images, CSS</small></div><i>›</i>
+  <div style="--c:var(--blue)">App / Redis<small>Query results, sessions</small></div><i>›</i>
+  <div style="--c:var(--green)">Database<small>Its own memory cache</small></div>
+ </div>
+ <p>The closer to the user the cache is, the faster it is, and the harder it is to clear.</p>
+ <h2>The usual pattern: cache-aside</h2>
+ <ol class="steps">
+  <li><div><b>Look in the cache</b><p>Key such as <code>product:42</code>.</p></div></li>
+  <li><div><b>Hit: return it</b><p>Under a millisecond.</p></div></li>
+  <li><div><b>Miss: ask the database</b><p>Then store the answer in the cache with an expiry (TTL), such as 5 minutes.</p></div></li>
+  <li><div><b>On change: delete the key</b><p>When product 42 is edited, delete <code>product:42</code> so the next read gets fresh data.</p></div></li>
+ </ol>
+ <h2>Redis</h2>
+ <p>Redis keeps data in memory, so reads and writes take well under a millisecond. Beyond caching it is used for:</p>
+ <ul><li><b>Sessions</b> shared by several app servers.</li><li><b>Rate-limit counters:</b> <code>INCR</code> plus <code>EXPIRE</code>.</li><li><b>Queues</b> for background jobs (BullMQ, Sidekiq).</li><li><b>Pub/sub</b> to fan out WebSocket messages across servers.</li><li><b>Leaderboards</b> with sorted sets.</li></ul>
+ <figure class="code"><figcaption>redis-cli</figcaption><pre>SET product:42 '{"name":"Mug","price":12}' EX 300   # store for 300 s
+GET product:42                                        # read it
+DEL product:42                                        # invalidate
+INCR login_fail:203.0.113.5                           # count attempts
+EXPIRE login_fail:203.0.113.5 900                     # reset after 15 min
+TTL product:42                                        # seconds left</pre></figure>
+ <p>Managed Redis: Upstash, Redis Cloud, AWS ElastiCache. <b>Valkey</b> is an open-source fork that works the same way.</p>
+ <h2>HTTP caching headers</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Header</th><th>Meaning</th></tr></thead><tbody>
+  <tr><td><code>Cache-Control: public, max-age=31536000, immutable</code></td><td>Cache for a year. Use for files with a hash in the name, like app.3f9a.js.</td></tr>
+  <tr><td><code>Cache-Control: no-store</code></td><td>Never cache. Use for private pages and account data.</td></tr>
+  <tr><td><code>Cache-Control: max-age=60, stale-while-revalidate=300</code></td><td>Fresh for a minute, then serve the old copy while fetching a new one.</td></tr>
+  <tr><td><code>ETag</code></td><td>A version tag; the browser asks "changed?" and gets 304 Not Modified if not.</td></tr>
+ </tbody></table></div>
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li>Caching per-user pages on a CDN, so one user sees another's account.</li><li>No expiry, so stale data lives forever.</li><li>Using Redis as the only copy of important data.</li><li>Caching before measuring. Fix the slow query first; cache second.</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Cache what is read often and changes rarely, always with a TTL.</li><li>Delete the key when the data changes.</li><li>Redis is for speed and counters, not as your system of record.</li></ul></div>
+ <div class="choices" data-l="cache"></div>
+</article>
+
+<!-- ================= FRONTEND ================= -->
+<article id="frontend" data-g="Build" data-t="Frontend and builds" hidden>
+ <p class="kicker">Build</p>
+ <h1>Frontend, rendering and builds</h1>
+ <div class="box short"><b class="t">In short</b>The frontend is what runs in the browser. You decide <b>where HTML is made</b> (at build time, on the server per request, or in the browser), and a <b>build</b> step turns your source code into small, fast files the browser can load.</div>
+ <h2>Three ways to render a page</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Method</th><th>When HTML is made</th><th>Best for</th><th>Cost</th></tr></thead><tbody>
+  <tr><td><b>Static (SSG)</b></td><td>Once, at deploy</td><td>Marketing, blogs, docs</td><td>Rebuild to change content</td></tr>
+  <tr><td><b>Server (SSR)</b></td><td>On every request</td><td>Fresh or per-user data that needs SEO</td><td>Server work per visit</td></tr>
+  <tr><td><b>Client (CSR / SPA)</b></td><td>In the browser, by JavaScript</td><td>Apps behind a login</td><td>Blank until JS loads; weak SEO</td></tr>
+ </tbody></table></div>
+ <p>Modern frameworks (Next.js, Nuxt, SvelteKit, Astro) let you choose per page. <b>ISR</b> (incremental static regeneration) is static pages that quietly rebuild every N minutes.</p>
+ <h2>What a build does</h2>
+ <div class="flow">
+  <div style="--c:var(--blue)">Compile<small>TypeScript, JSX to JS</small></div><i>›</i>
+  <div style="--c:var(--blue)">Bundle<small>Many files into a few</small></div><i>›</i>
+  <div style="--c:var(--amber)">Minify<small>Remove spaces, shorten names</small></div><i>›</i>
+  <div style="--c:var(--amber)">Optimise<small>Images, CSS, split code</small></div><i>›</i>
+  <div style="--c:var(--green)">Output<small>dist/ or .next/ to deploy</small></div>
+ </div>
+ <ul><li><b>Compile / transpile:</b> translate code into what browsers understand.</li><li><b>Bundle:</b> Vite, webpack or esbuild join hundreds of files so the browser makes few requests.</li><li><b>Tree-shaking:</b> drop code you never use.</li><li><b>Code splitting:</b> load each page's code only when that page opens.</li><li><b>Hashing file names:</b> <code>app.3f9a.js</code> can be cached forever, because a new version gets a new name.</li></ul>
+ <h2>Performance basics: Core Web Vitals</h2>
+ <div class="grid">
+  <div class="card"><h4>LCP under 2.5 s</h4><p>Largest content paint: when the main content shows. Fix with compressed images, a CDN, and less blocking JS.</p></div>
+  <div class="card"><h4>INP under 200 ms</h4><p>How fast the page reacts to clicks. Fix with less JavaScript on the main thread.</p></div>
+  <div class="card"><h4>CLS under 0.1</h4><p>How much things jump while loading. Fix by giving images and embeds set sizes.</p></div>
+ </div>
+ <h2>Accessibility basics</h2>
+ <ul><li>Real buttons and links, not clickable divs.</li><li>Every image has alt text; every input has a label.</li><li>Text contrast at least 4.5:1; visible focus outlines.</li><li>Everything works with the keyboard alone.</li></ul>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Static first, server rendering where data must be fresh, client rendering behind logins.</li><li>Compile is one step inside the build.</li><li>Measure with Lighthouse or PageSpeed Insights.</li></ul></div>
+ <div class="choices" data-l="frontend"></div>
+</article>
+
+<!-- ================= CICD ================= -->
+<article id="cicd" data-g="Ship and run" data-t="CI/CD" hidden>
+ <p class="kicker">Ship and run</p>
+ <h1>CI/CD</h1>
+ <div class="box short"><b class="t">In short</b><b>CI</b> (continuous integration) means a robot installs, tests and builds every push, so broken code is caught before it merges. <b>CD</b> (continuous delivery or deployment) means passing code ships to servers automatically, the same way every time, with no copying files by hand.</div>
+ <h2>Why automate?</h2>
+ <ul><li>Every change is checked the same way: nobody forgets to run tests.</li><li>Deploys become boring and repeatable, so you can ship small changes often.</li><li>Rolling back is one click, because every version is built and kept.</li></ul>
+ <h2>The pipeline</h2>
+ <div class="flow">
+  <div style="--c:var(--blue)">Push / PR</div><i>›</i>
+  <div style="--c:var(--blue)">Install<small>npm ci</small></div><i>›</i>
+  <div style="--c:var(--blue)">Lint + test</div><i>›</i>
+  <div style="--c:var(--blue)">Build</div><i>›</i>
+  <div style="--c:var(--amber)">Staging<small>QA here</small></div><i>›</i>
+  <div style="--c:var(--green)">Production</div><i>›</i>
+  <div style="--c:var(--green)">Monitor</div>
+ </div>
+ <h2>A GitHub Actions workflow</h2>
+ <p>Save as <code>.github/workflows/ci.yml</code>. GitHub runs it on every push and pull request.</p>
+ <figure class="code"><figcaption>.github/workflows/ci.yml</figcaption><pre>name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:            # also run on every PR
+
+jobs:
+  test:
+    runs-on: ubuntu-latest # a fresh Linux machine from GitHub
+    steps:
+      - uses: actions/checkout@v4     # get the code
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm                  # reuse downloads between runs
+      - run: npm ci                   # install exact versions
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  deploy:
+    needs: test                       # only if tests passed
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production           # can require a manual approval
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./deploy.sh
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}   # repo Settings > Secrets</pre></figure>
+ <div class="grid">
+  <div class="card"><h4>Workflow</h4><p>The YAML file: when to run, and what.</p></div>
+  <div class="card"><h4>Trigger (on:)</h4><p>Push, pull request, schedule, or a manual button (workflow_dispatch).</p></div>
+  <div class="card"><h4>Job and step</h4><p>A job runs on one machine; steps are its commands, in order. Jobs run in parallel unless <code>needs:</code> chains them.</p></div>
+  <div class="card"><h4>Runner</h4><p>The machine that runs a job: GitHub-hosted or your own.</p></div>
+  <div class="card"><h4>Secrets</h4><p>Encrypted values (keys, tokens) the workflow can read but logs hide.</p></div>
+  <div class="card"><h4>Artifacts and cache</h4><p>Saved build output, and reused downloads that make runs faster.</p></div>
+ </div>
+ <h2>Environments</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Environment</th><th>Who uses it</th><th>Data</th></tr></thead><tbody>
+  <tr><td>Local</td><td>You, while coding</td><td>Seed or fake data</td></tr>
+  <tr><td>Preview</td><td>Reviewers, one per pull request</td><td>Test data</td></tr>
+  <tr><td>Staging</td><td>QA and client sign-off</td><td>A copy close to production, with private data removed</td></tr>
+  <tr><td>Production</td><td>Real users</td><td>Real data; back it up</td></tr>
+ </tbody></table></div>
+ <p>Each environment has its own env vars and secrets. Never point staging at the production database.</p>
+ <h2>Rolling back</h2>
+ <p>Something broke after a deploy? First restore service, then investigate. On Vercel or Netlify, "promote" the previous deploy. On your own pipeline, redeploy the last good commit or tag, or <code>git revert</code> the bad commit and let CI ship it. Database migrations need a plan too: prefer changes that old code can live with (add a column before using it; remove it in a later release).</p>
+ <div class="box remember"><b class="t">Remember</b><ul><li>CI runs on every PR; main is protected by it.</li><li>Auto-deploy to staging; production by click or automatically once you trust your tests.</li><li>Secrets live in the CI's secret store, never in YAML.</li><li>Know your rollback before you need it.</li></ul></div>
+ <div class="choices" data-l="cicd"></div>
+</article>
+
+<!-- ================= HOSTING ================= -->
+<article id="hosting" data-g="Ship and run" data-t="Hosting, Docker and deploy" hidden>
+ <p class="kicker">Ship and run</p>
+ <h1>Hosting, Docker and deploy</h1>
+ <div class="box short"><b class="t">In short</b>Your code needs a computer that is always online. You can rent a managed platform that runs it for you (<b>PaaS</b>), rent a bare server and set it up yourself (<b>VPS</b>), run functions on demand (<b>serverless</b>), or package it in <b>Docker containers</b> and run those anywhere. Bigger setups use <b>Kubernetes</b> to manage many containers.</div>
+ <h2>Hosting options, simplest first</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Examples</th><th>You manage</th><th>Good for</th></tr></thead><tbody>
+  <tr><td>Static hosting</td><td>Netlify, Cloudflare Pages, GitHub Pages</td><td>Nothing</td><td>Static sites</td></tr>
+  <tr><td>Managed CMS hosting</td><td>WP Engine, Kinsta</td><td>Content and plugins</td><td>WordPress</td></tr>
+  <tr><td>PaaS</td><td>Vercel, Render, Railway, Fly.io, Heroku</td><td>Your code and env vars</td><td>Most web apps</td></tr>
+  <tr><td>Serverless</td><td>AWS Lambda, Vercel Functions, Cloudflare Workers</td><td>Functions</td><td>Spiky traffic, webhooks, small APIs</td></tr>
+  <tr><td>VPS</td><td>DigitalOcean, Hetzner, Linode, Lightsail</td><td>OS, security, web server, backups</td><td>Cheap fixed cost, full control</td></tr>
+  <tr><td>Managed containers</td><td>Cloud Run, AWS ECS, Fly.io</td><td>Docker images</td><td>Several services, custom runtimes</td></tr>
+  <tr><td>Kubernetes</td><td>EKS, GKE, AKS</td><td>Cluster, configs, networking</td><td>Large systems with an ops team</td></tr>
+ </tbody></table></div>
+ <h2>Docker</h2>
+ <p>Docker packs your app with its exact runtime and libraries into an <b>image</b>. Running an image gives a <b>container</b>. Because the package is the same everywhere, "works on my machine" problems disappear.</p>
+ <figure class="code"><figcaption>Dockerfile</figcaption><pre>FROM node:20-alpine          # start from a small Node image
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci                   # install exact dependencies
+COPY . .
+RUN npm run build
+EXPOSE 3000
+CMD ["npm", "start"]         # what runs when the container starts</pre></figure>
+ <figure class="code"><figcaption>compose.yml (app + database together)</figcaption><pre>services:
+  web:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgres://app:secret@db:5432/app
+    depends_on: [db]
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+    volumes: ["pgdata:/var/lib/postgresql/data"]   # keep data between restarts
+volumes:
+  pgdata:</pre></figure>
+ <figure class="code"><figcaption>Terminal</figcaption><pre>docker build -t myapp .      # make an image
+docker run -p 3000:3000 myapp
+docker compose up -d         # start everything in compose.yml
+docker compose logs -f web   # watch logs
+docker ps                    # running containers</pre></figure>
+ <h2>Kubernetes words</h2>
+ <div class="grid">
+  <div class="card"><h4>Cluster and node</h4><p>A group of machines (nodes) that Kubernetes treats as one.</p></div>
+  <div class="card"><h4>Pod</h4><p>One or more containers running together; the smallest unit.</p></div>
+  <div class="card"><h4>Deployment</h4><p>"Keep 3 copies of this pod running; replace them gradually on update."</p></div>
+  <div class="card"><h4>Service and Ingress</h4><p>A stable address for a group of pods, and the router that brings internet traffic in.</p></div>
+ </div>
+ <h2>Reverse proxy</h2>
+ <p>A reverse proxy (Nginx, Caddy, Traefik) sits in front of your app. It handles HTTPS certificates, compression, static files and routing, then passes requests to your app on an internal port.</p>
+ <figure class="code"><figcaption>/etc/nginx/sites-available/example.com</figcaption><pre>server {
+  server_name example.com;
+  location / {
+    proxy_pass http://127.0.0.1:3000;   # your app
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+}
+# then: sudo certbot --nginx -d example.com   (free HTTPS)</pre></figure>
+ <h2>Deploying to a VPS, step by step</h2>
+ <ol class="steps">
+  <li><div><b>Create the server</b><p>Ubuntu LTS, add your SSH key, note the IP.</p></div></li>
+  <li><div><b>Secure it</b><p>Create a non-root user, turn off password login, enable the firewall (allow 22, 80, 443), turn on automatic security updates.</p></div></li>
+  <li><div><b>Install the runtime</b><p>Node, PHP or Python, or just Docker.</p></div></li>
+  <li><div><b>Get the code</b><p><code>git clone</code>, add the <code>.env</code>, install and build.</p></div></li>
+  <li><div><b>Keep it running</b><p>A process manager (pm2, systemd) or Docker restarts it on crash and reboot.</p></div></li>
+  <li><div><b>Front door</b><p>Nginx or Caddy plus a Let's Encrypt certificate.</p></div></li>
+  <li><div><b>Point DNS</b><p>An A record to the server IP.</p></div></li>
+  <li><div><b>Back up and monitor</b><p>Database backups off the server, uptime checks, log rotation.</p></div></li>
+ </ol>
+ <p>That list is the hidden cost of a VPS. A PaaS does steps 2 to 8 for you.</p>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Start on a PaaS; move when cost or limits force you to.</li><li>Docker makes environments identical; Kubernetes is for many containers at scale.</li><li>A reverse proxy handles HTTPS and routing in front of your app.</li></ul></div>
+ <div class="choices" data-l="hosting"></div>
+</article>
+
+<!-- ================= SCALE ================= -->
+<article id="scale" data-g="Ship and run" data-t="Scaling and reliability" hidden>
+ <p class="kicker">Ship and run</p>
+ <h1>Scaling and reliability</h1>
+ <div class="box short"><b class="t">In short</b>Scaling means handling more users without slowing down; reliability means staying up when parts fail. Measure first, fix slow code and queries, then add capacity: bigger machines, more machines behind a <b>load balancer</b>, <b>caches</b>, <b>queues</b> and <b>rate limits</b>. Watch everything with logs, metrics and alerts, and keep tested backups.</div>
+ <h2>The order to scale in</h2>
+ <ol class="steps">
+  <li><div><b>Measure</b><p>Find the actual bottleneck with monitoring: slow queries, CPU, memory, a slow external API.</p></div></li>
+  <li><div><b>Fix the code</b><p>Add missing indexes, remove N+1 queries, stop loading what you don't show. This is often a 10x win for free.</p></div></li>
+  <li><div><b>Cache</b><p>CDN for files and pages, Redis for repeated queries.</p></div></li>
+  <li><div><b>Move slow work to queues</b><p>Requests stay fast while workers grind.</p></div></li>
+  <li><div><b>Scale up</b><p>A bigger server or database plan.</p></div></li>
+  <li><div><b>Scale out</b><p>Several stateless app servers behind a load balancer; database read replicas.</p></div></li>
+  <li><div><b>Split</b><p>Only now consider separate services, sharding or multi-region.</p></div></li>
+ </ol>
+ <h2>Load balancers</h2>
+ <p>A load balancer receives all traffic and spreads it over several app servers. It sends a <b>health check</b> (a request to <code>/health</code>) every few seconds and stops sending traffic to servers that fail. That gives you capacity and zero-downtime deploys: take one server out, update it, put it back.</p>
+ <p>Ways to spread traffic: <b>round robin</b> (take turns), <b>least connections</b> (the least busy server), <b>IP hash</b> (the same visitor always reaches the same server; avoid relying on it). It only works if app servers are <b>stateless</b>: sessions in Redis or the DB, uploads in object storage.</p>
+ <h2>Rate limiting and throttling</h2>
+ <p><b>Rate limiting</b> caps requests, for example 100 per minute per user or IP. Over the cap gets <code>429 Too Many Requests</code> with a <code>Retry-After</code> header. <b>Throttling</b> slows things down instead of refusing: requests wait in line or are spaced out.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Algorithm</th><th>How it works</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Fixed window</td><td>Count requests per clock minute.</td><td>Simple; allows bursts at the minute boundary.</td></tr>
+  <tr><td>Sliding window</td><td>Count requests in the last 60 seconds.</td><td>Smoother and fairer.</td></tr>
+  <tr><td>Token bucket</td><td>A bucket refills with tokens at a steady rate; each request spends one.</td><td>Allows short bursts but limits the average. Very common.</td></tr>
+  <tr><td>Leaky bucket</td><td>Requests queue and drain at a fixed speed.</td><td>This is throttling: smooth output.</td></tr>
+ </tbody></table></div>
+ <p>Rate-limit logins, sign-ups, password resets, public APIs and anything that costs money per call (SMS, AI). Tools: Cloudflare rules, your framework's middleware, or Redis counters.</p>
+ <h2>Database scaling</h2>
+ <ul><li><b>Indexes and query fixes</b> first.</li><li><b>Connection pooling</b> (PgBouncer, or Supabase and Neon's built-in pooler) so many app instances share a few DB connections.</li><li><b>Read replicas:</b> copies that serve reads; writes still go to the main database.</li><li><b>Sharding:</b> splitting data across databases by customer or region. Complex; last resort.</li></ul>
+ <h2>Observability: logs, metrics, traces</h2>
+ <div class="grid">
+  <div class="card"><h4>Logs</h4><p>Event records with detail. Use structured JSON logs with a request id. Tools: Better Stack, Datadog, CloudWatch.</p></div>
+  <div class="card"><h4>Metrics</h4><p>Numbers over time: requests per second, error rate, p95 latency, CPU. Tools: Grafana, Prometheus, Datadog.</p></div>
+  <div class="card"><h4>Traces</h4><p>One request's path through every service, with timings. Tools: OpenTelemetry, Honeycomb.</p></div>
+  <div class="card"><h4>Errors</h4><p>Exceptions grouped, with stack traces and the user affected. Tools: Sentry.</p></div>
+  <div class="card"><h4>Uptime</h4><p>An outside robot checks your site every minute and alerts you. Tools: UptimeRobot, Better Stack.</p></div>
+ </div>
+ <h2>Backups and recovery</h2>
+ <p>Two numbers to agree with the client: <b>RPO</b>, how much data you can afford to lose (for example 1 hour, so back up hourly), and <b>RTO</b>, how long you can be down (for example 4 hours). Follow the <b>3-2-1 rule</b>: 3 copies, on 2 kinds of storage, 1 off-site. Test a restore every few months; an untested backup is a hope, not a backup.</p>
+ <h2>Single points of failure</h2>
+ <p>Ask of every box in your diagram: "if this dies, what happens?" One server, one database, one region, one person who knows the password. Remove the ones that matter, or accept and write down the risk.</p>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Measure, fix queries, cache, queue, scale up, scale out, in that order.</li><li>Stateless app servers behind a load balancer with health checks.</li><li>Rate-limit what others send you; throttle what you send others.</li><li>Logs, metrics, error tracking, uptime alerts, tested backups.</li></ul></div>
+ <div class="choices" data-l="scale"></div>
+</article>
+
+<!-- ================= CHECKLIST ================= -->
+<article id="checklist" data-g="Ship and run" data-t="Launch checklist" hidden>
+ <p class="kicker">Ship and run</p>
+ <h1>Launch checklist</h1>
+ <div class="box short"><b class="t">In short</b>Tick these before a site goes live. Your ticks stay in this browser.</div>
+ <ul class="checks" id="checks"></ul>
+ <p style="margin-top:14px"><button type="button" id="clearChecks">Clear ticks</button></p>
+</article>
+
+<!-- ================= DESIGN ================= -->
+<article id="design" data-g="Design" data-t="System design method" hidden>
+ <p class="kicker">Design</p>
+ <h1>System design: how to analyse a project</h1>
+ <div class="box short"><b class="t">In short</b>System design means deciding which pieces an app needs and how they talk, before writing code. Start from users and their tasks, model the data, walk each action through the system, size it honestly, and choose the simplest setup that works. Rent everything that is not your core product.</div>
+ <h2>The seven steps</h2>
+ <ol class="steps">
+  <li><div><b>Who uses it, and what do they do?</b><p>Write 5 to 10 user stories: "As a customer I can book a slot." These are the features. Everything else waits.</p></div></li>
+  <li><div><b>What data is there?</b><p>The nouns become tables: users, bookings, slots. Note the links: one user has many bookings.</p></div></li>
+  <li><div><b>Walk each action through the system</b><p>"User clicks Book": browser, API, check the slot is free, save the booking, take payment, send email. Draw it as boxes and arrows.</p></div></li>
+  <li><div><b>Size it</b><p>Users per day, data per year, peak traffic, budget, and what the team already knows. 500 users a day is small; don't build for a million.</p></div></li>
+  <li><div><b>Choose the architecture</b><p>The lowest rung of the ladder below that meets the need.</p></div></li>
+  <li><div><b>Choose the services</b><p>Hosting, database, auth, file storage, email, payments, analytics, monitoring. Prefer managed.</p></div></li>
+  <li><div><b>Plan for failure</b><p>Backups, monitoring, secrets, staging, rollback, rate limits, and who gets the alert at 2 AM.</p></div></li>
+ </ol>
+ <h2>Questions to ask the client</h2>
+ <div class="grid" id="asks"></div>
+ <h2>Worked example: a booking app for a salon</h2>
+ <details open><summary>1. Requirements</summary>
+  <ul><li>Customers see free slots, book, pay a deposit, get confirmation and reminder emails.</li><li>Staff see the day's bookings and can block time off.</li><li>The owner sees revenue per week.</li><li>About 300 bookings a week, one city, staff of 6.</li></ul></details>
+ <details><summary>2. Data model</summary>
+  <ul><li><code>users</code> (id, name, email, role: customer/staff/owner)</li><li><code>services</code> (id, name, minutes, price)</li><li><code>bookings</code> (id, customer_id, staff_id, service_id, starts_at, status, payment_id)</li><li><code>time_off</code> (id, staff_id, starts_at, ends_at)</li><li>Unique rule: one staff member cannot have two bookings at the same time.</li></ul></details>
+ <details><summary>3. API endpoints</summary>
+  <ul><li><code>GET /v1/slots?service=3&amp;date=2027-01-12</code></li><li><code>POST /v1/bookings</code> with an Idempotency-Key</li><li><code>POST /v1/webhooks/stripe</code> to mark the deposit as paid</li><li><code>GET /v1/staff/me/bookings?date=...</code></li><li><code>GET /v1/reports/revenue?week=...</code> (owner only)</li></ul></details>
+ <details><summary>4. Architecture and services</summary>
+  <ul><li>A monolith in Next.js on Vercel, or Laravel on Render.</li><li>PostgreSQL (Supabase or Neon), using a transaction so two people cannot book the same slot.</li><li>Auth: magic-link email for customers, passwords plus 2FA for staff.</li><li>Stripe Checkout for deposits, plus its webhook.</li><li>A queue or a scheduled job sends reminder emails 24 hours ahead through Postmark.</li><li>Sentry for errors, UptimeRobot, daily database backups.</li></ul></details>
+ <details><summary>5. What we deliberately skipped, and why</summary>
+  <ul><li>No microservices: one small team, low traffic.</li><li>No Redis: 300 bookings a week needs no cache.</li><li>No mobile app: a responsive web app plus calendar invites covers it.</li><li>No Kubernetes: the PaaS handles scaling and deploys.</li></ul></details>
+ <h2>Architecture ladder: simple to complex</h2>
+ <div id="ladder"></div>
+ <h2>Building blocks of a bigger system</h2>
+ <div class="flow">
+  <div style="--c:var(--red)">Users</div><i>›</i>
+  <div style="--c:var(--amber)">DNS + CDN</div><i>›</i>
+  <div style="--c:var(--amber)">Load balancer</div><i>›</i>
+  <div style="--c:var(--blue)">App servers<small>stateless, 2 or more</small></div><i>›</i>
+  <div style="--c:var(--green)">Cache<small>Redis</small></div><i>›</i>
+  <div style="--c:var(--green)">Database<small>+ replica</small></div>
+ </div>
+ <div class="flow">
+  <div style="--c:var(--blue)">App</div><i>›</i>
+  <div style="--c:var(--amber)">Queue</div><i>›</i>
+  <div style="--c:var(--blue)">Workers</div><i>›</i>
+  <div style="--c:var(--green)">Object storage<small>S3, R2</small></div><i>›</i>
+  <div style="--c:var(--red)">Monitoring<small>logs, metrics, alerts</small></div>
+ </div>
+ <h2>Architecture picker</h2>
+ <p>Answer four questions for a starting suggestion.</p>
+ <div class="picker">
+  <div><label for="pType">What is it?</label><select id="pType">
+   <option value="site">Marketing or brochure site</option>
+   <option value="cms">Blog or site the client edits</option>
+   <option value="store">Online store</option>
+   <option value="app" selected>Web app with user logins</option>
+   <option value="internal">Internal tool or dashboard</option>
+   <option value="api">API for a mobile app</option></select></div>
+  <div><label for="pUsers">Visitors per month</label><select id="pUsers">
+   <option value="small">Under 10,000</option>
+   <option value="mid" selected>10,000 to 500,000</option>
+   <option value="big">Over 500,000</option></select></div>
+  <div><label for="pLive">Needs live updates?</label><select id="pLive">
+   <option value="no" selected>No</option><option value="yes">Yes (chat, live dashboards)</option></select></div>
+  <div><label for="pTeam">Team</label><select id="pTeam">
+   <option value="solo" selected>Just me</option><option value="small">2 to 10 devs</option><option value="large">More than 10 devs</option></select></div>
+ </div>
+ <div class="result" id="result" aria-live="polite"></div>
+ <div class="choices" data-l="design"></div>
+</article>
+
+<!-- ================= TRADEOFFS ================= -->
+<article id="tradeoffs" data-g="Design" data-t="This vs that" hidden>
+ <p class="kicker">Design</p>
+ <h1>This vs that</h1>
+ <div class="box short"><b class="t">In short</b>Architecture means choosing between options that each cost something. Each card shows both sides: what it is, when to pick it, why not (its price), and the usual default. When unsure, take the default and the simpler side.</div>
+ <input type="search" id="vsFilter" placeholder="Search, for example JWT, Redis, Kubernetes, webhook" aria-label="Search trade-offs">
+ <div class="chips" id="vsChips" role="group" aria-label="Filter by topic"></div>
+ <p id="vsCount" style="color:var(--mut);font-size:15px"></p>
+ <div class="vsgrid" id="vsList"></div>
+</article>
+
+<!-- ================= GLOSSARY ================= -->
+<article id="glossary" data-g="Reference" data-t="Glossary" hidden>
+ <p class="kicker">Reference</p>
+ <h1>Glossary</h1>
+ <div class="box short"><b class="t">In short</b>Every term in one place, each with a plain meaning and an everyday comparison.</div>
+ <input type="search" id="termFilter" placeholder="Search terms, for example webhook, SSH, JWT" aria-label="Search terms">
+ <div class="grid" id="terms"></div>
+</article>
+
+<!-- ================= QUIZ ================= -->
+<article id="quiz" data-g="Practice" data-t="Quiz" hidden>
+ <p class="kicker">Practice</p>
+ <h1>Quiz</h1>
+ <div class="box short"><b class="t">In short</b>Pick a topic and answer one question at a time. Every answer comes with an explanation. At the end you can retry only the ones you got wrong. Your best scores are kept in this browser.</div>
+ <div class="qtop">
+  <div><label for="qTopic">Topic</label><select id="qTopic"></select></div>
+  <button type="button" class="go" id="qStart">Start quiz</button>
+ </div>
+ <div id="qArea"></div>
+ <h2>Best scores</h2>
+ <div class="scores" id="qScores"></div>
+</article>
+
+<div id="lessonFoot"></div>
+</main>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const GCOL={'Start here':'var(--red)','Foundations':'var(--red)','Code':'var(--blue)','Build':'var(--blue)','Ship and run':'var(--green)','Design':'var(--amber)','Reference':'var(--amber)','Practice':'var(--green)'};
+const ARTS=[...document.querySelectorAll('main article')];
+const LESSONS=ARTS.map(a=>({id:a.id,t:a.dataset.t,g:a.dataset.g}));
+
+/* ---------- data ---------- */
+const GIT=[
+ ['git config --global user.name "Your Name"','Tells Git who you are. Do it once per computer (also user.email).','Setup'],
+ ['git init','Starts tracking the current folder as a new repo.','Setup'],
+ ['git clone URL','Downloads a repo with its full history.','Setup'],
+ ['.gitignore','A file listing what Git must never save: node_modules/, .env, build output.','Setup'],
+ ['git status','Shows what changed, what is staged and which branch you are on. Run it often.','Save'],
+ ['git add .','Puts all changed files in the staging box.','Save'],
+ ['git add -p','Lets you stage part of a file, piece by piece.','Save'],
+ ['git commit -m "message"','Saves the staged changes as a snapshot with a note.','Save'],
+ ['git diff','Shows lines changed but not yet staged. git diff --staged shows staged ones.','Save'],
+ ['git log --oneline --graph','Shows history as a short tree.','Look'],
+ ['git show ID','Shows what one commit changed.','Look'],
+ ['git blame file.js','Shows who last changed each line, and when.','Look'],
+ ['git branch','Lists branches; the star is where you are.','Branch'],
+ ['git switch -c name','Makes a new branch and moves onto it.','Branch'],
+ ['git switch name','Moves to an existing branch. Older form: git checkout name.','Branch'],
+ ['git merge name','Brings that branch\'s work into the branch you are on.','Branch'],
+ ['git branch -d name','Deletes a branch that is already merged.','Branch'],
+ ['git rebase main','Replays your commits on top of the latest main. Never on shared branches.','Branch'],
+ ['git remote -v','Shows where the online copy lives.','Share'],
+ ['git push -u origin name','Uploads a new branch the first time and links it.','Share'],
+ ['git push','Uploads your new commits.','Share'],
+ ['git pull','Downloads new commits and merges them into your branch.','Share'],
+ ['git fetch','Downloads new commits without merging them.','Share'],
+ ['git tag v1.2.0','Names a commit as a release, for deploys and rollbacks.','Share'],
+ ['git stash','Parks unfinished changes so you can switch branch.','Undo'],
+ ['git stash pop','Brings the parked changes back.','Undo'],
+ ['git restore file.js','Throws away unsaved edits in that file. They are gone for good.','Undo'],
+ ['git restore --staged file.js','Takes a file out of staging; your edits stay.','Undo'],
+ ['git commit --amend','Fixes the last commit. Only before you push.','Undo'],
+ ['git revert ID','Makes a new commit that undoes an old one. Safe on shared branches.','Undo'],
+ ['git reset --hard HEAD~1','Deletes the last commit and all unsaved work. Dangerous.','Undo'],
+ ['git reflog','Lists everywhere HEAD has been. It can rescue "lost" commits after a bad reset.','Undo']
+];
+const GH=[
+ ['Repository (repo)','A project folder plus its full history, stored on GitHub.'],
+ ['Fork','Your own copy of someone else\'s repo, to change freely and propose changes back.'],
+ ['Pull request (PR)','A request to merge your branch. People comment on lines and approve.'],
+ ['Issues','The task and bug list for a repo. Link PRs to them with "Closes #42".'],
+ ['Actions','GitHub\'s automation: run tests and deploys on every push (CI/CD).'],
+ ['Branch protection','Rules that block merging to main until review and checks pass.'],
+ ['Secrets','Encrypted keys Actions can use. Never put keys in code.'],
+ ['Releases and tags','Named versions such as v1.2.0, for shipping and rolling back.'],
+ ['Squash merge','Merges a PR as one tidy commit instead of many small ones.'],
+ ['README.md','The front page of a repo: what it is and how to run it.'],
+ ['CODEOWNERS','A file that auto-requests review from the right people for each folder.'],
+ ['Pages','Free hosting for static sites straight from a repo.']
+];
+const CLI=[
+ ['pwd','Shows which folder you are in.','pwd'],
+ ['ls','Lists files. ls -la shows hidden ones too.','ls or dir'],
+ ['cd folder','Goes into a folder. cd .. goes up one.','cd folder'],
+ ['mkdir name','Makes a new folder.','mkdir name'],
+ ['touch file.txt','Makes an empty file.','ni file.txt'],
+ ['cat file.txt','Prints a file\'s contents.','cat file.txt'],
+ ['cp a b','Copies a file.','cp a b'],
+ ['mv a b','Moves or renames a file.','mv a b'],
+ ['rm file','Deletes a file. No recycle bin.','rm file'],
+ ['rm -rf folder','Deletes a folder and everything in it. Very dangerous.','rm -r -fo folder'],
+ ['clear','Clears the screen.','cls'],
+ ['code .','Opens this folder in VS Code.','code .'],
+ ['curl URL','Calls a URL and prints the answer. Good for testing APIs.','curl.exe URL'],
+ ['ssh user@host','Logs in to another computer securely.','ssh user@host'],
+ ['scp file user@host:/path','Copies a file to a server over SSH.','scp file user@host:/path'],
+ ['grep word file','Finds lines containing a word.','Select-String word file'],
+ ['tail -f app.log','Shows a log file live as lines are added.','Get-Content app.log -Wait'],
+ ['which node','Shows where a program is installed.','Get-Command node']
+];
+const PKG=[
+ ['node -v','Shows the installed Node version (npm -v for npm).'],
+ ['npm init -y','Starts a new JavaScript project (makes package.json).'],
+ ['npm install','Installs everything package.json lists, into node_modules.'],
+ ['npm install name','Adds a library to the project.'],
+ ['npm install -D name','Adds a development-only tool, such as a test runner.'],
+ ['npm ci','Clean install of the exact locked versions. Used in CI.'],
+ ['npm run dev','Starts a local dev server, usually at http://localhost:3000.'],
+ ['npm run build','Makes the final optimised files to deploy.'],
+ ['npx tool','Runs a tool without installing it permanently.'],
+ ['python -m venv .venv','Makes an isolated Python environment for the project.'],
+ ['pip install -r requirements.txt','Installs a Python project\'s libraries.'],
+ ['composer install','Installs PHP libraries (Laravel and others).'],
+ ['docker compose up -d','Starts all the app\'s containers in the background.']
+];
+const TERMS=[
+ ['Frontend','What runs in the browser: HTML, CSS, JavaScript, React.','The shop window and counter.','Build'],
+ ['Backend','Code on the server: logins, saving data, sending email.','The kitchen behind the counter.','Build'],
+ ['API','A set of URLs one program calls to ask another for data or actions.','A waiter taking your order to the kitchen.','Build'],
+ ['REST','A common API style: GET reads, POST creates, PUT/PATCH edits, DELETE removes.','Standard menu wording every waiter understands.','Build'],
+ ['JSON','The text format APIs send data in: {"name":"Sam"}.','A neatly filled form.','Build'],
+ ['GraphQL','An API where the client asks for exactly the fields it needs in one request.','Ordering a custom plate instead of set meals.','Build'],
+ ['Framework','A ready-made structure for building apps: Next.js, Laravel, Django.','A house kit with walls already cut.','Build'],
+ ['Library / package','Reusable code you install, such as a date or chart library.','A power tool you borrow instead of making one.','Build'],
+ ['Environment variables','Settings stored outside code, such as DATABASE_URL, kept in a .env file locally.','Sticky notes on the machine, not printed in the manual.','Build'],
+ ['localhost and ports','Your own computer as a server. The port (:3000) picks which program answers.','Your house address; the port is the room number.','Build'],
+ ['Compile','Translating code into another form, such as TypeScript into JavaScript.','Translating a book into another language.','Build'],
+ ['Build','The full recipe that turns source code into deployable files: compile, bundle, minify.','Cooking a meal; compiling is only chopping the vegetables.','Build'],
+ ['Bundler','Vite, webpack, esbuild: combines many code files into a few small ones for the browser.','Packing many items into one parcel.','Build'],
+ ['Idempotent','Doing it twice has the same result as doing it once, so retries are safe.','Pressing a lift button twice: still one lift.','Build'],
+ ['ISR','Incremental static regeneration: static pages that rebuild themselves in the background.','A shop window restocked overnight.','Build'],
+ ['HTTP / HTTPS','The way browsers and servers talk. HTTPS is the encrypted version; always use it.','Postcards versus sealed letters.','Web'],
+ ['Domain','The name people type, like example.com. Rented yearly from a registrar.','A shop\'s name on the sign.','Web'],
+ ['DNS','The internet\'s phone book: turns example.com into an IP address.','Looking up a name to get the street address.','Web'],
+ ['TTL','How long something may be cached: a DNS record, a cache entry.','A best-before date.','Web'],
+ ['SSL/TLS certificate','Proves the site is real and enables HTTPS. Free from Let\'s Encrypt.','A verified ID badge.','Web'],
+ ['CDN','Copies of your files on servers worldwide so pages load fast everywhere.','Local warehouses instead of one far-away factory.','Web'],
+ ['Cache','A saved copy of an answer so it is not rebuilt each time.','Keeping today\'s top dish ready to serve.','Web'],
+ ['CORS','Browser rule blocking a page from reading another domain\'s API unless the API allows it.','A guest list at the API\'s door.','Web'],
+ ['Cookie / session','Small data the browser keeps so the site remembers you are logged in.','A wristband at an event.','Security'],
+ ['JWT','A signed token proving who you are, sent with each API request.','A stamped ticket that cannot be forged.','Security'],
+ ['OAuth / SSO','"Log in with Google": another service vouches for the user.','Showing your passport instead of a new ID.','Security'],
+ ['Hashing','A one-way fingerprint of data. Passwords are stored as bcrypt or argon2 hashes.','Keeping a fingerprint, not the finger.','Security'],
+ ['SSH','An encrypted way to log in to and control another computer from your terminal.','A private tunnel into the server room.','Security'],
+ ['SSH key','A key pair: the public key goes on the server or GitHub, the private key stays on your PC.','A lock you hand out and the only key that opens it.','Security'],
+ ['XSS','An attacker\'s script running on your page for other visitors.','Graffiti that pickpockets whoever reads it.','Security'],
+ ['CSRF','Another site tricking the user\'s browser into sending a request to yours.','A forged signature on a form.','Security'],
+ ['SQL injection','User input run as SQL. Prevented by parameterised queries.','Writing "and give me the safe" on an order slip.','Security'],
+ ['2FA','A second proof at login, such as a code from an app.','A key plus a PIN.','Security'],
+ ['Webhook','A service calls YOUR URL the moment something happens.','A doorbell, instead of checking the door every minute.','Connect'],
+ ['Polling','Asking an API again and again: anything new?','Checking the mailbox every five minutes.','Connect'],
+ ['WebSocket','A connection that stays open so both sides can send live updates.','An open phone line.','Connect'],
+ ['Server-Sent Events','A one-way live stream from server to browser.','A radio broadcast.','Connect'],
+ ['Cron job','A task that runs on a schedule.','An alarm clock for code.','Connect'],
+ ['Queue and worker','Slow jobs wait in a queue; a background worker does them.','A ticket line at the deli.','Connect'],
+ ['Message broker','The middleman holding queued messages: Redis, RabbitMQ, SQS, Kafka.','A post office.','Connect'],
+ ['Hosting / server','A computer, always online, that runs your site.','Renting shop space.','Deploy'],
+ ['VPS','Your own virtual server that you manage yourself.','Renting an empty flat: you fix the plumbing.','Deploy'],
+ ['PaaS','The host runs the servers; you just push code (Vercel, Render).','A serviced apartment.','Deploy'],
+ ['Serverless','Functions that run only when called and scale by themselves.','A taxi instead of owning a car.','Deploy'],
+ ['Docker / container','Packs the app with everything it needs so it runs the same everywhere.','A shipping container: same box on any ship.','Deploy'],
+ ['Kubernetes (K8s)','Runs and heals containers across many machines.','An airport control tower for containers.','Deploy'],
+ ['Reverse proxy','A front-door server (Nginx, Caddy) passing requests to your app and handling HTTPS.','A receptionist directing visitors.','Deploy'],
+ ['Load balancer','Spreads traffic across several app servers so none is overloaded.','A host seating guests across tables.','Deploy'],
+ ['Object storage','File storage in buckets (S3, R2) reached by URL.','A self-storage warehouse.','Deploy'],
+ ['Feature flag','An on/off switch for a feature, so code can ship hidden.','A light switch for a new room.','Deploy'],
+ ['Staging vs production','Staging is a private copy for testing; production is the live site.','Dress rehearsal versus opening night.','Deploy'],
+ ['Redis','An in-memory store for cache, sessions, counters, queues and pub/sub.','A whiteboard by the door: fast, not the archive.','Scale'],
+ ['Rate limit','A hard cap on requests per time window; extra requests get 429.','A bouncer: full means no entry.','Scale'],
+ ['Throttling','Slowing requests down instead of refusing them.','Traffic lights metering cars onto a motorway.','Scale'],
+ ['Latency vs throughput','Latency: how long one request takes. Throughput: how many you handle per second.','One car\'s trip time versus cars per hour.','Scale'],
+ ['Horizontal scaling','Adding more servers rather than a bigger one.','Opening more checkout lanes.','Scale'],
+ ['Single point of failure','One part whose crash takes everything down.','The only bridge into town.','Scale'],
+ ['Health check','A URL like /health a load balancer pings to see if a server is alive.','A nurse checking your pulse.','Scale'],
+ ['Replica','A live copy of a database that serves reads and can take over.','An understudy.','Scale'],
+ ['Sharding','Splitting data across several databases, by customer or region.','Splitting a phone book A–M and N–Z.','Scale'],
+ ['Logs and monitoring','Records of what happened, plus alerts when errors spike.','A flight recorder and a smoke alarm.','Run'],
+ ['Backup','A copy of data you can restore. Test that restore works.','A spare house key with a neighbour.','Run'],
+ ['RPO / RTO','How much data you may lose, and how long you may be down.','How far back the last save was; how long to reboot.','Run'],
+ ['Uptime / SLA','How much of the time the site works, such as 99.9%; an SLA promises it.','Opening hours you guarantee.','Run']
+];
+const CODES=[['200','OK, it worked'],['201','Created'],['204','Worked, nothing to return'],['301','Moved for good'],['302','Moved for now'],['304','Not changed, use your cache'],['400','Bad request'],['401','Not logged in'],['403','Logged in, not allowed'],['404','Not found'],['409','Conflict, such as a duplicate'],['422','Data failed validation'],['429','Too many requests'],['500','Server error'],['502','Bad gateway: app behind proxy down'],['503','Unavailable or overloaded'],['504','Timed out upstream']];
+const DB=[
+ ['Table, row, column','A table holds one kind of thing (users); each row is one item; columns are its fields.'],
+ ['Primary key','The unique id of each row.'],
+ ['Foreign key','A column pointing to a row in another table: orders.user_id points to users.id.'],
+ ['Index','A sorted lookup that makes searching a column fast; slows writes a little.'],
+ ['JOIN','Combines rows from two tables that share an id. LEFT JOIN keeps rows with no match.'],
+ ['Transaction','Several changes that all succeed or all fail together.'],
+ ['Migration','A versioned file that changes the table structure, run in order on every environment.'],
+ ['ORM','A library for using the database from code without writing SQL (Prisma, Eloquent).'],
+ ['Seed data','Sample rows loaded so a fresh database is usable for testing.'],
+ ['Constraint','A rule the database enforces: NOT NULL, UNIQUE, CHECK, FOREIGN KEY.']
+];
+const API_PARTS=[
+ ['Method','POST','The action: read, create, change or delete.'],
+ ['Base URL','https://api.example.com','Which server.'],
+ ['Version','/v1','Lets you change the API later without breaking old clients.'],
+ ['Resource path','/orders','The thing you act on. Plural nouns, not verbs.'],
+ ['Path parameter','/orders/981','Points at one item by id.'],
+ ['Query parameters','?notify=true','Options: filters, sorting, page size, search.'],
+ ['Headers','Authorization, Content-Type','About the request: who you are, data format, idempotency key.'],
+ ['Body','{"product_id": 42, ...}','The data you send, usually JSON. GET requests have none.'],
+ ['Status code','201 Created','Did it work? See the codes in How the web works.'],
+ ['Response body','{"id": 981, ...}','The data that comes back.']
+];
+const API_METHODS=[['GET','Read','GET /orders/981','Yes','Yes'],['POST','Create','POST /orders','No','No'],['PUT','Replace a whole item','PUT /orders/981','No','Yes'],['PATCH','Change some fields','PATCH /orders/981','No','Usually not'],['DELETE','Remove','DELETE /orders/981','No','Yes']];
+const API_AUTH=[
+ ['API key','A secret string in a header. For server-to-server calls. Never put it in frontend code.'],
+ ['Bearer token / JWT','Authorization: Bearer ... sent with each call after login. Common for mobile and SPA backends.'],
+ ['Session cookie','The browser sends it automatically. Simplest for your own site talking to your own API.'],
+ ['OAuth 2','The user grants an app limited access to their account in another service.'],
+ ['Signature (HMAC)','The sender signs the body with a shared secret; you recompute and compare. This is how webhooks prove who sent them.'],
+ ['Basic auth','Username and password in every request. Avoid, except for quick internal tests.']
+];
+const API_RULES=[
+ ['Use nouns and HTTP methods','GET /users/42/orders, not /getUserOrders. The method says the action.'],
+ ['Validate everything on the server','Never trust the client. Check types, limits and permissions on every request.'],
+ ['Return the right status code','201 created, 400/422 bad input, 401 not logged in, 403 not allowed, 404 not found.'],
+ ['One error format everywhere','A code programs can check, a message people can read, and the field that failed.'],
+ ['Paginate every list','Never return 50,000 rows. A default limit, and a cursor for the next page.'],
+ ['Make retries safe','Accept an Idempotency-Key on create and payment calls so a retry does not charge twice.'],
+ ['Rate-limit and say so','Return 429 with Retry-After, plus X-RateLimit headers so clients can slow down.'],
+ ['Version it','/v1 in the URL. Add fields freely; remove or rename only in /v2.'],
+ ['Set timeouts and retry with backoff','When calling other APIs: wait 1 s, 2 s, 4 s between retries, then give up and log it.'],
+ ['Document it','An OpenAPI (Swagger) file gives docs, a test page and client code for free.']
+];
+const ASKS=[
+ ['Goal','What must this achieve for the business? How will we know it worked?'],
+ ['Users','Who uses it, on what devices, in which countries and languages?'],
+ ['Must-haves','Which 3 to 5 features are needed at launch, and what can wait?'],
+ ['Content','Who edits text and images after launch, and how often?'],
+ ['Data','What do we store? Any personal, health or payment data?'],
+ ['Integrations','Which tools must it talk to: CRM, payments, email, booking?'],
+ ['Scale','Visitors per month now and in a year? Any traffic spikes?'],
+ ['Budget and time','Launch date, monthly hosting budget, who maintains it?']
+];
+const LADDER=[
+ ['Static site','Plain HTML or a generator (Astro, Hugo) served from a CDN. No server, no database.','Brochure sites, landing pages, docs.','Netlify, Vercel, GitHub Pages.',10,'var(--green)'],
+ ['CMS site','A ready system where the client edits pages in an admin panel.','Blogs, business sites, simple shops.','WordPress, Webflow, Shopify.',25,'var(--green)'],
+ ['Headless / Jamstack','Content in a headless CMS, fast static frontend built from it.','Content-heavy sites that need speed.','Sanity or Contentful with Next.js or Astro.',40,'var(--amber)'],
+ ['Monolith','One app holds frontend and backend and talks to one database.','Most web apps and new SaaS products.','Next.js, Laravel, Django or Rails with PostgreSQL.',50,'var(--amber)'],
+ ['Frontend + API + DB','Separate frontend and backend API, so web and mobile share one API.','Apps with web and mobile clients.','React with Node or FastAPI and PostgreSQL.',65,'var(--blue)'],
+ ['Serverless','Small functions on demand plus managed services.','Spiky traffic, small teams, event jobs.','Vercel or Netlify functions, AWS Lambda, Supabase.',70,'var(--blue)'],
+ ['Microservices','Many small services, each with its own data, talking over APIs and queues.','Large teams and very large systems only.','Kubernetes, message queues, many databases.',95,'var(--red)']
+];
+const CHECKS=['Site loads on HTTPS, and http redirects to https','Domain DNS points to the host; www and non-www both work','Secrets live in env vars, not in the code or repo','.env and node_modules are in .gitignore','Forms send to the right inbox and show success and error messages','404 page exists and broken links are fixed','Titles, meta descriptions and social preview images set','Checked on phone, tablet and desktop widths','Images compressed; page is fast (PageSpeed or Lighthouse)','Analytics and cookie consent in place if needed','Database backups on, and a restore was tested','Error monitoring and uptime alerts set up','Rate limits on login, sign-up and contact forms','Staging tested and signed off before production','Rollback plan known: last good deploy or backup','Admin logins use strong passwords and 2FA'];
+
+/* trade-offs: [topic, title, A, B, default, lesson] — A/B = [name, what, pick when, why not] */
+const VS=[
+ ["Security","Session vs JWT",["Session","Server remembers who is logged in; the browser holds only a random id in a cookie.","Normal websites and web apps on one domain, or when you need instant logout or banning.","Every request needs a lookup in a shared store (DB or Redis) once you run several servers."],["JWT","A signed token carrying the user id and expiry; any server can check it without a lookup.","APIs used by mobile apps or many services that should not share a session store.","Cannot be cancelled before it expires, so a stolen token keeps working. Keep it short-lived with a refresh token."],"Default: sessions in an httpOnly cookie. JWT for APIs used by mobile apps or several services.","auth"],
+ ["Security","httpOnly cookie vs localStorage",["httpOnly cookie","Browser sends it automatically; page JavaScript cannot read it.","Storing login tokens or session ids.","Needs CSRF protection: SameSite=Lax or Strict, plus CSRF tokens on forms."],["localStorage","Simple key-value storage that any page script can read.","Harmless data: theme, drafts, last open tab.","Any injected script (XSS) can steal what is in it, so never store tokens there."],"Default: tokens in httpOnly, Secure, SameSite cookies. localStorage only for non-secret data.","auth"],
+ ["Security","Authentication vs authorization",["Authentication","Proving who you are: password, Google login, magic link, passkey.","At login, always.","Knowing who someone is says nothing about what they may do."],["Authorization","Deciding what you may do: roles, permissions, owner checks.","On every request that reads or changes data.","Skipping it is the top API bug: user 5 opens /orders/6 and sees someone else's order."],"Not a choice: you need both. Check permissions on the server, never only by hiding buttons.","auth"],
+ ["Security","Your own login vs auth provider",["Own login","You store hashed passwords and handle resets, 2FA and lockouts.","Your framework ships it (Laravel, Django, Rails) and needs are simple.","Easy to get subtly wrong, and every security fix is yours."],["Auth provider","Clerk, Auth0, Supabase Auth or Firebase handle sign-up, social login, 2FA and SSO.","You need social login, SSO or 2FA quickly, or have no security specialist.","Monthly cost per user, lock-in, less control over login screens."],"Default: framework's built-in auth or a provider. Never write password hashing yourself.","auth"],
+ ["Security","API key vs OAuth",["API key","One secret string identifying the calling app.","Server-to-server calls to your own or a partner's API.","Full access if leaked, no per-user consent, rotated by hand."],["OAuth 2","The user clicks Allow and the app gets a limited, expiring token for that user.","An app acts for a user inside another service, like adding to their Google Calendar.","More moving parts: redirects, scopes, refresh tokens."],"API key machine to machine; OAuth when acting for a user. Keep both on the server.","auth"],
+ ["Security","HTTP vs HTTPS",["HTTP","Plain text between browser and server.","Only on localhost while developing.","Anyone on the same Wi-Fi can read or change it; browsers show Not secure; hurts SEO."],["HTTPS","The same, encrypted with TLS.","Always, for anything public.","Needs a certificate, but Let's Encrypt and most hosts give it free and renew it for you."],"Always HTTPS. Redirect http to https and turn on HSTS.","web"],
+ ["Security","Env vars vs secrets manager",["Env vars","Settings in the host dashboard or .env file, read by the app at start.","Small teams, a handful of secrets, PaaS hosts like Vercel or Render.","Hard to rotate and audit across many services; easy to leak into logs."],["Secrets manager","AWS Secrets Manager, Vault or Doppler: an encrypted central store with access rules and history.","Many services or people, or compliance rules.","One more service to pay for and set up."],"Start with host env vars. Move to a manager when many services share secrets.","auth"],
+ ["API","REST vs GraphQL",["REST","Many URLs, one per thing: GET /users/42, GET /users/42/orders.","Most APIs: public APIs, simple CRUD. Easy to cache with plain HTTP.","Complex screens need several calls or get more data than they need."],["GraphQL","One URL; the client asks for exactly the fields it wants in one query.","Complex screens pulling linked data, many client apps, fast-changing frontends.","Harder caching, rate limiting and security (expensive queries); more tooling to learn."],"Default: REST. GraphQL when screens need deeply linked data from many places.","api"],
+ ["API","REST vs gRPC",["REST with JSON","Text, human readable, works in any browser.","Public and browser-facing APIs.","Bigger messages, slower to parse, no strict contract by default."],["gRPC","Binary messages with a strict schema (protobuf); very fast; supports streaming.","Service-to-service calls inside your own system at high volume.","Browsers need a proxy; harder to test and debug by hand."],"REST for the outside world; gRPC only between your own services when speed matters.","api"],
+ ["API","PUT vs PATCH",["PUT","Replace the whole thing with what I send.","The client has the full object, such as saving a whole settings form.","Any field you forget to send gets wiped."],["PATCH","Change only the fields I send.","Small edits: rename, toggle a flag.","Usually not idempotent; merge rules can be unclear."],"PATCH for edits; PUT when replacing a whole document.","api"],
+ ["API","Offset vs cursor pagination",["Offset","?page=3&limit=20: skip rows, take the next 20.","Admin tables with page numbers, small data.","Slow on big tables; items repeat or vanish when new rows arrive."],["Cursor","?after=abc&limit=20: continue after the last item seen.","Feeds, infinite scroll, large or fast-changing data.","No jumping straight to page 57."],"Cursor for feeds and public APIs; offset for small admin lists.","api"],
+ ["API","Sync vs async processing",["Synchronous","The request waits until the work is done, then answers.","Quick work under about a second: save a form, load data.","Slow work makes users wait and can time out."],["Asynchronous","Reply 202 Accepted at once; a background worker does the job and you notify when done.","Emails, imports, reports, video, AI calls, anything slow or retryable.","More parts: queue, worker, job status, retries."],"Sync by default. Push anything slow or flaky to a queue.","api"],
+ ["API","Version in URL vs in header",["URL (/v1/...)","The version is part of the path.","Public APIs; easy to see, test and cache.","URLs change when the major version changes."],["Header","Version sent as a header such as Accept-Version.","Internal APIs with tightly controlled clients.","Invisible, so harder to test in a browser or share as a link."],"Use /v1 in the URL. Only make breaking changes in a new major version.","api"],
+ ["Real-time & jobs","Webhook vs polling",["Webhook","The other service calls your URL the moment something happens.","The provider offers it and you need fast updates: payments, form submits, Git pushes.","Needs a public URL, signature checks, handling retries and duplicates; events can be missed while you are down."],["Polling","You ask the API every few minutes: anything new?","No webhooks offered, you sit behind a firewall, or data changes rarely.","Delayed, wasteful, uses up rate limits."],"Webhooks for speed, plus a scheduled poll that catches anything missed.","realtime"],
+ ["Real-time & jobs","Server-Sent Events vs WebSocket",["Server-Sent Events","The server streams updates down one open HTTP connection, one way.","Notifications, live feeds, progress bars, streaming AI text.","Only server to browser; the browser still sends normal requests."],["WebSocket","A two-way connection that stays open.","Chat, multiplayer, collaborative editing, live cursors.","Harder to scale and load balance; needs a pub/sub layer such as Redis across servers."],"Polling every 30 s is fine for slow updates. SSE when only the server talks; WebSocket when both talk constantly. Or rent it: Pusher, Ably, Supabase Realtime.","realtime"],
+ ["Real-time & jobs","Cron vs queue",["Cron job","Runs on a clock, such as every night at 2 AM.","Reports, cleanups, syncs, reminder emails.","Runs whether or not there is work; slow runs can overlap."],["Queue","Runs when an event puts a job in line.","Per-user work after an action: welcome email after sign-up, resize after upload.","Needs a broker (Redis, SQS) and a worker always running."],"Clock-based work uses cron; event-based work uses a queue. Most apps have both.","realtime"],
+ ["Real-time & jobs","Job queue vs event stream",["Job queue","SQS, RabbitMQ, BullMQ: each job goes to one worker and is deleted when done.","Background tasks: emails, image resizing, exports.","Messages are gone once processed; no replay."],["Event stream","Kafka or Kinesis: an ordered log kept for days that many readers consume at their own pace.","Huge event volumes, analytics, many teams reacting to the same events.","Complex and costly to run; overkill for most apps."],"A simple queue covers nearly every app. Kafka only at large scale.","realtime"],
+ ["Data","SQL vs NoSQL",["SQL database","PostgreSQL or MySQL: tables with fixed columns, joins and transactions.","Most business data: users, orders, bookings, money.","Structure changes need migrations; huge write volumes need extra work."],["NoSQL database","MongoDB, DynamoDB or Firestore: flexible documents or key-value items.","Massive scale with simple lookups, or data whose shape varies a lot.","Weak joins, harder reporting, data can drift inconsistent."],"Default: PostgreSQL. It stores JSON too when you need flexibility.","db"],
+ ["Data","SQLite vs PostgreSQL",["SQLite","The database is one file inside your app; no server.","Prototypes, local tools, mobile apps, small one-server sites, tests.","One writer at a time; hard to share between several servers."],["PostgreSQL","A database server many apps and servers can use at once.","Real multi-user web apps, anything that may grow.","Another thing to host and back up (managed: Supabase, Neon, RDS)."],"SQLite to start small on one machine; PostgreSQL for production web apps.","db"],
+ ["Data","PostgreSQL vs MySQL",["PostgreSQL","Feature-rich and strict: strong JSON, full-text search, extensions.","New projects in general.","Slightly more tuning on cheap shared hosting."],["MySQL / MariaDB","Very common, simple, available on every host.","WordPress, PHP hosting, existing MySQL systems.","Fewer advanced features."],"New app: PostgreSQL. WordPress needs MySQL.","db"],
+ ["Data","ORM vs raw SQL",["ORM","Prisma, Eloquent, Django ORM: write User.find(1) instead of SQL.","Everyday app code: CRUD, relations, migrations.","Hides slow queries (the N+1 problem); complex reports get awkward."],["Raw SQL","Write the SQL yourself, or use a query builder.","Reports, heavy queries, performance hot spots.","More code, and more care to avoid SQL injection."],"ORM for everyday work; raw SQL for the few heavy queries.","db"],
+ ["Data","Normalize vs denormalize",["Normalized","Each fact stored once; tables linked by ids.","Default for app data; keeps it correct.","Reads need joins."],["Denormalized","Copy data so reads are faster, like storing the customer name on each order.","Read-heavy dashboards, search, analytics.","Copies go stale unless you keep them in sync."],"Normalize first. Denormalize one read only when it is proven slow.","db"],
+ ["Data","Redis vs just the database",["Database","Durable, queryable source of truth on disk.","All real data.","Slower for hot data read thousands of times."],["Redis","In-memory key-value store; answers in under a millisecond.","Cache, sessions, rate-limit counters, queues, leaderboards, pub/sub.","Memory is expensive, queries are limited, and data can be lost unless persistence is on. Not your main database."],"Database for truth. Add Redis when something is measurably slow or you need fast counters, queues or sessions.","cache"],
+ ["Data","Cache vs no cache",["No cache","Every request computes a fresh answer.","Data changes every second, or traffic is low.","Wasted work, slower pages, more database load."],["Cache","Keep a ready answer for a while: browser, CDN or Redis.","Data read often and changed rarely: product pages, settings, API results.","Users may see stale data; clearing it at the right moment is hard."],"Cache what is read often and changes rarely, always with an expiry (TTL).","cache"],
+ ["Data","Files in the database vs object storage",["In the database","File bytes stored in a column.","Tiny files, rarely.","Bloats the database, slows backups, costs more."],["Object storage","S3, Cloudflare R2, Supabase Storage: files in buckets, the DB keeps the link.","Uploads, images, videos, PDFs.","Separate permissions; private files need signed URLs."],"Files go to object storage; their link goes in the database.","db"],
+ ["Data","Strong vs eventual consistency",["Strong","Everyone sees the newest data immediately.","Money, stock counts, seat bookings.","Slower, and hard across regions."],["Eventual","Copies catch up after a moment.","Likes, view counts, feeds, search indexes.","Users may briefly see old numbers."],"Strong for money and inventory; eventual is fine for counters and feeds.","db"],
+ ["Data","Backup vs replica",["Backup","A saved copy from a point in time.","Recovering from mistakes, bad deletes, ransomware.","Restore takes time; changes since the last backup are lost."],["Replica","A live copy kept in sync.","Fast failover if the main database dies; spreading reads.","Copies mistakes instantly: a bad DELETE hits the replica too."],"Backups always. Replicas are for uptime and scale, not a backup.","scale"],
+ ["Infrastructure","VPS vs PaaS",["VPS","DigitalOcean, Hetzner, Linode: a rented Linux server you set up.","Cheap fixed cost, full control, custom software.","You patch, secure, monitor and back it up yourself."],["PaaS","Vercel, Netlify, Render, Railway: push code and the platform runs it.","Small teams, fast shipping, standard web apps.","Cost grows with use; limits on long tasks and unusual setups."],"PaaS until the bill or limits hurt; then a VPS or a bigger cloud.","hosting"],
+ ["Infrastructure","Always-on server vs serverless",["Always-on server","A process running 24/7.","Steady traffic, WebSockets, long jobs.","You pay while idle and handle scaling."],["Serverless functions","AWS Lambda, Vercel Functions, Cloudflare Workers: code runs per request and scales to zero.","Spiky or low traffic, webhooks, small APIs.","Cold starts, time limits, database connection limits, expensive at high steady load."],"Serverless for spiky and small; servers for steady load and live connections.","hosting"],
+ ["Infrastructure","Virtual machine vs Docker container",["Virtual machine","A full computer with its own operating system.","Full isolation or a different OS.","Heavy: gigabytes, slow to start."],["Docker container","Just your app and its libraries, sharing the host OS.","Packaging an app so it runs the same on a laptop, in CI and on the server.","Weaker isolation than a VM; something new to learn."],"Containers for apps. The cloud runs them on VMs underneath anyway.","hosting"],
+ ["Infrastructure","Docker vs Kubernetes",["Docker + Compose","Builds and runs containers on one machine; Compose starts several together.","Local development, single-server apps, small teams.","No automatic healing or scaling across many machines."],["Kubernetes","Runs containers across many machines: restarts, scaling, rolling updates, networking.","Many services, heavy traffic, and a team to operate it.","Complex, costly, needs specialists. Overkill for most apps."],"Not either-or: Kubernetes runs containers. Most teams should use a PaaS or managed containers (Cloud Run, ECS, Fly.io) before Kubernetes.","hosting"],
+ ["Infrastructure","Reverse proxy vs load balancer",["Reverse proxy","Nginx or Caddy at the front door: HTTPS, compression, routing, static files.","Useful even with one server.","Adds no extra capacity by itself."],["Load balancer","Spreads requests across several app servers and skips dead ones.","Two or more servers, or zero-downtime deploys.","Your app must be stateless: sessions in Redis or DB, files in storage."],"One tool often does both. Add balancing when you run two or more servers.","hosting"],
+ ["Infrastructure","Origin only vs CDN",["Origin only","Every visitor hits your server.","Internal tools, tiny audiences.","Slow for far-away users, all load on one server, weak against attacks."],["CDN","Cloudflare, CloudFront, Fastly: copies on servers worldwide.","Any public site: images, CSS, JS, static pages.","Cache must be cleared after deploys; never cache private pages."],"Put public sites behind a CDN. Cloudflare's free plan is a common start.","web"],
+ ["Infrastructure","Self-hosted vs managed service",["Self-hosted","You run the software yourself: database, Redis, mail server.","Strict data rules, special needs, or big savings at huge scale.","Your time goes on updates, backups and outages."],["Managed service","The provider runs it: RDS, Supabase, Upstash, SendGrid.","Almost always for small and mid-size teams.","Higher unit price and some lock-in."],"Rent anything that is not your core product.","hosting"],
+ ["Scaling & reliability","Vertical vs horizontal scaling",["Vertical (scale up)","A bigger machine: more CPU and RAM.","First fix: quick, no code changes.","Has a ceiling, and one machine is still a single point of failure."],["Horizontal (scale out)","More machines behind a load balancer.","Beyond one big server, or when you need high uptime.","The app must be stateless; more moving parts."],"Fix slow queries first, then scale up, then out.","scale"],
+ ["Scaling & reliability","Rate limiting vs throttling",["Rate limiting","A hard cap: over 100 requests a minute gets 429 Too Many Requests.","Protecting public APIs and login forms from abuse, bots and runaway costs.","Real bursts get rejected; clients must back off and retry."],["Throttling","Slow down instead of refusing: extra requests wait or get spaced out.","Smoothing bursts to a fragile system, such as sending at most 10 emails a second to a provider.","Requests take longer and queues can pile up."],"Rate-limit what others send you; throttle what you send to others. People often use the two words loosely.","scale"],
+ ["Scaling & reliability","Monolith vs microservices",["Monolith","One app, one deploy, one database.","Almost every new product, and teams up to a few dozen developers.","Gets tangled without clear modules; scales as one unit."],["Microservices","Many small apps, each with its own deploy and data.","Large organisations where teams must ship independently, or parts with very different load.","Network failures, data split across databases, hard debugging, needs DevOps."],"Start with a well-organised monolith. Split out a service only for a clear reason.","design"],
+ ["Scaling & reliability","Stateful vs stateless servers",["Stateful","The server keeps sessions or uploads in its own memory or disk.","Single-server apps, WebSocket servers.","Cannot add servers or restart without losing data."],["Stateless","The server keeps nothing; state lives in the DB, Redis or object storage.","Anything you want to scale or restart freely.","A little more setup."],"Make app servers stateless.","scale"],
+ ["Scaling & reliability","Logs vs metrics",["Logs","Text records of events: who did what, errors with details.","Investigating one specific problem.","Huge volume; trends are hard to see."],["Metrics","Numbers over time: requests per second, error rate, CPU.","Dashboards and alerts.","Tell you something is wrong, not why."],"You need both, plus error tracking (Sentry), and traces once you have several services.","scale"],
+ ["Scaling & reliability","Single region vs multi-region",["Single region","Everything in one data-center area.","Nearly every app.","A regional outage takes you down."],["Multi-region","Copies running in several regions.","Strict uptime promises or low latency worldwide.","Keeping data in sync is hard and expensive."],"One region plus backups stored in another.","scale"],
+ ["Deploy & workflow","Continuous delivery vs continuous deployment",["Continuous delivery","Every change is ready to ship; a person clicks deploy.","Client sign-off needed, regulated work.","Slower releases and a manual step."],["Continuous deployment","Every change that passes CI goes live automatically.","Good tests and monitoring, fast-moving products.","Weak tests let bugs reach users faster."],"Auto-deploy to staging, one click to production.","cicd"],
+ ["Deploy & workflow","Blue-green vs canary deploys",["Blue-green","Run the new version beside the old, then switch all traffic at once.","You need instant rollback.","Double resources during the switch; a bug hits everyone at once."],["Canary","Send 5% of users to the new version, watch, then increase.","Large user bases, risky changes.","Needs good metrics and traffic routing."],"Small sites: the platform's atomic deploy with instant rollback (Vercel, Netlify). Big apps: canary.","cicd"],
+ ["Deploy & workflow","Merge vs rebase",["Merge","Joins branches with a merge commit; keeps the real history.","Shared branches and merging PRs.","History looks busy."],["Rebase","Replays your commits on top of main for a straight line.","Tidying your own branch before a PR.","Rewrites history: never rebase commits others have pulled."],"Rebase your own branch; merge or squash into main.","git"],
+ ["Deploy & workflow","Long-lived branch vs feature flag",["Long-lived branch","Keep a feature on a branch until it is finished.","Small features done in a day or two.","Painful merge conflicts after weeks apart."],["Feature flag","Merge early, but hide the feature behind an on/off switch.","Big features, gradual rollouts, testing with some users.","Old flags pile up unless removed."],"Keep branches short; use flags for anything taking more than a few days.","git"],
+ ["Deploy & workflow","Monorepo vs separate repos",["Monorepo","All apps and shared packages in one repo.","Frontend and backend sharing code, one team.","Needs tooling as it grows (Turborepo, Nx)."],["Separate repos","One repo per app or service.","Separate teams with separate release cycles.","Sharing code and coordinating changes is harder."],"Small teams: monorepo.","github"],
+ ["Deploy & workflow","Staging vs preview deploys",["Staging","One shared copy of production for the final check.","Client sign-off, testing with realistic data.","Shared, so it gets messy and one change can block others."],["Preview deploy","A temporary site for each pull request.","Reviewing each change on its own.","Often lacks a full database or integrations."],"Preview for each PR; staging for the release check.","cicd"],
+ ["Deploy & workflow","Unit tests vs end-to-end tests",["Unit tests","Test one function on its own; very fast.","Business rules, calculations, parsers.","Miss problems between parts."],["End-to-end tests","Playwright or Cypress click through the real app.","Key flows: sign-up, login, checkout.","Slow, and flaky if overused."],"Many unit tests, a few end-to-end tests for login and money flows.","cicd"],
+ ["Frontend & code","Compile vs build",["Compile","Translate code into another form: TypeScript to JavaScript, C to machine code.","One step inside the build.","On its own it does not give you a deployable site."],["Build","The whole recipe for deployable output: compile, bundle, minify, optimise images, write to dist/.","npm run build before every deploy.","Takes time; CI caching speeds it up."],"Compile is one step of build. Related: transpile (new JS to older JS), bundle (many files into a few), minify (shrink).","frontend"],
+ ["Frontend & code","Server rendering vs client rendering",["Server-side rendering (SSR)","The server builds the HTML for each request.","Public pages that need SEO and fresh data, like product pages.","Server work on every visit; higher hosting cost."],["Client-side rendering (SPA)","The browser downloads JavaScript and builds the page itself.","Apps behind a login where SEO does not matter.","Blank until JS loads, weaker SEO, heavy on slow phones."],"Frameworks like Next.js mix both per page: public pages server-rendered or static, logged-in screens on the client.","frontend"],
+ ["Frontend & code","Static generation vs server rendering",["Static (SSG)","HTML built once at deploy time.","Pages that rarely change: marketing, blogs, docs.","Changes need a rebuild, or ISR to refresh in the background."],["Server rendering","HTML built on every request.","Data that changes per user or by the minute.","Slower and costlier than serving files."],"Static first; server rendering only where data must be fresh.","frontend"],
+ ["Frontend & code","Library vs framework",["Library","React, Lodash, Chart.js: you call it when you need it.","You want freedom to choose the rest.","You decide routing, data and structure yourself."],["Framework","Next.js, Laravel, Django: it calls your code and sets the structure.","You want conventions and built-in pieces.","Less freedom; you follow its way."],"Use a framework for whole apps so the team shares conventions.","frontend"],
+ ["Frontend & code","JavaScript vs TypeScript",["JavaScript","No types; runs as written.","Small scripts and quick prototypes.","Wrong data shapes only fail at runtime, often in front of users."],["TypeScript","JavaScript plus types, checked before running.","Any app with a team or a long life.","A compile step and some learning."],"TypeScript for real projects.","frontend"],
+ ["Product","Build vs buy",["Build","Write it yourself.","It is your core product, the thing that makes you different.","Time to build, and maintenance forever."],["Buy (SaaS)","Pay a service: Stripe, Auth0, Algolia, Postmark.","Common needs: payments, login, email, search, analytics.","Monthly fees, limits, lock-in."],"Build only what makes the product special; buy the rest.","design"],
+ ["Product","MVP vs full product",["MVP","The smallest version that tests the idea with real users.","New ideas, unclear demand.","Rough edges; some users expect more."],["Full build","Every planned feature before launch.","Replacing a known system with fixed requirements.","Months spent on features nobody may use."],"Ship an MVP, measure, then add.","design"],
+ ["Product","No-code vs code",["No-code / low-code","Webflow, Bubble, Retool, Zapier: build by clicking.","Marketing sites, internal tools, prototypes, simple automations.","Limits on custom logic, scale and cost; lock-in."],["Custom code","Full development.","Unique logic, scale, long life.","Slower and costlier to start."],"No-code to test an idea or for internal tools; code when you outgrow it.","design"],
+ ["Product","WordPress vs headless CMS",["WordPress","Popular CMS with themes and plugins.","Content sites the client edits, tight budgets.","Plugin bloat, constant security updates, slow without tuning."],["Headless CMS","Sanity, Contentful or Strapi for content; Next.js or Astro for the site.","Speed, custom design, content reused in apps.","Higher build cost; editors lose page-builder freedom."],"WordPress for typical client sites; headless when speed or multi-channel content matters.","design"],
+ ["Product","Native app vs cross-platform or web app",["Native","Separate Swift (iOS) and Kotlin (Android) apps.","Heavy device features, top performance, games.","Two codebases, slower to ship."],["Cross-platform / PWA","React Native, Flutter or an installable web app (PWA): one codebase.","Most business apps.","Some device features and polish are harder."],"Start with a responsive web app or PWA; go cross-platform when you need the app stores.","design"]
+];
+
+/* quiz: [lesson, question, options, correct index, explanation] */
+const QZ=[
+ ['web','What does DNS do?',['Turns a domain name into an IP address','Encrypts traffic between browser and server','Stores the website\'s files','Compresses images'],0,'DNS is the phone book of the internet: example.com becomes an address like 93.184.215.14. HTTPS does the encrypting.'],
+ ['web','A logged-in user opens an admin page they are not allowed to see. Which status code fits?',['401','403','404','500'],1,'403 Forbidden: we know who you are, but you may not do this. 401 means not logged in at all.'],
+ ['web','Why use HTTPS on a site with no logins?',['It stops others reading or changing pages in transit','It makes the server faster','DNS needs it','It is only for SEO'],0,'Without HTTPS, anyone on the network can read or inject content. Browsers also show Not secure, and rankings suffer.'],
+ ['web','What does a CNAME record do?',['Points one name at another name','Points a name at an IP address','Delivers email','Stores the TLS certificate'],0,'CNAME aliases one name to another, like www to mysite.netlify.app. An A record points to an IP; MX is for email.'],
+ ['web','Users see 502 Bad Gateway. What usually happened?',['The proxy could not reach the app behind it','The page does not exist','The user is not logged in','Too many requests'],0,'502 comes from a proxy or load balancer whose app server is down or crashed. 404 is not found; 429 is too many requests.'],
+ ['cli','What does cd .. do?',['Goes up one folder','Deletes the folder','Lists files','Goes to the home folder'],0,'.. means the parent folder. ~ is home; ls lists files.'],
+ ['cli','Which command has no undo?',['rm -rf folder','ls -la','pwd','git status'],0,'rm -rf deletes a folder and everything in it, with no recycle bin.'],
+ ['cli','Why does CI use npm ci instead of npm install?',['It installs the exact locked versions cleanly','It is the only command that works on Linux','It skips tests','It deploys the app'],0,'npm ci installs exactly what package-lock.json says, from scratch, so every build is identical.'],
+ ['git','You edited files. Which command puts them in the staging box?',['git add','git commit','git push','git stash'],0,'git add stages changes; git commit then saves what is staged as a snapshot.'],
+ ['git','What is the safest way to undo a commit already pushed to a shared branch?',['git revert','git reset --hard','Delete the repo and re-clone','git commit --amend'],0,'revert adds a new commit that undoes the old one, so nobody else\'s history breaks. reset and amend rewrite history.'],
+ ['git','How is git fetch different from git pull?',['fetch downloads without merging; pull downloads and merges','fetch uploads; pull downloads','They are identical','fetch deletes remote branches'],0,'pull = fetch + merge. fetch lets you look before merging.'],
+ ['git','When does a merge conflict happen?',['Two branches changed the same lines','A branch has more than 10 commits','You forgot git add','The remote is offline'],0,'Git can combine changes to different lines automatically. Same lines need you to choose.'],
+ ['git','Which file stops Git from saving node_modules and .env?',['.gitignore','README.md','package.json','.env.example'],0,'.gitignore lists paths Git must never track. Committing .env leaks secrets.'],
+ ['github','What is a pull request?',['A request to merge your branch after review','Downloading code from GitHub','A bug report','A deploy to production'],0,'A PR shows your branch\'s changes so others can review, comment and approve before merging.'],
+ ['github','What is branch protection on main for?',['Blocking merges until review and checks pass','Hiding the branch from others','Encrypting the code','Making builds faster'],0,'Protection rules stop anyone pushing straight to main or merging failing code.'],
+ ['api','Which HTTP method is idempotent?',['PUT','POST','PATCH (usually)','None of them'],0,'PUT replaces the whole item, so sending it twice ends in the same state. POST creates a new item each time.'],
+ ['api','Why send an Idempotency-Key with a payment request?',['So a retry does not charge twice','To encrypt the card number','To make the request faster','To log the user in'],0,'If the connection drops and the client retries, the server sees the same key and returns the first result instead of charging again.'],
+ ['api','Best pagination for an infinite feed where new posts keep arriving?',['Cursor-based','Offset with page numbers','No pagination','Random sampling'],0,'A cursor continues after the last seen item, so new posts do not cause repeats or gaps. Offsets shift as rows are added.'],
+ ['api','Which URL follows REST conventions?',['GET /users/42/orders','GET /getOrdersForUser?id=42','POST /orders/get','GET /Users_Orders_List'],0,'Nouns in the path, the action in the method.'],
+ ['api','When is GraphQL a better fit than REST?',['Screens need deeply linked data from many sources','A simple public CRUD API','Serving file downloads','Receiving webhooks'],0,'GraphQL fetches exactly the fields a complex screen needs in one request. For simple APIs, REST is easier to cache and secure.'],
+ ['auth','What is the main weakness of a JWT compared with a session?',['It is hard to cancel before it expires','It cannot store a user id','It only works on localhost','It needs a database lookup on every request'],0,'A JWT is valid until it expires; a session can be deleted instantly. That is why JWTs should be short-lived.'],
+ ['auth','Where should a browser keep a login token?',['In an HttpOnly, Secure cookie','In localStorage','In the URL query string','In a global JavaScript variable'],0,'HttpOnly cookies cannot be read by page scripts, so XSS cannot steal them. localStorage is readable by any script.'],
+ ['auth','User 5 opens /orders/6 and sees user 6\'s order. What failed?',['Authorization','Authentication','DNS','Caching'],0,'The user is logged in (authentication worked), but nobody checked they own order 6 (authorization).'],
+ ['auth','How should passwords be stored?',['Hashed with bcrypt or argon2','Encrypted so you can decrypt them','In plain text in a secure table','Base64 encoded'],0,'Hashing is one-way: even you cannot read them back. Base64 is not security at all.'],
+ ['auth','What stops SQL injection?',['Parameterised queries','HTTPS','Hiding error messages','Minifying JavaScript'],0,'Parameters keep user input as data, never as SQL code.'],
+ ['auth','What is CORS?',['A browser rule controlling which sites may read your API\'s responses','A server firewall','An encryption standard','A rate limiter'],0,'CORS is enforced by browsers and configured on the API server. It does not stop curl or other servers.'],
+ ['realtime','What is the main advantage of a webhook over polling?',['Instant updates without wasted requests','It works without a public URL','It never sends duplicates','It needs no security'],0,'The provider calls you when something happens. Polling asks repeatedly, mostly hearing "nothing new".'],
+ ['realtime','What should a webhook handler do first?',['Verify the signature','Send the customer an email','Do all the slow work before replying','Redirect to the homepage'],0,'Anyone can POST to your URL. Verify it really came from the provider, then reply 200 quickly and queue the work.'],
+ ['realtime','A chat app needs both sides sending messages constantly. Pick:',['WebSocket','Server-Sent Events','A cron job','Polling every hour'],0,'WebSockets are two-way and stay open. SSE is server-to-browser only.'],
+ ['realtime','How do you send a welcome email after sign-up without making the user wait?',['Put a job on a queue for a background worker','Sleep in the request until it sends','A weekly cron job','Save it in localStorage'],0,'The request adds a job and returns at once; a worker sends the email and retries on failure.'],
+ ['realtime','A report must run every night at 2 AM. Use:',['A cron job','A webhook','A WebSocket','A foreign key'],0,'Cron is for clock-based schedules. Queues are for work triggered by events.'],
+ ['db','What is a foreign key?',['A column pointing to a row in another table','An encryption key for the database','The password for the database','A key from another country'],0,'orders.user_id pointing to users.id links each order to its user.'],
+ ['db','What makes lookups on a column fast?',['An index','A trigger','More rows','A longer column name'],0,'An index is a sorted lookup, like the index of a book, so the database skips scanning every row.'],
+ ['db','What does DELETE FROM users; (no WHERE) do?',['Deletes every row in users','Deletes the first row','Asks for confirmation','Deletes nothing'],0,'Without WHERE it applies to every row. Run the WHERE as a SELECT first.'],
+ ['db','What does a transaction guarantee?',['All its changes succeed or none do','The query runs faster','Data is encrypted','Changes are cached'],0,'Atomicity: moving money between accounts never half-happens.'],
+ ['db','Default database for a new multi-user web app?',['PostgreSQL','SQLite shared by several servers','A spreadsheet','Redis as the only database'],0,'PostgreSQL is reliable, full-featured and widely hosted. SQLite suits single-machine apps; Redis is not a primary store.'],
+ ['db','How do you model students and courses (many-to-many)?',['A join table such as enrollments(student_id, course_id)','A comma-separated list in one column','Two copies of every table','One huge table'],0,'A join table holds one row per pairing, which keeps queries and rules simple.'],
+ ['cache','What is Redis mainly used for?',['Cache, sessions, counters and queues','As the only long-term database','Storing uploaded videos','Sending email'],0,'Redis is in-memory and very fast, so it is ideal for temporary, hot data, not as the system of record.'],
+ ['cache','What is the biggest risk of caching?',['Showing stale data','Using too little memory','Making pages slower','Breaking DNS'],0,'A cached answer can be out of date. Use TTLs and delete keys when data changes.'],
+ ['cache','What does TTL mean on a cache entry?',['How long it lives before expiring','Its size in bytes','Who created it','Its encryption level'],0,'Time to live: after it runs out, the next read fetches fresh data.'],
+ ['frontend','How do compile and build relate?',['Compile is one step inside the build','They mean exactly the same','Build happens only on servers','Compile happens after deploy'],0,'A build compiles, bundles, minifies and optimises. Compiling only translates code.'],
+ ['frontend','A marketing site that changes monthly: how should it render?',['Static generation','Server rendering on every request','Client-only SPA','Over a WebSocket'],0,'Static pages are fastest and cheapest; rebuild when content changes.'],
+ ['cicd','What is CI mainly for?',['Testing and building every push automatically','Designing the UI','Buying servers','Writing documentation'],0,'CI catches broken code before it merges.'],
+ ['cicd','Where should a deploy key for GitHub Actions live?',['In the repository\'s Secrets','In the YAML file','In README.md','In a commit message'],0,'Secrets are encrypted and hidden from logs. Anything in the repo is readable by everyone with access.'],
+ ['cicd','Continuous deployment vs continuous delivery?',['Deployment ships automatically; delivery needs a click','They are identical','Delivery has no tests','Deployment never uses CI'],0,'Both keep code always releasable; only deployment removes the manual step.'],
+ ['hosting','Docker vs Kubernetes?',['Docker packages and runs containers; Kubernetes manages many containers across machines','Kubernetes replaces Docker images','Docker is only for databases','They are competing cloud providers'],0,'They work together: Kubernetes schedules and heals containers that Docker-style tools build.'],
+ ['hosting','A small team wants to ship a standard web app fast. Pick:',['A PaaS like Render or Vercel','A self-managed Kubernetes cluster','Bare-metal servers','Multi-cloud from day one'],0,'A PaaS handles servers, HTTPS, scaling and deploys so the team focuses on the product.'],
+ ['hosting','What does a reverse proxy like Nginx do?',['Sits in front of the app, handling HTTPS and routing','Stores the database','Builds the JavaScript bundle','Sends email'],0,'It is the front door: certificates, compression, routing, then passes requests to your app.'],
+ ['scale','Rate limiting vs throttling?',['Rate limiting rejects over the cap (429); throttling slows or queues requests','They are opposites of caching','Throttling blocks IPs forever','Rate limiting speeds requests up'],0,'One refuses, the other delays.'],
+ ['scale','Before adding servers, what should you do first?',['Measure and fix slow queries','Switch to microservices','Buy a bigger domain','Add Kubernetes'],0,'Missing indexes and N+1 queries are the most common bottleneck, and fixing them is free.'],
+ ['scale','Why make app servers stateless?',['So you can add or restart servers freely','So they use less disk','To avoid HTTPS','So users must log in every page'],0,'If no state lives on the server, a load balancer can send any request to any server.'],
+ ['scale','Why is a replica not a backup?',['It copies mistakes instantly','It is too slow','It cannot be read','It is always in another country'],0,'A bad DELETE reaches the replica within seconds. Backups are point-in-time copies you can go back to.'],
+ ['design','A new product with a team of four. Which architecture?',['A well-organised monolith','Twenty microservices','Kafka first, then the app','Multi-region from day one'],0,'A monolith is fastest to build, test and deploy. Split services only for a clear reason later.'],
+ ['design','What is the first step when analysing a project?',['User stories: who uses it and what they do','Choosing a database','Buying servers','Picking colours'],0,'Requirements drive everything else: data, flows, size and architecture.'],
+ ['design','Payments for a new app: build or buy?',['Buy (Stripe or similar)','Build your own card processing','Ask users to send cash','Store card numbers in your database'],0,'Payments involve security rules, fraud and tax. Rent them; storing card numbers yourself brings heavy compliance duties.']
+];
+
+/* ---------- render static data ---------- */
+$('codes').innerHTML=CODES.map(r=>`<div><b>${r[0]}</b>${esc(r[1])}</div>`).join('');
+$('cliTable').tBodies[0].innerHTML=CLI.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td></tr>`).join('');
+$('pkgTable').tBodies[0].innerHTML=PKG.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td></tr>`).join('');
+$('ghCards').innerHTML=GH.map(r=>`<div class="card"><h4>${esc(r[0])}</h4><p>${esc(r[1])}</p></div>`).join('');
+$('dbTable').tBodies[0].innerHTML=DB.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+$('apiParts').tBodies[0].innerHTML=API_PARTS.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td><code>${esc(r[1])}</code></td><td>${esc(r[2])}</td></tr>`).join('');
+$('apiMethods').tBodies[0].innerHTML=API_METHODS.map(r=>`<tr><td><code>${r[0]}</code></td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td><td>${r[3]}</td><td>${esc(r[4])}</td></tr>`).join('');
+$('apiAuth').innerHTML=API_AUTH.map(r=>`<div class="card"><h4>${esc(r[0])}</h4><p>${esc(r[1])}</p></div>`).join('');
+$('apiRules').innerHTML=API_RULES.map(r=>`<li><div><b>${esc(r[0])}</b><p>${esc(r[1])}</p></div></li>`).join('');
+$('asks').innerHTML=ASKS.map(r=>`<div class="card"><h4>${esc(r[0])}</h4><p>${esc(r[1])}</p></div>`).join('');
+$('ladder').innerHTML='<div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>What it is</th><th>Good for</th><th>Tools</th><th>Complexity</th></tr></thead><tbody>'+LADDER.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><div style="height:10px;width:100px;max-width:100%;background:var(--rule);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:${r[4]}%;background:${r[5]}"></i></div></td></tr>`).join('')+'</tbody></table></div>';
+
+const drawGit=()=>{const f=$('gitFilter').value.trim().toLowerCase();$('gitTable').tBodies[0].innerHTML=GIT.filter(r=>!f||r.join(' ').toLowerCase().includes(f)).map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td><span class="tag">${esc(r[2])}</span></td></tr>`).join('')||'<tr><td colspan="3">No command matches.</td></tr>'};
+const drawTerms=()=>{const f=$('termFilter').value.trim().toLowerCase();$('terms').innerHTML=TERMS.filter(t=>!f||t.join(' ').toLowerCase().includes(f)).map(t=>`<div class="card"><h4>${esc(t[0])} <span class="tag">${esc(t[3])}</span></h4><p>${esc(t[1])}</p><p class="like">Like: ${esc(t[2])}</p></div>`).join('')||'<p>No term matches.</p>'};
+
+/* trade-off cards */
+const side=(s,c)=>`<div class="side" style="--c:${c}"><b>${esc(s[0])}</b><p>${esc(s[1])}</p><p><em>Pick it when:</em> ${esc(s[2])}</p><p><em>Why not:</em> ${esc(s[3])}</p></div>`;
+const vsCard=v=>`<div class="vs"><h4>${esc(v[1])} <span class="tag">${esc(v[0])}</span></h4><div class="ab">${side(v[2],'var(--blue)')}${side(v[3],'var(--red)')}</div><p class="def"><b>Usual choice:</b> ${esc(v[4])}</p></div>`;
+document.querySelectorAll('.choices').forEach(el=>{const list=VS.filter(v=>v[5]===el.dataset.l);if(list.length)el.innerHTML=`<h2>Choices in this topic</h2><p>Both sides of each decision, so you can say why you picked one and not the other.</p><div class="vsgrid">${list.map(vsCard).join('')}</div>`});
+const VS_TOPICS=['All',...new Set(VS.map(v=>v[0]))];
+let vsTopic='All';
+const drawVs=()=>{
+ $('vsChips').innerHTML=VS_TOPICS.map(t=>`<button type="button" aria-pressed="${t===vsTopic}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+ const f=$('vsFilter').value.trim().toLowerCase();
+ const list=VS.filter(v=>(vsTopic==='All'||v[0]===vsTopic)&&(!f||JSON.stringify(v).toLowerCase().includes(f)));
+ $('vsCount').textContent=`Showing ${list.length} of ${VS.length} comparisons`;
+ $('vsList').innerHTML=list.map(vsCard).join('')||'<p>No comparison matches.</p>';
+};
+
+/* code blocks: caption bar + copy */
+document.querySelectorAll('pre').forEach(pre=>{
+ let fig=pre.closest('figure.code');
+ if(!fig){fig=document.createElement('figure');fig.className='code';pre.replaceWith(fig);fig.innerHTML='<figcaption>Code</figcaption>';fig.append(pre)}
+ const cap=fig.querySelector('figcaption'),b=document.createElement('button');
+ b.type='button';b.textContent='Copy';b.setAttribute('aria-label','Copy '+cap.textContent);
+ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)});
+ cap.append(b);
+});
+
+/* reading time */
+ARTS.forEach(a=>{const k=a.querySelector('.kicker');const w=a.textContent.trim().split(/\s+/).length;if(k&&w>250){const s=document.createElement('span');s.textContent=Math.max(1,Math.round(w/200))+' min read';k.append(s)}});
+
+/* ---------- navigation ---------- */
+let doneL=store.get('wdcc-lessons',{}),cur='start',query='';
+const drawMenu=()=>{
+ const hits={};
+ if(query){ARTS.forEach(a=>{const n=a.textContent.toLowerCase().split(query).length-1;if(n)hits[a.id]=n})}
+ let html='',g='';
+ LESSONS.forEach(l=>{
+  if(query&&!hits[l.id])return;
+  if(l.g!==g){g=l.g;html+=`<h3>${esc(g)}</h3>`}
+  html+=`<a href="#${l.id}" ${l.id===cur?'aria-current="page"':''}><i class="d" style="--c:${GCOL[l.g]}"></i><span>${esc(l.t)}</span>${query?`<span class="hits">${hits[l.id]}</span>`:(doneL[l.id]?'<span class="ck" aria-label="done">✓</span>':'')}</a>`;
+ });
+ $('menu').innerHTML=html||'<p class="none">No lesson mentions that.</p>';
+ const learn=LESSONS.filter(l=>!['start','quiz','glossary','tradeoffs','checklist'].includes(l.id));
+ const n=learn.filter(l=>doneL[l.id]).length;
+ $('prog').innerHTML=`${n} of ${learn.length} lessons done<div class="bar"><i style="width:${Math.round(n/learn.length*100)}%"></i></div>`;
+};
+const drawFoot=()=>{
+ const i=LESSONS.findIndex(l=>l.id===cur),p=LESSONS[i-1],n=LESSONS[i+1];
+ const learn=!['start','quiz','glossary','tradeoffs','checklist'].includes(cur);
+ const art=$(cur);
+ let f=art.querySelector('.foot');if(!f){f=document.createElement('div');f.className='foot';art.append(f)}
+ f.innerHTML=(learn?`<div class="donebar"><p>${doneL[cur]?'You marked this lesson as done.':'Finished reading? Mark it done, then test yourself.'}</p><button type="button" class="${doneL[cur]?'':'go'}" data-done="${cur}">${doneL[cur]?'Mark as not done':'Mark as done'}</button>${QZ.some(q=>q[0]===cur)?`<button type="button" data-quiz="${cur}">Quiz on this topic</button>`:''}</div>`:'')+
+ `<nav class="pager" aria-label="Lesson pages">${p?`<a href="#${p.id}"><small>Previous</small>${esc(p.t)}</a>`:'<span></span>'}${n?`<a class="next" href="#${n.id}"><small>Next</small>${esc(n.t)}</a>`:''}</nav>`;
+};
+const show=id=>{
+ if(!$(id)||$(id).tagName!=='ARTICLE')id='start';
+ cur=id;
+ ARTS.forEach(a=>a.hidden=a.id!==id);
+ $('topTitle').textContent=LESSONS.find(l=>l.id===id).t;
+ document.title=(id==='start'?'':LESSONS.find(l=>l.id===id).t+' · ')+'Web dev cheat code';
+ drawMenu();drawFoot();
+ document.body.classList.remove('menu');$('menuBtn').setAttribute('aria-expanded','false');
+ if(id==='sim')draw();
+ save();
+};
+addEventListener('hashchange',()=>{show(location.hash.slice(1));scrollTo(0,0);$('main').focus({preventScroll:true})});
+$('menuBtn').addEventListener('click',()=>{const o=document.body.classList.toggle('menu');$('menuBtn').setAttribute('aria-expanded',String(o))});
+$('veil').addEventListener('click',()=>{document.body.classList.remove('menu');$('menuBtn').setAttribute('aria-expanded','false')});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('menu')});
+$('q').addEventListener('input',()=>{query=$('q').value.trim().toLowerCase();drawMenu()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const a=$('menu').querySelector('a');if(a)location.hash=a.getAttribute('href')}});
+$('main').addEventListener('click',e=>{
+ const d=e.target.closest('[data-done]');if(d){const id=d.dataset.done;doneL[id]=!doneL[id];store.set('wdcc-lessons',doneL);drawMenu();drawFoot();save();return}
+ const q=e.target.closest('[data-quiz]');if(q){$('qTopic').value=q.dataset.quiz;location.hash='quiz';startQuiz();}
+});
+
+/* ---------- git simulator ---------- */
+const COLORS=['#0a5cff','#e6261f','#00a05a','#ffb400','#8a4fff','#00a3c4'];
+let S;
+const fresh=()=>({commits:{c0:{id:'c0',p:[],lane:0,msg:'Initial commit',n:0}},branches:{main:'c0'},lanes:{main:0},head:'main',n:1,staged:false,nextLane:1,feat:0,out:[]});
+const hash=n=>((n*2654435761+97)>>>0).toString(16).padStart(8,'0').slice(0,7);
+const say=(cmd,msg,ok=true)=>{S.out.push({cmd,msg,ok});if(S.out.length>40)S.out.shift()};
+const isAnc=(a,b)=>{const st=[b],seen=new Set();while(st.length){const x=st.pop();if(x===a)return true;if(seen.has(x))continue;seen.add(x);(S.commits[x]?.p||[]).forEach(p=>st.push(p))}return false};
+const reach=()=>{const seen=new Set(),st=Object.values(S.branches);while(st.length){const x=st.pop();if(seen.has(x))continue;seen.add(x);S.commits[x].p.forEach(p=>st.push(p))}return seen};
+const mk=(msg,parents)=>{const id='c'+S.n;S.commits[id]={id,p:parents,lane:S.lanes[S.head],msg,n:S.n};S.n++;S.branches[S.head]=id;return id};
+const run1=raw=>{
+ const t=(raw.match(/"[^"]*"|'[^']*'|\S+/g)||[]).map(x=>x.replace(/^["']|["']$/g,''));
+ if(!t.length)return;
+ if(t[0]==='help'){say(raw,'Try: git add . then git commit -m "msg", git switch -c feature, git merge feature, git log.');return}
+ if(t[0]==='clear'){S.out=[];return}
+ if(t[0]!=='git'){say(raw,'Not a Git command. Start with "git", or type help.',false);return}
+ const c=t[1],a=t.slice(2),name=a.filter(x=>!x.startsWith('-'))[0];
+ switch(c){
+  case 'init':{const o=S.out;S=fresh();S.out=o;say(raw,'New repo with one starting commit on main.');break}
+  case 'status':say(raw,`On branch ${S.head}. ${S.staged?'Changes are staged and ready to commit.':'Nothing staged. Edit files, then git add .'}`);break;
+  case 'add':S.staged=true;say(raw,'Changes are now in the staging box, ready to commit.');break;
+  case 'commit':{
+   if(!S.staged){say(raw,'Nothing to commit. Run git add . first to stage your changes.',false);break}
+   const mi=a.indexOf('-m'),msg=mi>-1&&a[mi+1]?a[mi+1]:'Update',id=mk(msg,[S.branches[S.head]]);S.staged=false;
+   say(raw,`Saved snapshot ${hash(S.commits[id].n)} "${msg}" on ${S.head}.`);break}
+  case 'branch':{
+   if(a[0]==='-d'||a[0]==='-D'){
+    if(!name||!S.branches[name]){say(raw,'No such branch.',false);break}
+    if(name===S.head){say(raw,'You cannot delete the branch you are on. Switch away first.',false);break}
+    if(a[0]==='-d'&&!isAnc(S.branches[name],S.branches[S.head])){say(raw,`${name} is not merged yet. -D would force-delete it and lose its commits.`,false);break}
+    delete S.branches[name];say(raw,`Deleted branch ${name}. Only the label is gone; merged commits stay in history.`);break}
+   if(!name){say(raw,'Branches: '+Object.keys(S.branches).map(b=>b===S.head?'* '+b:b).join(', '));break}
+   if(S.branches[name]){say(raw,`Branch ${name} already exists.`,false);break}
+   S.branches[name]=S.branches[S.head];S.lanes[name]=S.nextLane++;say(raw,`Created ${name} here. You are still on ${S.head}; use git switch ${name}.`);break}
+  case 'switch':case 'checkout':{
+   const make=a.includes('-c')||a.includes('-b');
+   if(!name){say(raw,'Which branch? For example: git switch main',false);break}
+   if(make){if(S.branches[name]){say(raw,`Branch ${name} already exists.`,false);break}S.branches[name]=S.branches[S.head];S.lanes[name]=S.nextLane++;S.head=name;say(raw,`Made branch ${name} and moved onto it. New commits go here; main stays safe.`);break}
+   if(!S.branches[name]){say(raw,`No branch called ${name}. Add -c to create it.`,false);break}
+   S.head=name;say(raw,`Now on ${name}. Your files now match its latest snapshot.`);break}
+  case 'merge':{
+   if(!name||!S.branches[name]){say(raw,'Merge which branch? For example: git merge feature-1',false);break}
+   if(name===S.head){say(raw,'You cannot merge a branch into itself.',false);break}
+   const cu=S.branches[S.head],tg=S.branches[name];
+   if(cu===tg||isAnc(tg,cu)){say(raw,'Already up to date. Nothing new to bring in.');break}
+   if(isAnc(cu,tg)){S.branches[S.head]=tg;say(raw,`Fast-forward: ${S.head} had no new work, so its label slid forward to ${name}'s tip.`);break}
+   mk(`Merge ${name} into ${S.head}`,[cu,tg]);say(raw,`Merge commit made: ${S.head} now has ${name}'s work. If both had changed the same lines, you would resolve a conflict first.`);break}
+  case 'revert':{const cm=S.commits[S.branches[S.head]];mk(`Revert "${cm.msg}"`,[cm.id]);say(raw,'Added a commit that undoes the last one. History is kept, so this is safe to push.');break}
+  case 'reset':{
+   if(!a.includes('--hard')){say(raw,'The simulator supports git reset --hard HEAD~1 only.',false);break}
+   const cm=S.commits[S.branches[S.head]];if(!cm.p.length){say(raw,'Nothing before this commit.',false);break}
+   S.branches[S.head]=cm.p[0];S.staged=false;say(raw,`Moved ${S.head} back one commit. "${cm.msg}" is dropped. Never do this to pushed commits.`);break}
+  case 'log':{const l=[];let x=S.branches[S.head];while(x&&l.length<6){const k=S.commits[x];l.push(hash(k.n)+' '+k.msg);x=k.p[0]}say(raw,l.join(' | '));break}
+  case 'push':say(raw,`Uploaded ${S.head} to GitHub. Next: open a pull request. (Simulated.)`);break;
+  case 'pull':say(raw,`Downloaded the team's new commits on ${S.head} and merged them. (Simulated.)`);break;
+  case 'fetch':say(raw,'Downloaded new commits without merging. (Simulated.)');break;
+  case 'clone':say(raw,'Would download a full copy of a repo. (Simulated.)');break;
+  case 'stash':say(raw,'Parked your unfinished changes; git stash pop brings them back. (Simulated.)');S.staged=false;break;
+  default:say(raw,`"git ${c||''}" is not simulated here. Type help.`,false)
+ }
+};
+function draw(){
+ if(!S)return;
+ const live=reach(),list=Object.values(S.commits).filter(c=>live.has(c.id)).sort((a,b)=>a.n-b.n);
+ const lanes=[...new Set(list.map(c=>c.lane))].sort((a,b)=>a-b),row=l=>lanes.indexOf(l);
+ const g=$('graph'),W=Math.max(g.clientWidth-16,90+list.length*64);
+ const tips={};Object.entries(S.branches).forEach(([b,id])=>(tips[id]=tips[id]||[]).push(b));
+ const top=30+Math.max(1,...Object.values(tips).map(x=>x.length))*26,H=top+lanes.length*70;
+ const pos={};list.forEach((c,i)=>pos[c.id]=[44+i*64,top+row(c.lane)*70]);
+ let s=`<svg width="${W}" height="${H}" role="img" aria-label="Commit graph">`;
+ list.forEach(c=>c.p.forEach((p,k)=>{if(!pos[p])return;const [x1,y1]=pos[p],[x2,y2]=pos[c.id],col=COLORS[(k>0?S.commits[p].lane:c.lane)%COLORS.length];
+  s+=y1===y2?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="8" stroke-linecap="round"/>`:`<path d="M${x1} ${y1} C${x1+40} ${y1},${x2-40} ${y2},${x2} ${y2}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round"/>`}));
+ list.forEach(c=>{const [x,y]=pos[c.id],col=COLORS[c.lane%COLORS.length],isH=S.branches[S.head]===c.id;
+  s+=`<circle cx="${x}" cy="${y}" r="${isH?13:11}" fill="var(--bg)" stroke="${col}" stroke-width="6"><title>${esc(hash(c.n)+' '+c.msg)}</title></circle>`;
+  (tips[c.id]||[]).forEach((b,k)=>{const txt=(b===S.head?'HEAD → ':'')+b,w=txt.length*8+16,ly=y-28-k*26,bc=COLORS[(S.lanes[b]??0)%COLORS.length],lx=Math.max(w/2+4,x);
+   s+=`<rect x="${lx-w/2}" y="${ly-15}" width="${w}" height="22" rx="11" fill="${bc}"/><text x="${lx}" y="${ly}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Figtree,sans-serif">${esc(txt)}</text>`})});
+ g.innerHTML=s+'</svg>';
+ $('out').innerHTML=S.out.map(o=>`<div><div class="cmd">$ ${esc(o.cmd)}</div><div class="${o.ok?'ok':'err'}">${esc(o.msg)}</div></div>`).join('')||'<div class="ok">Type a command or tap a button. Try: git switch -c login</div>';
+ $('out').scrollTop=1e6;
+ $('simStatus').innerHTML=`<span>On branch <b>${esc(S.head)}</b></span><span>${list.length} commits</span><span>Branches: ${esc(Object.keys(S.branches).join(', '))}</span><span>${S.staged?'Changes staged':'Nothing staged'}</span>`;
+ $('bMerge').disabled=!Object.keys(S.branches).some(b=>b!=='main');
+}
+const run=line=>{line.split('&&').map(s=>s.trim()).filter(Boolean).forEach(run1);draw();save()};
+const graphObs=new ResizeObserver(()=>draw());graphObs.observe($('graph'));
+document.querySelectorAll('[data-run]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.run)));
+$('bNew').addEventListener('click',()=>{let n;do{n='feature-'+(++S.feat)}while(S.branches[n]);run('git switch -c '+n)});
+$('bMerge').addEventListener('click',()=>{const o=Object.keys(S.branches).filter(b=>b!=='main'),src=S.head!=='main'?S.head:o[o.length-1];if(src)run('git switch main && git merge '+src)});
+$('bStory').addEventListener('click',()=>{const o=S.out;S=fresh();S.out=o;run('git add . && git commit -m "Homepage" && git switch -c login && git add . && git commit -m "Login form" && git add . && git commit -m "Login API" && git switch main && git add . && git commit -m "Fix typo" && git merge login && git branch -d login')});
+$('cmdForm').addEventListener('submit',e=>{e.preventDefault();const v=$('cmd').value.trim();if(v){run(v);$('cmd').value=''}});
+
+/* ---------- architecture picker ---------- */
+const pick=()=>{
+ const t=$('pType').value,u=$('pUsers').value,live=$('pLive').value==='yes',team=$('pTeam').value;let r;
+ if(t==='site')r={n:'Static site on a CDN',why:'No logins or database means nothing to hack or crash, and pages load instantly.',stack:'HTML or Astro, hosted on Netlify, Vercel or Cloudflare Pages. Forms via Netlify Forms or Formspree.',blocks:['Browser','CDN','Static files']};
+ else if(t==='cms')r=u==='big'?{n:'Headless CMS + static frontend',why:'Editors keep an easy admin panel; visitors get fast cached pages that survive spikes.',stack:'Sanity, Contentful or headless WordPress, with Next.js or Astro on Vercel or Netlify.',blocks:['Editor','Headless CMS','Build','CDN','Browser']}:{n:'Managed CMS',why:'The client edits content alone; the host handles updates, backups and security.',stack:'WordPress on managed hosting (WP Engine, Kinsta) or Webflow.',blocks:['Browser','CDN','CMS','Database']};
+ else if(t==='store')r={n:u==='big'?'Hosted commerce, custom storefront':'Hosted store platform',why:'Payments, tax, stock and card security are hard; rent them instead of building them.',stack:u==='big'?'Shopify Plus or BigCommerce with a custom Next.js storefront.':'Shopify, or WooCommerce on managed WordPress.',blocks:['Browser','CDN','Store platform','Payment provider']};
+ else if(t==='internal')r={n:'Simple monolith behind a login',why:'Few, trusted users: one small app is cheap and easy to change.',stack:'Next.js, Laravel or Django with PostgreSQL (SQLite for very small tools), behind company SSO. Or Retool.',blocks:['Staff browser','SSO login','App','Database']};
+ else if(t==='api')r={n:'API server + database',why:'Mobile apps need one stable API; keep it a single service until that hurts.',stack:'Node (Express, NestJS) or Python (FastAPI) with PostgreSQL on Render, Railway or Fly.io. Auth with Supabase, Clerk or Auth0.',blocks:['Mobile app','API','Database','File storage']};
+ else r={n:'Monolith web app',why:'One codebase and one database is fastest to build, test and deploy. Most successful apps start here.',stack:'Next.js on Vercel, or Laravel/Django on Render, with PostgreSQL (Supabase or Neon). Auth with Supabase, Clerk or Auth0. Stripe for payments.',blocks:['Browser','CDN','App','Database']};
+ const add=[];
+ if(live){add.push('Live updates: Server-Sent Events or WebSockets, or a managed service such as Supabase Realtime, Pusher or Ably.');r.blocks.splice(r.blocks.length-1,0,'Realtime')}
+ if(u==='big'&&['app','api','internal'].includes(t)){add.push('Traffic: two or more app copies behind a load balancer, a Redis cache, and a queue with workers for slow jobs.');r.blocks.splice(1,0,'Load balancer')}
+ if(u==='big'&&t!=='site')add.push('Watch database load: indexes first, then read replicas.');
+ if(team==='large'&&['app','api'].includes(t))add.push('Big team: split into a few services only along clear lines (such as billing), not by default.');
+ if(team==='solo')add.push('Solo: prefer managed services (PaaS, hosted DB, hosted auth) so you never patch servers.');
+ add.push('Always: a staging site, env vars for secrets, backups, error monitoring.');
+ $('result').innerHTML=`<h4>${esc(r.n)}</h4><p>${esc(r.why)}</p><p><b>Suggested tools:</b> ${esc(r.stack)}</p><div class="flow">${r.blocks.map((b,i)=>(i?'<i>›</i>':'')+`<div style="--c:${COLORS[i%COLORS.length]}">${esc(b)}</div>`).join('')}</div><ul>${add.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+};
+['pType','pUsers','pLive','pTeam'].forEach(id=>$(id).addEventListener('change',()=>{pick();save()}));
+
+/* ---------- checklist ---------- */
+let done=store.get('wdcc-checks',{});
+const drawChecks=()=>{$('checks').innerHTML=CHECKS.map((c,i)=>`<li><label><input type="checkbox" id="ck${i}" ${done[i]?'checked':''}><span>${esc(c)}</span></label></li>`).join('')};
+$('checks').addEventListener('change',e=>{const i=+e.target.id.slice(2);done[i]=e.target.checked;store.set('wdcc-checks',done);save()});
+$('clearChecks').addEventListener('click',()=>{done={};store.set('wdcc-checks',done);drawChecks();save()});
+
+/* ---------- quiz ---------- */
+const QTOP=[...new Set(QZ.map(q=>q[0]))];
+$('qTopic').innerHTML=`<option value="all">All topics (${QZ.length} questions)</option>`+QTOP.map(t=>`<option value="${t}">${esc(LESSONS.find(l=>l.id===t).t)} (${QZ.filter(q=>q[0]===t).length})</option>`).join('');
+let Q=null,best=store.get('wdcc-best',{});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startQuiz(ids){
+ const topic=$('qTopic').value;
+ const pool=ids||QZ.map((q,i)=>i).filter(i=>topic==='all'||QZ[i][0]===topic);
+ Q={topic,items:shuffle(pool).map(i=>({i,order:shuffle([0,1,2,3]),pick:null})),at:0,retry:!!ids};
+ drawQuiz();save();
+}
+function drawQuiz(){
+ const A=$('qArea');
+ if(!Q){A.innerHTML='<div class="qcard"><p style="margin:0">Choose a topic and press Start quiz. Questions and answers are shuffled each time.</p></div>';return}
+ const n=Q.items.length,right=Q.items.filter(it=>it.pick!==null&&it.pick===QZ[it.i][3]).length;
+ if(Q.at>=n){
+  const pct=Math.round(right/n*100),wrong=Q.items.filter(it=>it.pick!==QZ[it.i][3]).map(it=>it.i);
+  if(!Q.retry&&(best[Q.topic]??-1)<pct){best[Q.topic]=pct;store.set('wdcc-best',best)}
+  A.innerHTML=`<div class="qcard qend"><div class="big">${right} / ${n}</div><p style="margin:10px auto 16px">${pct>=80?'Great work. You know this topic.':pct>=50?'Good start. Review the explanations for the ones you missed.':'Worth re-reading the lesson, then try again.'}</p><div class="btns" style="justify-content:center">${wrong.length?`<button type="button" class="go" id="qRetry">Retry the ${wrong.length} I got wrong</button>`:''}<button type="button" id="qAgain">Start again</button></div></div>`+
+   (wrong.length?`<h3>Review</h3>`+wrong.map(i=>`<div class="box warn"><b class="t">${esc(QZ[i][1])}</b>Answer: ${esc(QZ[i][2][QZ[i][3]])}. ${esc(QZ[i][4])}</div>`).join(''):'');
+  $('qAgain').addEventListener('click',()=>startQuiz());
+  if(wrong.length)$('qRetry').addEventListener('click',()=>startQuiz(wrong));
+  drawScores();return}
+ const it=Q.items[Q.at],q=QZ[it.i],answered=it.pick!==null;
+ A.innerHTML=`<div class="qcard"><div class="qmeta"><span>Question ${Q.at+1} of ${n} · ${esc(LESSONS.find(l=>l.id===q[0]).t)}</span><span>${right} correct so far</span></div><div class="qbar"><i style="width:${Math.round(Q.at/n*100)}%"></i></div>
+  <p class="qq">${esc(q[1])}</p><div class="opts">${it.order.map((o,k)=>{let c='';if(answered){if(o===q[3])c='right';else if(o===it.pick)c='wrong'}return `<button type="button" data-o="${o}" class="${c}" ${answered?'disabled':''}><b>${'ABCD'[k]}</b><span>${esc(q[2][o])}</span></button>`}).join('')}</div>
+  ${answered?`<div class="box ${it.pick===q[3]?'tip':'warn'} why"><b class="t">${it.pick===q[3]?'Correct':'Not quite'}</b>${esc(q[4])} <a href="#${q[0]}">Read the lesson</a></div><div class="btns"><button type="button" class="go" id="qNext">${Q.at+1<n?'Next question':'See my score'}</button></div>`:''}</div>`;
+ A.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{it.pick=+b.dataset.o;drawQuiz();save();$('qNext')?.focus()}));
+ $('qNext')?.addEventListener('click',()=>{Q.at++;drawQuiz();save()});
+}
+function drawScores(){const k=Object.keys(best);$('qScores').innerHTML=k.length?k.map(t=>`<div>${esc(t==='all'?'All topics':LESSONS.find(l=>l.id===t)?.t||t)}<b>${best[t]}%</b></div>`).join(''):'<p style="color:var(--mut)">No scores yet.</p>'}
+$('qStart').addEventListener('click',()=>startQuiz());
+
+/* ---------- search inputs ---------- */
+$('gitFilter').addEventListener('input',()=>{drawGit();save()});
+$('termFilter').addEventListener('input',()=>{drawTerms();save()});
+$('vsChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vsTopic=b.dataset.t;drawVs();save()});
+$('vsFilter').addEventListener('input',()=>{drawVs();save()});
+
+addEventListener('claude:export',e=>{
+ e.detail.setRows('#terms',TERMS.map(t=>({Term:t[0],Meaning:t[1],Like:t[2],Area:t[3]})));
+ e.detail.setRows('#gitTable',GIT.map(r=>({Command:r[0],'What it does':r[1],Group:r[2]})));
+ e.detail.setRows('#vsList',VS.map(v=>({Topic:v[0],Comparison:v[1],Option_A:v[2][0],A_is:v[2][1],A_pick_when:v[2][2],A_why_not:v[2][3],Option_B:v[3][0],B_is:v[3][1],B_pick_when:v[3][2],B_why_not:v[3][3],Usual_choice:v[4]})));
+ e.detail.setRows('#qArea',QZ.map(q=>({Topic:q[0],Question:q[1],Answer:q[2][q[3]],Why:q[4]})));
+});
+
+/* ---------- state across reloads ---------- */
+function save(){window.claude?.hot?.snapshot?.(()=>({S,Q,cur,p:['pType','pUsers','pLive','pTeam'].map(id=>$(id).value),gf:$('gitFilter').value,tf:$('termFilter').value,vf:$('vsFilter').value,vt:vsTopic,qt:$('qTopic').value}))}
+const start=d=>{
+ d=d||{};
+ S=d.S&&d.S.commits?d.S:fresh();
+ if(d.Q&&Array.isArray(d.Q.items))Q=d.Q;
+ if(Array.isArray(d.p))['pType','pUsers','pLive','pTeam'].forEach((id,i)=>{if(d.p[i])$(id).value=d.p[i]});
+ if(d.gf)$('gitFilter').value=d.gf;
+ if(d.tf)$('termFilter').value=d.tf;
+ if(d.vf)$('vsFilter').value=d.vf;
+ if(d.vt&&VS_TOPICS.includes(d.vt))vsTopic=d.vt;
+ if(d.qt)$('qTopic').value=d.qt;
+ drawGit();drawTerms();drawVs();drawChecks();pick();drawQuiz();drawScores();
+ if(!d.S){S.out=[];run('git add . && git commit -m "Add homepage" && git switch -c feature-1 && git add . && git commit -m "Start contact form"');S.feat=1}
+ show(location.hash.slice(1)||d.cur||'start');
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
