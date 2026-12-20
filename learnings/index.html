@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Web dev cheat code</title>
-<meta name="claude:search" content="A plain-English course for planning, building and shipping web apps, laid out like documentation with a side menu of lessons. Covers the web and HTTPS, terminal, Git and GitHub, APIs, auth and security, webhooks and jobs, databases and SQL, caching and Redis, frontend builds, CI/CD, hosting, Docker and Kubernetes, scaling, and system design. Includes a Git branch simulator, an architecture picker, 57 this-versus-that trade-off cards, a glossary, a launch checklist and a scored quiz.">
+<meta name="claude:search" content="A plain-English course for planning, building and shipping web apps, laid out like documentation with a side menu of lessons. Covers the web and HTTPS, networking, SSH and servers, encryption and hashing, OAuth 2, OIDC and SSO, email, payments, testing and QA, privacy and compliance, terminal, Git and GitHub, APIs, auth and security, webhooks and jobs, databases and SQL, caching and Redis, frontend builds, CI/CD, hosting, Docker and Kubernetes, scaling, and system design. A collapsible legend at the top of each lesson spells out abbreviations such as TLS, TTL and JWT. Includes a Git branch simulator, an architecture picker, 57 this-versus-that trade-off cards, a glossary, a launch checklist and a scored quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -102,6 +102,28 @@ details{background:var(--card);border-radius:12px;padding:0 16px;margin:10px 0}
 details summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 details[open] summary{border-bottom:1px solid var(--rule);margin-bottom:10px}
 details>:last-child{padding-bottom:12px}
+
+/* key facts inside comparison cards */
+.facts{margin:12px 0 0;font-size:15px;background:var(--bg);border-radius:10px}
+.facts caption{text-align:left;font-weight:700;padding:10px 12px 2px}
+.facts th,.facts td{padding:8px 12px;line-height:1.45}
+.facts thead th{color:var(--ink);font-size:14px}
+.facts thead th:nth-child(2){color:var(--blue)}
+.facts thead th:nth-child(3){color:var(--red)}
+.facts tbody th{font-weight:600;color:var(--mut);font-size:14px;width:28%}
+.facts tr.why td{color:var(--mut);font-size:14px;padding-top:0;border-bottom:1px solid var(--rule)}
+.facts tr.has-why th,.facts tr.has-why td{border-bottom:0}
+
+/* abbreviation legend */
+.legend{max-width:880px;margin:0 auto 28px;background:var(--card);border-radius:12px;padding:0 16px;border:1px solid var(--rule)}
+.legend summary{padding:12px 0;font-weight:600;font-size:16px}
+.lgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));padding:4px 0 8px}
+.lgrid div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.45}
+.lgrid b{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--acc);margin-right:6px}
+.lgrid i{font-style:normal;font-weight:600}
+.lgrid small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.lall{display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px;padding:6px 0 14px;margin:0;cursor:pointer}
+.lall input{width:20px;height:20px;accent-color:var(--acc)}
 
 /* roadmap */
 .metro{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;max-width:none}
@@ -212,6 +234,11 @@ details>:last-child{padding-bottom:12px}
  <nav class="menu" id="menu" aria-label="Lessons"></nav>
 </aside>
 <main id="main" tabindex="-1">
+<details class="legend" id="legend">
+ <summary>Abbreviations on this page <span class="tag" id="legendCount"></span></summary>
+ <div class="lgrid" id="legendList"></div>
+ <label class="lall"><input type="checkbox" id="legendAll"> Show every abbreviation in the course</label>
+</details>
 
 <!-- ================= START ================= -->
 <article id="start" data-g="Start here" data-t="Welcome">
@@ -231,15 +258,15 @@ details>:last-child{padding-bottom:12px}
  <ol class="steps">
   <li><div><b>Read one lesson at a time</b><p>The menu on the left lists lessons in a sensible order. Each one opens with an "In short" box, then explains the topic properly, then lists common mistakes and what to remember.</p></div></li>
   <li><div><b>Try things</b><p>Use the Git simulator to see branches and merges happen. Copy the code samples into your own terminal.</p></div></li>
-  <li><div><b>Look at the choices</b><p>Each lesson ends with "Choices in this topic": both options side by side, when to pick each and what each costs. All 57 are also on the This vs that page.</p></div></li>
+  <li><div><b>Look at the choices</b><p>Each lesson ends with "Choices in this topic": both options side by side, when to pick each and what each costs. Every one is also on the This vs that page, with a key-facts table.</p></div></li>
   <li><div><b>Mark it done and quiz yourself</b><p>Tick "Mark as done" at the end of a lesson to track progress. Then take the quiz for that topic. Wrong answers explain why.</p></div></li>
  </ol>
  <h2>Suggested path</h2>
  <div class="scroll"><table class="stack"><thead><tr><th>Week</th><th>Lessons</th><th>Goal</th></tr></thead><tbody>
-  <tr><td>1</td><td>How the web works, Terminal, Git basics, Git simulator, GitHub</td><td>Push a small project to GitHub through a pull request.</td></tr>
-  <tr><td>2</td><td>APIs, Auth and security, Databases and SQL</td><td>Read an API's docs, call it with curl, write SQL queries in SQLite.</td></tr>
-  <tr><td>3</td><td>Webhooks and jobs, Caching and Redis, Frontend and builds</td><td>Explain what happens when a Stripe payment completes.</td></tr>
-  <tr><td>4</td><td>CI/CD, Hosting and deploy, Scaling and reliability, System design</td><td>Deploy a site with automatic deploys, then design an app on paper.</td></tr>
+  <tr><td>1</td><td>How the web works, Networking basics, Terminal, SSH and servers, Git basics, Git simulator, GitHub</td><td>Push a small project to GitHub through a pull request.</td></tr>
+  <tr><td>2</td><td>APIs, Encryption and hashing, Auth and security, OAuth and SSO, Databases and SQL</td><td>Read an API's docs, call it with curl, write SQL queries in SQLite.</td></tr>
+  <tr><td>3</td><td>Webhooks and jobs, Caching and Redis, Frontend and builds, Email, Payments</td><td>Explain what happens when a Stripe payment completes.</td></tr>
+  <tr><td>4</td><td>Testing and QA, CI/CD, Hosting and deploy, Scaling, Privacy, System design</td><td>Deploy a site with automatic deploys, then design an app on paper.</td></tr>
  </tbody></table></div>
  <div class="box tip"><b class="t">One rule above all</b>Pick the simplest thing that solves the real problem today. Every extra piece (a cache, a queue, another server) adds cost and new ways to break. Add it only when a real need shows up.</div>
 </article>
@@ -286,6 +313,107 @@ details>:last-child{padding-bottom:12px}
  <div class="choices" data-l="web"></div>
 </article>
 
+<article id="network" data-g="Foundations" data-t="Networking basics" hidden>
+ <p class="kicker">Foundations</p>
+ <h1>Networking basics</h1>
+ <div class="box short"><b class="t">In short</b>Every computer on a network has an <b>IP address</b>. A <b>port</b> picks which program on that computer gets the data. <b>TCP</b> delivers data safely; <b>UDP</b> delivers it fast. <b>Firewalls</b> decide what may come in. <b>NAT</b> hides your home or office computers behind one public address. When something breaks, a few small tools (<code>ping</code>, <code>dig</code>, <code>curl -v</code>) tell you which step failed.</div>
+
+ <h2>IP addresses</h2>
+ <p>An IP address is the number that says where a computer is on a network, like a street address for a house. Computers talk to each other by IP. Domain names (DNS) are just friendly labels on top.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Address</th><th>Kind</th><th>What it means</th></tr></thead><tbody>
+  <tr><td><code>203.0.113.10</code></td><td>Public IPv4</td><td>Reachable from anywhere on the internet. Your server has one.</td></tr>
+  <tr><td><code>10.x.x.x</code>, <code>172.16-31.x.x</code>, <code>192.168.x.x</code></td><td>Private IPv4</td><td>Only works inside one local network (home, office, cloud private network). Many networks reuse the same ranges. The internet will not route them.</td></tr>
+  <tr><td><code>127.0.0.1</code> (<code>localhost</code>)</td><td>Loopback</td><td>"This same computer." Traffic never leaves the machine. Your dev server on localhost is visible only to you.</td></tr>
+  <tr><td><code>0.0.0.0</code></td><td>"All addresses"</td><td>Used when a program <b>listens</b>: "accept connections on every network card." You do not connect to it; you tell a server to listen on it.</td></tr>
+  <tr><td><code>2001:db8::1</code></td><td>IPv6</td><td>Longer addresses made so we never run out. Same ideas, different format.</td></tr>
+ </tbody></table></div>
+ <p><b>Why it matters:</b> a server listening on <code>127.0.0.1</code> accepts only local connections. In Docker or on a VPS you often need <code>0.0.0.0</code>, or nothing outside can reach it. But <code>0.0.0.0</code> on a public server also exposes it to the world, so pair it with a firewall.</p>
+
+ <h2>The layers, simplified</h2>
+ <p>Networking is built in layers. Each layer does one job and trusts the one below. When debugging, you ask: "which layer is broken?"</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Layer</th><th>Job</th><th>Examples</th></tr></thead><tbody>
+  <tr><td>Application</td><td>What the program says</td><td>HTTP, DNS, SSH, SMTP</td></tr>
+  <tr><td>Security (TLS)</td><td>Encrypts and proves identity</td><td>HTTPS = HTTP inside TLS</td></tr>
+  <tr><td>Transport</td><td>Delivers data to the right program (port)</td><td>TCP, UDP</td></tr>
+  <tr><td>Network</td><td>Finds the route between computers</td><td>IP, ICMP (ping)</td></tr>
+  <tr><td>Link</td><td>Moves bits over one cable or Wi-Fi hop</td><td>Ethernet, Wi-Fi, MAC addresses</td></tr>
+ </tbody></table></div>
+
+ <h2>TCP vs UDP</h2>
+ <p><b>TCP</b> makes a connection first, then sends data in order and re-sends anything lost. <b>UDP</b> just fires packets with no connection and no re-send.</p>
+ <ol class="steps">
+  <li><div><b>SYN</b><p>The client says "I want to talk."</p></div></li>
+  <li><div><b>SYN-ACK</b><p>The server says "OK, I am ready."</p></div></li>
+  <li><div><b>ACK</b><p>The client says "Got it." This is the three-way handshake. Now data flows, and every chunk is confirmed.</p></div></li>
+ </ol>
+ <p><b>Use TCP</b> for web pages, APIs, email, databases, SSH: anything that must arrive complete and in order. <b>Use UDP</b> for live video, voice calls, games and DNS lookups: a late packet is useless, so speed beats perfection. <b>Why not always TCP?</b> The handshake and re-sends add delay. <b>Why not always UDP?</b> You would lose data silently.</p>
+
+ <h2>Ports</h2>
+ <p>An IP address finds the computer. A <b>port</b> (0 to 65535) finds the program on it. <code>203.0.113.10:443</code> means "that computer, the program on port 443."</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Port</th><th>Service</th></tr></thead><tbody>
+  <tr><td>22</td><td>SSH</td></tr><tr><td>80</td><td>HTTP</td></tr><tr><td>443</td><td>HTTPS</td></tr>
+  <tr><td>3306</td><td>MySQL</td></tr><tr><td>5432</td><td>PostgreSQL</td></tr><tr><td>6379</td><td>Redis</td></tr><tr><td>3000, 5173, 8000</td><td>Common dev servers</td></tr>
+ </tbody></table></div>
+ <p>Only one program can listen on one port at a time. That is why you see "port already in use".</p>
+
+ <h2>Firewalls and security groups</h2>
+ <p>A firewall is a list of rules: which traffic may come in or go out. <b>Default deny</b> is the safe rule: block everything, then open only what you need (22, 80, 443). A <b>security group</b> is the same idea as a cloud service (AWS, Azure, DigitalOcean) applies in front of your server.</p>
+ <figure class="code"><figcaption>Terminal (Ubuntu, ufw)</figcaption><pre>sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH        # do this BEFORE enabling, or you lock yourself out
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+sudo ufw status verbose</pre></figure>
+ <p><b>Never</b> open your database port (5432, 3306, 6379) to the whole internet. Keep it on a private network, or allow only your app server's IP.</p>
+
+ <h2>NAT: why localhost is not reachable</h2>
+ <p>Your home router has one public IP. Every device inside has a private one. <b>NAT</b> (Network Address Translation) rewrites addresses so all of them share the public one. Outgoing requests work. But an <b>incoming</b> request from the internet has no rule telling the router which device to send it to, so it is dropped.</p>
+ <p><b>This is why</b> a friend cannot open your <code>localhost:3000</code>, and why Stripe or GitHub cannot send a webhook to your laptop. A tunnel fixes it: your computer makes an <i>outgoing</i> connection to a service, and the service gives you a public URL that forwards back through it.</p>
+ <figure class="code"><figcaption>Terminal</figcaption><pre>ngrok http 3000                         # gives https://something.ngrok-free.app
+cloudflared tunnel --url http://localhost:3000   # Cloudflare Tunnel, free quick URL</pre></figure>
+ <p>Use tunnels for testing webhooks and demos. Do not use them as permanent hosting. Deploy to a real server for that.</p>
+
+ <h2>Forward proxy vs reverse proxy</h2>
+ <p>A <b>forward proxy</b> sits in front of <i>clients</i>. Users go through it to reach the internet (office filtering, hiding who is asking). A <b>reverse proxy</b> sits in front of <i>servers</i>. The internet talks to it, and it passes requests to your apps. Nginx, Caddy and Cloudflare are reverse proxies. They add HTTPS, caching, compression, and let many apps share ports 80 and 443.</p>
+
+ <h2>VPN</h2>
+ <p>A VPN makes an encrypted tunnel between your device and a private network. Companies use it so staff can reach internal servers as if they were in the office. Use a VPN when many people need access to a whole private network. For just one server, an SSH key and firewall are simpler.</p>
+
+ <h2>HTTP/1.1 vs HTTP/2 vs HTTP/3</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Version</th><th>Runs on</th><th>Key idea</th></tr></thead><tbody>
+  <tr><td>HTTP/1.1</td><td>TCP</td><td>One request at a time per connection; browsers open several connections.</td></tr>
+  <tr><td>HTTP/2</td><td>TCP + TLS</td><td>Many requests share one connection. Headers are compressed. Faster pages.</td></tr>
+  <tr><td>HTTP/3</td><td>QUIC (UDP)</td><td>One lost packet no longer stalls the others. Faster connects, survives switching Wi-Fi to mobile data.</td></tr>
+ </tbody></table></div>
+ <p>You rarely code for this. Put your site behind Cloudflare, Caddy or a modern Nginx and it negotiates the best one automatically.</p>
+
+ <h2>Load balancers: layer 4 vs layer 7</h2>
+ <p>A load balancer spreads traffic over several servers. A <b>layer 4</b> one looks only at IP and port, and forwards raw TCP. It is very fast but cannot read the request. A <b>layer 7</b> one reads the HTTP request, so it can route by URL (<code>/api</code> to one group, <code>/</code> to another), handle HTTPS, and set cookies. Pick layer 7 for web apps; layer 4 for databases, game servers or extreme speed.</p>
+
+ <h2>Troubleshooting tools</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Command</th></tr></thead><tbody>
+  <tr><td>Is the host alive?</td><td><code>ping example.com</code></td></tr>
+  <tr><td>What IP does the name give?</td><td><code>nslookup example.com</code> or <code>dig example.com</code></td></tr>
+  <tr><td>Where does the route stop?</td><td><code>tracert example.com</code> (Windows), <code>traceroute example.com</code> (Linux, Mac)</td></tr>
+  <tr><td>What does the server really answer?</td><td><code>curl -v https://example.com</code> (shows DNS, TLS, headers)</td></tr>
+  <tr><td>Who uses port 3000? (Windows)</td><td><code>netstat -ano | findstr :3000</code>, then <code>taskkill /PID 1234 /F</code></td></tr>
+  <tr><td>What is listening? (Linux)</td><td><code>ss -tlnp</code></td></tr>
+ </tbody></table></div>
+ <p>Work from the bottom up: ping the IP (network), <code>dig</code> the name (DNS), <code>curl -v</code> the URL (TLS and HTTP), then read your app logs.</p>
+
+ <h2>Common errors and what they mean</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Error</th><th>Meaning</th><th>Usual fix</th></tr></thead><tbody>
+  <tr><td><code>ECONNREFUSED</code></td><td>The computer answered, but nothing listens on that port.</td><td>Start the server; check the port number and that it is not bound to 127.0.0.1 only.</td></tr>
+  <tr><td><code>ETIMEDOUT</code></td><td>No answer at all. Usually a firewall silently dropping packets, or wrong IP.</td><td>Check security group, ufw, IP address.</td></tr>
+  <tr><td><code>ENOTFOUND</code></td><td>DNS could not find the domain.</td><td>Check the spelling and DNS records; wait for propagation.</td></tr>
+  <tr><td><code>EADDRINUSE</code></td><td>Another program already uses that port.</td><td>Find it with netstat or ss, stop it, or pick another port.</td></tr>
+  <tr><td>Certificate error</td><td>TLS cannot trust the site: expired, wrong domain name, or missing intermediate certificate.</td><td>Renew (Let's Encrypt), match the domain, install the full chain. Never turn verification off in production.</td></tr>
+ </tbody></table></div>
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li>Saying "it is down" before checking DNS, firewall and port separately.</li><li>Opening a database port to <code>0.0.0.0/0</code>.</li><li>Binding a Docker app to 127.0.0.1 and wondering why the host cannot reach it.</li><li>Disabling certificate checks (<code>curl -k</code>, <code>verify=False</code>) and forgetting to turn it back on.</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>IP finds the computer, port finds the program.</li><li>TCP = safe and ordered; UDP = fast and loose.</li><li>Default deny in the firewall; open only 22, 80, 443.</li><li>REFUSED = nobody listening; TIMEDOUT = blocked or wrong address.</li></ul></div>
+ <div class="choices" data-l="network"></div>
+</article>
 <!-- ================= CLI ================= -->
 <article id="cli" data-g="Foundations" data-t="Terminal (CLI)" hidden>
  <p class="kicker">Foundations</p>
@@ -326,6 +454,93 @@ echo $env:API_URL</pre></figure>
  <div class="box remember"><b class="t">Remember</b><ul><li><code>pwd</code>, <code>ls</code>, <code>cd</code> get you around.</li><li><code>--help</code> explains any command.</li><li>Tab and the up arrow save most of your typing.</li></ul></div>
 </article>
 
+<article id="ssh" data-g="Foundations" data-t="SSH and servers" hidden>
+ <p class="kicker">Foundations</p>
+ <h1>SSH and servers</h1>
+ <div class="box short"><b class="t">In short</b><b>SSH</b> is the safe way to control a remote computer from your terminal. Instead of a password you use a <b>key pair</b>: a private key that stays on your laptop and a public key that sits on the server. Once you can log in with the key, you lock the server down: no root login, no passwords, a firewall, and automatic updates.</div>
+
+ <h2>What SSH is and why</h2>
+ <p>SSH (Secure Shell) gives you a terminal on another machine over an encrypted connection. It replaced <b>telnet</b> and similar tools, which sent everything, including your password, as plain text. Anyone on the path could read it. SSH encrypts it all, checks you are talking to the real server, and also carries file copies and tunnels. It uses port <b>22</b>.</p>
+
+ <h2>How key login works</h2>
+ <ol class="steps">
+  <li><div><b>You make a key pair</b><p>The private key stays on your computer. The public key is safe to share.</p></div></li>
+  <li><div><b>Put the public key on the server</b><p>It goes into <code>~/.ssh/authorized_keys</code> of the user you log in as.</p></div></li>
+  <li><div><b>You connect</b><p>The server sends a random challenge.</p></div></li>
+  <li><div><b>Your computer signs it</b><p>It uses the private key to sign the challenge. The server checks the signature with the public key.</p></div></li>
+  <li><div><b>Access granted</b><p>The private key never travels over the network. Even if someone records the whole session, they cannot log in later.</p></div></li>
+ </ol>
+ <p><b>Why keys beat passwords:</b> bots guess passwords all day. A key is a huge random number that cannot be guessed. A passphrase on the key adds a second lock if your laptop is stolen.</p>
+
+ <h2>The fingerprint warning</h2>
+ <p>The first time you connect, SSH says: <i>"The authenticity of host can't be established... fingerprint is SHA256:..."</i>. It is asking you to confirm this is the real server. If you say yes, it saves the fingerprint in <code>~/.ssh/known_hosts</code>. Next time it compares.</p>
+ <div class="box warn"><b class="t">If you see "REMOTE HOST IDENTIFICATION HAS CHANGED"</b>Stop. Either you rebuilt the server (harmless) or someone is intercepting the connection. If you know you rebuilt it, remove the old line with <code>ssh-keygen -R server-ip</code>. If not, do not connect.</div>
+
+ <h2>Commands you will use</h2>
+ <figure class="code"><figcaption>Terminal (your computer)</figcaption><pre>ssh-keygen -t ed25519 -C "you@laptop"     # ed25519 = modern and short. Set a passphrase when asked.
+ssh-copy-id user@203.0.113.10             # Linux/Mac: installs your public key on the server
+
+# Windows PowerShell (no ssh-copy-id): append the public key by hand
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh user@203.0.113.10 "mkdir -p ~/.ssh &amp;&amp; cat >> ~/.ssh/authorized_keys"
+
+ssh user@203.0.113.10                     # log in
+ssh -p 2222 user@203.0.113.10             # different port
+ssh -i ~/.ssh/mykey user@203.0.113.10     # choose a key file</pre></figure>
+ <figure class="code"><figcaption>Copy files</figcaption><pre>scp ./app.zip user@203.0.113.10:/home/user/       # upload
+scp user@203.0.113.10:/var/log/app.log ./          # download
+rsync -avz --progress ./dist/ user@203.0.113.10:/var/www/site/   # sync only changes, resumable</pre></figure>
+ <p>Use <code>scp</code> for one quick file. Use <code>rsync</code> for folders and repeated deploys: it sends only what changed.</p>
+ <h3>Tunnel: reach a private port safely</h3>
+ <figure class="code"><figcaption>Terminal</figcaption><pre>ssh -L 5433:localhost:5432 user@203.0.113.10
+# now connect your DB tool to localhost:5433. It travels through SSH to the server's private Postgres.</pre></figure>
+ <p>This lets you use a database that is closed to the internet, without opening its port.</p>
+
+ <h3>~/.ssh/config: stop retyping</h3>
+ <figure class="code"><figcaption>~/.ssh/config</figcaption><pre>Host myserver
+    HostName 203.0.113.10
+    User deploy
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519</pre></figure>
+ <p>Now just <code>ssh myserver</code>, <code>scp file myserver:~/</code>.</p>
+
+ <h2>Hardening a new server</h2>
+ <ol class="steps">
+  <li><div><b>Make a normal user with sudo</b><p><code>adduser deploy</code> then <code>usermod -aG sudo deploy</code>. Root can do anything, so you do not want it exposed.</p></div></li>
+  <li><div><b>Install your key for that user</b><p>Use <code>ssh-copy-id deploy@ip</code>.</p></div></li>
+  <li><div><b>Test in a second window</b><p>Keep your first session open. In a new terminal, log in as the new user with the key and run <code>sudo whoami</code>. Only continue if it works.</p></div></li>
+  <li><div><b>Edit <code>/etc/ssh/sshd_config</code></b><p>Set <code>PermitRootLogin no</code> and <code>PasswordAuthentication no</code>.</p></div></li>
+  <li><div><b>Restart SSH</b><p><code>sudo systemctl restart ssh</code> (the service is <code>sshd</code> on some distros). Test again in a third window.</p></div></li>
+  <li><div><b>Firewall</b><p>Allow SSH, 80, 443; deny the rest (see ufw in Networking basics).</p></div></li>
+  <li><div><b>fail2ban</b><p><code>sudo apt install fail2ban</code> bans IPs that keep failing logins.</p></div></li>
+  <li><div><b>Automatic security updates</b><p><code>sudo apt install unattended-upgrades</code> then <code>sudo dpkg-reconfigure unattended-upgrades</code>.</p></div></li>
+ </ol>
+ <div class="box warn"><b class="t">Lockout danger</b>If you turn off passwords and root before your key works, you cannot get back in. The only fix is the provider's web console or a rebuild. Always keep one logged-in session open and test a new login before closing it.</div>
+
+ <h2>Linux essentials</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+  <tr><td><code>sudo cmd</code></td><td>Run one command as admin.</td></tr>
+  <tr><td><code>sudo apt update &amp;&amp; sudo apt upgrade</code></td><td>Refresh the package list, then install updates (Debian/Ubuntu).</td></tr>
+  <tr><td><code>systemctl status nginx</code></td><td>Is the service running? Also <code>start</code>, <code>stop</code>, <code>restart</code>, <code>enable</code> (start at boot).</td></tr>
+  <tr><td><code>journalctl -u myapp -f</code></td><td>Follow that service's logs live.</td></tr>
+  <tr><td><code>df -h</code></td><td>Disk space left. A full disk breaks many things.</td></tr>
+  <tr><td><code>free -h</code></td><td>Memory used and free.</td></tr>
+  <tr><td><code>htop</code></td><td>Live view of CPU and RAM per process.</td></tr>
+  <tr><td><code>chmod 600 file</code></td><td>Change who can read, write, run.</td></tr>
+  <tr><td><code>chown user:group file</code></td><td>Change the file's owner.</td></tr>
+ </tbody></table></div>
+
+ <h2>File permissions</h2>
+ <p>Each file has three groups: owner, group, others. Each can have read (4), write (2), execute (1). Add them: 6 = read+write, 7 = all, 5 = read+execute.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Mode</th><th>Meaning</th><th>Use for</th></tr></thead><tbody>
+  <tr><td><code>644</code></td><td>Owner read/write; others read</td><td>Normal files, web pages</td></tr>
+  <tr><td><code>755</code></td><td>Owner all; others read/run</td><td>Folders, scripts</td></tr>
+  <tr><td><code>600</code></td><td>Only owner reads/writes</td><td>Private keys, <code>.env</code>. SSH refuses keys that are looser.</td></tr>
+  <tr><td><code>777</code></td><td>Everyone can do everything</td><td>Never. It is the lazy fix that opens a hole.</td></tr>
+ </tbody></table></div>
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li>Running the app as root.</li><li>Fixing "permission denied" with <code>chmod 777</code> instead of the right owner.</li><li>Committing a private key to Git. Rotate it at once.</li><li>Enabling the firewall before allowing SSH.</li><li>Pasting the <b>private</b> key where the public one belongs.</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Private key stays home; public key goes on servers.</li><li>Test key login in a second window before disabling passwords.</li><li>Non-root sudo user, firewall, fail2ban, auto updates.</li><li>Files: 644, folders: 755, secrets: 600, never 777.</li></ul></div>
+ <div class="choices" data-l="ssh"></div>
+</article>
 <!-- ================= GIT ================= -->
 <article id="git" data-g="Code" data-t="Git basics" hidden>
  <p class="kicker">Code</p>
@@ -504,6 +719,94 @@ curl -X POST https://httpbin.org/post -H "Content-Type: application/json" -d '{"
  <div class="choices" data-l="api"></div>
 </article>
 
+<article id="crypto" data-g="Build" data-t="Encryption, hashing and keys" hidden>
+ <p class="kicker">Build</p>
+ <h1>Encryption, hashing and keys</h1>
+ <div class="box short"><b class="t">In short</b>Four tools look alike but do different jobs. <b>Encoding</b> changes format. <b>Hashing</b> makes a one-way fingerprint. <b>Encryption</b> hides data behind a key and can be undone with the key. <b>Signing</b> proves who made data and that it was not changed. Pick the wrong one and you get a leak, not security. Use the proven tools in your language and never invent your own.</div>
+ <h2>Four tools, four jobs</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Tool</th><th>Reversible?</th><th>Needs a key?</th><th>Use it for</th><th>Examples</th></tr></thead><tbody>
+  <tr><td><b>Encoding</b></td><td>Yes, by anyone</td><td>No</td><td>Making data fit a format: put bytes in a URL or JSON.</td><td>Base64, URL encoding, UTF-8</td></tr>
+  <tr><td><b>Hashing</b></td><td>No, one-way</td><td>No (passwords use a salt)</td><td>Passwords, file checksums, finding duplicates.</td><td>SHA-256, bcrypt, argon2</td></tr>
+  <tr><td><b>Encryption</b></td><td>Yes, with the key</td><td>Yes</td><td>Keeping data secret: HTTPS, disks, database fields, backups.</td><td>AES, RSA, ChaCha20</td></tr>
+  <tr><td><b>Signing</b></td><td>Not applicable: it proves, it does not hide</td><td>Yes (secret or private key)</td><td>Proving who sent data and that it was not changed.</td><td>HMAC, JWT, Ed25519, Git signed commits</td></tr>
+ </tbody></table></div>
+ <p>The classic mistake: calling Base64 "encryption". Base64 has no key. Anyone can decode it in one line. It hides nothing.</p>
+ <h2>Hashing in detail</h2>
+ <p>A hash function takes any input and returns a fixed-size fingerprint. The same input always gives the same output. A tiny change gives a totally different output. You cannot turn the fingerprint back into the input.</p>
+ <figure class="code"><figcaption>Same idea, tiny change, new hash</figcaption><pre>sha256("hello")  = 2cf24dba5fb0a30e26e83b2ac5b9e29e...
+sha256("hellp")  = 7d4c3b1e9c1f7c6a0f5d1b3e8a4c2d90...   (looks unrelated)</pre></figure>
+ <h3>Fast hash or slow hash?</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Speed</th><th>Use for</th><th>Never use for</th></tr></thead><tbody>
+  <tr><td><b>SHA-256</b></td><td>Very fast, billions per second on a GPU</td><td>File checksums, Git objects, cache keys, signing inputs.</td><td>Passwords. Attackers guess billions of passwords per second.</td></tr>
+  <tr><td><b>bcrypt, argon2</b></td><td>Slow on purpose, tunable</td><td>Passwords only.</td><td>Checksums. Too slow and wasteful.</td></tr>
+  <tr><td><b>MD5, SHA-1</b></td><td>Fast, and broken</td><td>Nothing new. Only old non-security checksums.</td><td>Anything where an attacker could fake data.</td></tr>
+ </tbody></table></div>
+ <h3>Why passwords need a salt</h3>
+ <p>Attackers keep huge tables of common passwords and their hashes. These are <b>rainbow tables</b>. If two users share the password <code>hunter2</code>, plain hashing gives them the same hash, and one lookup cracks both.</p>
+ <p>A <b>salt</b> is a random value added before hashing. Each user gets their own salt, stored next to the hash. Now identical passwords give different hashes, and ready-made tables are useless. bcrypt and argon2 add the salt for you.</p>
+ <figure class="code"><figcaption>Password hashing the right way (Node)</figcaption><pre>import argon2 from "argon2";
+
+const hash = await argon2.hash(password);          // salt is built in
+const ok   = await argon2.verify(hash, typed);     // true or false</pre></figure>
+ <h2>Symmetric vs asymmetric encryption</h2>
+ <div class="grid">
+  <div class="card"><h4>Symmetric: one shared key</h4><p>The same key locks and unlocks. <b>AES-256</b> is the standard. It is very fast, so it encrypts the real data: files, disks, database fields, web traffic. Problem: how do two strangers share the key safely?</p></div>
+  <div class="card"><h4>Asymmetric: a key pair</h4><p>A <b>public key</b> you share with everyone and a <b>private key</b> you never share. What one locks, only the other opens. <b>RSA</b> and <b>Ed25519</b> are common. It is slow, so it handles small jobs: sharing a key, proving identity, signing.</p></div>
+ </div>
+ <p><b>Why not asymmetric for everything?</b> It is hundreds of times slower and has size limits. <b>Why not symmetric for everything?</b> You would have to hand the key to every stranger first. Real systems use both: asymmetric to agree on a key, symmetric to move the data.</p>
+ <h2>Signatures: proof, not secrecy</h2>
+ <p>A signature shows <b>who</b> made data and that it <b>did not change</b>. It does not hide the data.</p>
+ <div class="grid">
+  <div class="card"><h4>HMAC (shared secret)</h4><p>Both sides know one secret. The sender hashes the message with it. The receiver repeats the work and compares. Used to verify <b>webhooks</b> from Stripe or GitHub. Simple and fast, but anyone with the secret can also sign.</p></div>
+  <div class="card"><h4>Public-key signature</h4><p>The sender signs with the private key. Anyone verifies with the public key, and nobody else can sign. Used by <b>JWT</b> with RS256, by TLS certificates and by <b>Git</b> signed commits.</p></div>
+ </div>
+ <figure class="code"><figcaption>Check a webhook signature (Node)</figcaption><pre>import crypto from "node:crypto";
+
+const expected = crypto.createHmac("sha256", process.env.WEBHOOK_SECRET)
+  .update(rawBody).digest("hex");
+
+const ok = crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(sigHeader));
+if (!ok) return res.status(401).end();</pre></figure>
+ <p>Use <code>timingSafeEqual</code>, not <code>===</code>. A plain compare stops at the first wrong character, and the timing can leak the answer.</p>
+ <h2>How HTTPS (TLS) uses both, step by step</h2>
+ <ol class="steps">
+  <li><div><b>Hello</b><p>Your browser says which TLS versions and ciphers it supports. The server picks the best match.</p></div></li>
+  <li><div><b>Certificate</b><p>The server sends its certificate: its domain name, its public key and a signature from a Certificate Authority (CA).</p></div></li>
+  <li><div><b>Check the chain</b><p>The browser follows the signatures: your certificate, then an intermediate CA, then a root CA already trusted by your device. It also checks the domain matches and the dates are valid. If anything fails, you see a warning page.</p></div></li>
+  <li><div><b>Key exchange (ECDHE)</b><p>Both sides make temporary key pairs and swap the public halves. Each side combines its own private half with the other's public half. Both reach the <b>same secret</b>, and the secret never travels over the network. The server signs part of this to prove it owns the certificate.</p></div></li>
+  <li><div><b>Symmetric data</b><p>From the shared secret both sides build AES keys. All pages, cookies and API calls are now encrypted with fast symmetric encryption.</p></div></li>
+ </ol>
+ <p>The temporary keys are thrown away after the session. This is <b>forward secrecy</b>: if the server key leaks next year, old recorded traffic still cannot be read.</p>
+ <h2>In transit vs at rest</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Kind</th><th>Protects against</th><th>How</th><th>Does not protect against</th></tr></thead><tbody>
+  <tr><td><b>In transit</b></td><td>Someone reading or changing data on the network (café Wi-Fi, ISP).</td><td>HTTPS/TLS for browsers and APIs, TLS to your database, SSH.</td><td>A hacked server. Data is plain once it arrives.</td></tr>
+  <tr><td><b>At rest</b></td><td>A stolen disk, leaked backup or snapshot.</td><td>Disk or volume encryption, encrypted database storage, encrypted backups, field encryption for very sensitive data.</td><td>A hacked app that can read the data with its own keys.</td></tr>
+ </tbody></table></div>
+ <p>You need both. Cloud databases and storage buckets offer at-rest encryption with a switch. Turn it on.</p>
+ <h2>Secure random values</h2>
+ <p>Tokens, reset links and session ids must be impossible to guess. <code>Math.random()</code> is predictable: someone who sees a few outputs can work out the next ones. Use the operating system's secure generator.</p>
+ <figure class="code"><figcaption>Secure random in common languages</figcaption><pre>// JavaScript (browser and Node)
+crypto.randomUUID();
+crypto.getRandomValues(new Uint8Array(32));
+
+# Python
+import secrets
+secrets.token_urlsafe(32)
+
+// Never for secrets
+Math.random()   // predictable
+random.random() // Python: also predictable</pre></figure>
+ <h2>Keys: storage and rotation</h2>
+ <ol class="steps">
+  <li><div><b>Keep keys out of code</b><p>Use environment variables or a secrets manager (AWS Secrets Manager, Vault, Doppler). Never commit them to Git.</p></div></li>
+  <li><div><b>Keep keys away from the data</b><p>If the key sits in the same database as the encrypted data, a thief gets both. Use a key service (KMS) so the app asks to encrypt and the key itself never leaves.</p></div></li>
+  <li><div><b>Give each purpose its own key</b><p>One key for sessions, another for webhooks, another for backups. One leak then stays small.</p></div></li>
+  <li><div><b>Rotate on a schedule</b><p>Replace keys every so often, and at once if one might have leaked. Support two keys during the switch: new data uses the new key, old data still opens with the old one.</p></div></li>
+ </ol>
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li>Never roll your own crypto. Do not invent a cipher or glue primitives together yourself. Use libraries such as libsodium, or your framework's built-ins.</li><li>Calling Base64 or a "scramble" function encryption.</li><li>Hashing passwords with SHA-256 or MD5, or with no salt.</li><li>Using <code>Math.random()</code> for tokens.</li><li>Hard-coding a key in source code or frontend JavaScript.</li><li>Encrypting with a key stored right beside the data.</li><li>Putting secrets in a JWT: it is signed, not encrypted.</li><li>Ignoring TLS certificate errors "just for testing" and shipping that.</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Passwords: slow salted hash (argon2 or bcrypt). Never encrypt them.</li><li>Secret data: AES. Sharing keys and identity: public-key crypto. TLS uses both.</li><li>Proof of origin: HMAC or a signature.</li><li>Tokens: <code>crypto.randomUUID()</code> or <code>secrets.token_urlsafe()</code>, never <code>Math.random()</code>.</li><li>Turn on both in-transit and at-rest encryption. Rotate keys. Never write your own crypto.</li></ul></div>
+ <div class="choices" data-l="crypto"></div>
+</article>
 <!-- ================= AUTH ================= -->
 <article id="auth" data-g="Build" data-t="Auth and security" hidden>
  <p class="kicker">Build</p>
@@ -556,6 +859,87 @@ curl -X POST https://httpbin.org/post -H "Content-Type: application/json" -d '{"
  <div class="choices" data-l="auth"></div>
 </article>
 
+<article id="identity" data-g="Build" data-t="OAuth 2, OIDC and SSO" hidden>
+ <p class="kicker">Build</p>
+ <h1>OAuth 2, OIDC and SSO</h1>
+ <div class="box short"><b class="t">In short</b><b>OAuth 2</b> lets an app act on a user's behalf in another service without ever seeing their password. <b>OpenID Connect (OIDC)</b> sits on top of OAuth 2 and adds "who is this user?". <b>SSO</b> means one login for many apps, handled by an identity provider such as Okta or Microsoft Entra ID. <b>MFA</b> adds a second proof so a stolen password is not enough.</div>
+ <h2>Why OAuth exists</h2>
+ <p>Years ago, a photo-printing site wanted your Google contacts. It asked for your Google <b>password</b> and logged in as you. That was a disaster: the site saw everything, could not be limited, and you could only cut it off by changing your password everywhere.</p>
+ <p>OAuth fixes this. You log in only at Google. Google asks "this app wants your contacts, allow?" and hands the app a <b>limited, expiring token</b>. The app never sees your password. You can revoke the token at any time.</p>
+ <h2>The four roles</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>Who it is</th><th>Example</th></tr></thead><tbody>
+  <tr><td><b>Resource owner</b></td><td>The user who owns the data.</td><td>You.</td></tr>
+  <tr><td><b>Client</b></td><td>The app that wants access.</td><td>Your web app.</td></tr>
+  <tr><td><b>Authorization server</b></td><td>Logs the user in, asks for consent, issues tokens.</td><td>Google accounts, Okta, Auth0.</td></tr>
+  <tr><td><b>Resource server</b></td><td>The API that holds the data and checks tokens.</td><td>Google Calendar API.</td></tr>
+ </tbody></table></div>
+ <h2>The four tokens and codes</h2>
+ <div class="grid">
+  <div class="card"><h4>Authorization code</h4><p>A one-time ticket sent through the browser. Lives about a minute. Worthless alone: it must be swapped for tokens by your server.</p></div>
+  <div class="card"><h4>Access token</h4><p>The key to the API. Short life (5 to 60 minutes). Sent as <code>Authorization: Bearer ...</code>. It says what is allowed, not who the user is.</p></div>
+  <div class="card"><h4>Refresh token</h4><p>Long-lived. Used only to get new access tokens. Keep it on the server. Rotate it on every use so a stolen copy is caught.</p></div>
+  <div class="card"><h4>ID token (OIDC)</h4><p>A signed JWT that says who logged in: user id, email, when. It is for your app to read once, not to send to APIs.</p></div>
+ </div>
+ <h2>Authorization Code with PKCE, step by step</h2>
+ <p>This is the flow to use for web apps, single-page apps and mobile apps. PKCE (said "pixie") stops someone who steals the code from using it.</p>
+ <ol class="steps">
+  <li><div><b>Prepare secrets</b><p>Your app makes a random <code>state</code> (an anti-forgery value) and a random <code>code_verifier</code>. It hashes the verifier with SHA-256 to get the <code>code_challenge</code>. It saves state and verifier in the session.</p></div></li>
+  <li><div><b>Redirect the user</b><p>Send them to the provider with <code>client_id</code>, <code>redirect_uri</code>, <code>scope</code>, <code>state</code>, <code>code_challenge</code> and <code>nonce</code>.</p></div></li>
+  <li><div><b>User logs in and consents</b><p>This happens on the provider's page. Your app never sees the password.</p></div></li>
+  <li><div><b>Redirect back</b><p>The provider sends the browser to your <code>redirect_uri</code> with <code>code</code> and the same <code>state</code>. <b>Check the state matches</b> what you saved. If not, stop: it may be a forged request.</p></div></li>
+  <li><div><b>Swap the code</b><p>Your server calls the token endpoint with the <code>code</code> and the original <code>code_verifier</code>. The provider hashes the verifier and compares it to the challenge from step 2. A thief with only the code fails here.</p></div></li>
+  <li><div><b>Validate the ID token</b><p>Check the signature (keys from the provider's JWKS URL), then <code>iss</code> (the right provider), <code>aud</code> (your client id), <code>exp</code> (not expired) and <code>nonce</code> (matches step 2).</p></div></li>
+  <li><div><b>Create your own session</b><p>Look up or create the user by the stable <code>sub</code> id. Start a normal session cookie. From now on your app uses its own session, not the provider's tokens, for login.</p></div></li>
+ </ol>
+ <figure class="code"><figcaption>The redirect in step 2</figcaption><pre>https://accounts.example.com/authorize
+  ?response_type=code
+  &amp;client_id=abc123
+  &amp;redirect_uri=https://app.com/callback
+  &amp;scope=openid%20email%20profile
+  &amp;state=Xk29fj3
+  &amp;nonce=9aB2xQ
+  &amp;code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
+  &amp;code_challenge_method=S256</pre></figure>
+ <h2>Which flow when</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Flow</th><th>Use for</th><th>Status</th></tr></thead><tbody>
+  <tr><td><b>Authorization Code + PKCE</b></td><td>Any app where a user logs in: web, SPA, mobile.</td><td>The default.</td></tr>
+  <tr><td><b>Client Credentials</b></td><td>Server to server, no user. A backend job calls an API as itself.</td><td>Good. Keep the secret on servers only.</td></tr>
+  <tr><td><b>Device Code</b></td><td>TVs, consoles and CLIs with no good keyboard. Shows a code; you finish on your phone.</td><td>Good for that case.</td></tr>
+  <tr><td><b>Implicit</b></td><td>Old single-page apps.</td><td>Deprecated. Tokens came back in the URL, so they leaked into history, logs and referrers. PKCE replaced it.</td></tr>
+  <tr><td><b>Password grant</b></td><td>App collects username and password itself.</td><td>Deprecated. It brings back the original password-sharing problem and cannot support MFA or passkeys.</td></tr>
+ </tbody></table></div>
+ <h2>Scopes and consent</h2>
+ <p>A <b>scope</b> is a named permission: <code>calendar.read</code>, <code>email</code>, <code>repo</code>. The app asks for scopes. The user sees them on the consent screen and decides. The token carries only what was granted.</p>
+ <p><b>Ask for the least you need.</b> Fewer scopes means less damage if the token leaks, a shorter consent screen and fewer users who click away. You can ask for more later, when the user reaches a feature that needs it.</p>
+ <h2>OAuth 2 vs OIDC</h2>
+ <div class="grid">
+  <div class="card"><h4>OAuth 2 answers: "may this app do this?"</h4><p>It issues access tokens for APIs. It says nothing standard about who the user is. It is about <b>authorization</b>.</p></div>
+  <div class="card"><h4>OIDC answers: "who just logged in?"</h4><p>It adds the <code>openid</code> scope, the ID token and a standard <code>/userinfo</code> endpoint. It is about <b>authentication</b>. "Log in with Google" is really OIDC.</p></div>
+ </div>
+ <p>Using an access token to prove who someone is was a common bug: a token for one app could be replayed against another. The ID token has an <code>aud</code> field that stops this.</p>
+ <h2>SSO and identity providers</h2>
+ <p><b>Single Sign-On</b> means a user logs in once at a central <b>identity provider (IdP)</b> and then opens many apps without logging in again. Common IdPs: <b>Okta</b>, <b>Microsoft Entra ID</b> (was Azure AD) and <b>Google Workspace</b>. Your app is the "service provider" that trusts the IdP.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th></th><th>SAML</th><th>OIDC</th></tr></thead><tbody>
+  <tr><td><b>Age and format</b></td><td>2005, XML documents.</td><td>2014, JSON and JWT.</td></tr>
+  <tr><td><b>Best for</b></td><td>Older enterprise apps and big companies that require it.</td><td>New apps, SPAs and mobile apps.</td></tr>
+  <tr><td><b>Developer effort</b></td><td>Higher: XML signing, metadata files, odd bugs.</td><td>Lower: normal HTTP and JSON.</td></tr>
+ </tbody></table></div>
+ <h3>Why business customers want SSO</h3>
+ <ul><li><b>One place to hire and fire.</b> Remove someone from the IdP and every app locks them out at once.</li><li><b>Company password and MFA rules</b> apply everywhere.</li><li><b>No extra passwords</b> for staff to forget or reuse.</li><li><b>Audit logs</b> in one place for security reviews.</li></ul>
+ <p>Many companies will not buy a tool without SSO. It is often sold as an enterprise plan feature. If you sell to businesses, plan for both OIDC and SAML, or use a provider that does.</p>
+ <h2>MFA: more than a password</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Method</th><th>How it works</th><th>Strength</th></tr></thead><tbody>
+  <tr><td><b>TOTP app</b></td><td>An app shows a 6-digit code made from a shared secret and the clock. It changes every 30 seconds.</td><td>Good. Can still be phished: a fake site can ask for the code.</td></tr>
+  <tr><td><b>SMS code</b></td><td>A code arrives by text.</td><td>Weakest. SIM swaps and intercepted texts. Better than nothing.</td></tr>
+  <tr><td><b>Hardware key</b></td><td>A USB or NFC key (FIDO2) signs a challenge when you touch it.</td><td>Very strong and phishing-proof.</td></tr>
+  <tr><td><b>Passkey (WebAuthn)</b></td><td>Your device holds a private key. The site stores only the public key. You unlock with fingerprint, face or PIN.</td><td>Very strong. No password to steal.</td></tr>
+  <tr><td><b>Backup codes</b></td><td>One-time codes saved when you enable MFA.</td><td>For recovery only. Store them safely.</td></tr>
+ </tbody></table></div>
+ <p><b>Why passkeys are phishing-proof:</b> the browser ties each key to the real domain. On <code>paypa1-login.com</code> the browser finds no key for <code>paypal.com</code> and signs nothing. There is no secret to type into a fake page.</p>
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li>Not checking <code>state</code>, which allows login CSRF.</li><li>Wildcard or loose redirect URIs. Register exact URLs only, or codes can be sent to an attacker.</li><li>Putting the client secret in frontend code or a mobile app. Public clients have no secret: use PKCE.</li><li>Trusting an email without checking <code>email_verified</code>. Attackers can claim your email at a weak provider.</li><li>Keeping tokens in localStorage, where any XSS can steal them. Prefer httpOnly cookies.</li><li>Asking for too many scopes.</li><li>Using an access token as proof of identity. Use the validated ID token.</li><li>Matching users by email instead of the stable <code>sub</code>. Emails change.</li><li>Skipping ID token checks (<code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nonce</code>).</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>OAuth 2 = permission to use an API. OIDC = who logged in.</li><li>Default flow: Authorization Code with PKCE. Implicit and Password grant are dead.</li><li>Always check <code>state</code>, then validate the ID token, then start your own session.</li><li>Exact redirect URIs, minimal scopes, secrets only on servers.</li><li>Offer SSO to business customers. Prefer passkeys, then TOTP, over SMS.</li></ul></div>
+ <div class="choices" data-l="identity"></div>
+</article>
 <!-- ================= REALTIME ================= -->
 <article id="realtime" data-g="Build" data-t="Webhooks, real-time and jobs" hidden>
  <p class="kicker">Build</p>
@@ -763,6 +1147,337 @@ TTL product:42                                        # seconds left</pre></figu
  <div class="choices" data-l="frontend"></div>
 </article>
 
+<article id="email" data-g="Build" data-t="Email and notifications" hidden>
+ <p class="kicker">Build</p>
+ <h1>Email and notifications</h1>
+ <div class="box short"><b class="t">In short</b>Apps talk to users by <b>email</b>, <b>push</b>, <b>SMS</b> and <b>in-app</b> messages. Never send email from your own server: use a provider (Postmark, Resend, Amazon SES). Prove the mail is really yours with <b>SPF</b>, <b>DKIM</b> and <b>DMARC</b> records in DNS, or it lands in spam. Keep <b>transactional</b> mail (receipts, password resets) apart from <b>marketing</b> mail (newsletters).</div>
+ <h2>Transactional vs marketing</h2>
+ <div class="grid">
+  <div class="card"><h4>Transactional</h4><p>Triggered by one user's action: sign-up confirmation, password reset, receipt, "your order shipped". One recipient, expected, time-critical. No unsubscribe needed for the core message.</p></div>
+  <div class="card"><h4>Marketing</h4><p>Sent to many people: newsletter, sale, product news. Needs consent (opt-in) and an unsubscribe link. Lists, segments and open stats matter here.</p></div>
+ </div>
+ <p><b>Why keep them apart:</b> marketing mail gets more spam complaints. If both share one sending reputation, a bad newsletter can push your password-reset emails into spam, and users cannot log in. Use separate providers or at least separate sub-domains, like <code>mail.example.com</code> for receipts and <code>news.example.com</code> for campaigns.</p>
+ <h2>How an email travels</h2>
+ <div class="flow">
+  <div style="--c:var(--blue)">Your app<small>Calls the provider API</small></div><i>›</i>
+  <div style="--c:var(--blue)">Provider<small>Signs it (DKIM), queues it</small></div><i>›</i>
+  <div style="--c:var(--amber)">DNS MX lookup<small>Who receives mail for gmail.com?</small></div><i>›</i>
+  <div style="--c:var(--amber)">Spam checks<small>SPF, DKIM, DMARC, reputation, content</small></div><i>›</i>
+  <div style="--c:var(--green)">Inbox<small>Or spam folder, or rejected</small></div>
+ </div>
+ <ol class="steps">
+  <li><div><b>App asks the provider</b><p>Your code sends one HTTPS request ("email API") or talks SMTP, the old mail protocol. The provider accepts it and replies fast.</p></div></li>
+  <li><div><b>Provider signs and sends</b><p>It adds a DKIM signature and connects to the receiving server from IPs it has kept clean for years.</p></div></li>
+  <li><div><b>MX lookup</b><p>The sender asks DNS for the <b>MX record</b> of the recipient's domain. It names the mail server that accepts mail for them (for Gmail, a Google server).</p></div></li>
+  <li><div><b>Receiver checks</b><p>It checks SPF (is this IP allowed?), DKIM (is the signature valid?), DMARC (do they match the From address, and what to do if not?), then sender reputation and content.</p></div></li>
+  <li><div><b>Delivered, or not</b><p>Inbox, spam folder, a temporary "try later" (soft bounce) or a permanent refusal (hard bounce). The provider tells you through events or webhooks.</p></div></li>
+ </ol>
+ <h2>SPF, DKIM, DMARC</h2>
+ <p>Anyone can write any "From" address. These three DNS records let receivers check the mail really comes from you. Your provider gives you the exact values; add them as <b>TXT</b> records in your DNS.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Record</th><th>What it proves</th><th>Example TXT value</th></tr></thead><tbody>
+  <tr><td><b>SPF</b> at <code>example.com</code></td><td>Which servers may send for your domain.</td><td><code>v=spf1 include:amazonses.com ~all</code></td></tr>
+  <tr><td><b>DKIM</b> at <code>selector1._domainkey.example.com</code></td><td>The message was signed by you and not changed on the way. The provider holds the private key; you publish the public key.</td><td><code>v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3...</code></td></tr>
+  <tr><td><b>DMARC</b> at <code>_dmarc.example.com</code></td><td>The policy: what to do when SPF and DKIM fail, and where to send reports.</td><td><code>v=DMARC1; p=none; rua=mailto:dmarc@example.com</code></td></tr>
+ </tbody></table></div>
+ <p>Only one SPF record per domain: merge several providers into one line with several <code>include:</code> parts. SPF allows 10 DNS lookups in total; more than that breaks it.</p>
+ <h3>Roll out DMARC in three steps</h3>
+ <ol class="steps">
+  <li><div><b><code>p=none</code> (monitor)</b><p>Nothing is blocked. You read the reports (<code>rua</code>) for a few weeks and find every service that sends as you, such as the CRM or the helpdesk.</p></div></li>
+  <li><div><b><code>p=quarantine</code></b><p>Failing mail goes to spam. Start with <code>pct=25</code> and raise it.</p></div></li>
+  <li><div><b><code>p=reject</code></b><p>Failing mail is refused. This stops others from faking your domain. Jump here on day one and you will block your own invoices.</p></div></li>
+ </ol>
+ <div class="box warn"><b class="t">Gmail and Yahoo rules (since 2024)</b>Anyone sending 5,000+ messages a day to Gmail or Yahoo must have SPF and DKIM, a DMARC record (at least <code>p=none</code>), a From domain that aligns with them, one-click unsubscribe on marketing mail, and a spam-complaint rate below 0.3% (aim for under 0.1%). Smaller senders are judged on much the same signals, so set all three up anyway.</div>
+ <h2>Providers</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Provider</th><th>Type</th><th>Good for</th><th>Watch out</th></tr></thead><tbody>
+  <tr><td><b>Postmark</b></td><td>Transactional</td><td>Fast, very good inbox rates; keeps marketing on a separate stream.</td><td>Stricter sign-up; pricier per email.</td></tr>
+  <tr><td><b>Resend</b></td><td>Transactional</td><td>Developer-friendly API, React email templates, quick start.</td><td>Younger company; fewer advanced features.</td></tr>
+  <tr><td><b>Amazon SES</b></td><td>Transactional</td><td>Cheapest at volume (about $0.10 per 1,000).</td><td>Starts in a sandbox; you request production access and build your own bounce handling.</td></tr>
+  <tr><td><b>SendGrid</b></td><td>Both</td><td>Big, mature, all-in-one.</td><td>Shared IPs on cheap plans can hurt reputation; slow support on low tiers.</td></tr>
+  <tr><td><b>Mailgun</b></td><td>Transactional</td><td>Flexible API, inbound email routing.</td><td>Setup is more technical.</td></tr>
+  <tr><td><b>Mailchimp</b></td><td>Marketing</td><td>Newsletters, simple editor.</td><td>Price rises fast with list size.</td></tr>
+  <tr><td><b>Brevo</b></td><td>Marketing, some transactional</td><td>Generous free tier, SMS too.</td><td>Daily send limits on the free plan.</td></tr>
+  <tr><td><b>Kit</b> (ConvertKit)</td><td>Marketing</td><td>Creators, simple automations.</td><td>Less suited to shops.</td></tr>
+  <tr><td><b>Klaviyo</b></td><td>Marketing</td><td>Online stores: abandoned cart, product emails.</td><td>Costly; built around e-commerce.</td></tr>
+ </tbody></table></div>
+ <p>Prices and limits change often; check each provider's page before choosing.</p>
+ <h2>Why never send from your own server</h2>
+ <ul>
+  <li><b>Reputation:</b> a new IP has none. Gmail and Outlook distrust it, so your mail goes to spam or is refused.</li>
+  <li><b>Blocked port:</b> many cloud hosts block outgoing port 25 to stop spam.</li>
+  <li><b>Blocklists:</b> shared and home IPs often sit on public blocklists.</li>
+  <li><b>Hard work:</b> retries, bounce parsing, feedback loops, IP warm-up, blocklist removal. Providers do it all for a few dollars.</li>
+  <li>A rule of thumb: running your own mail server costs more hours than a provider costs dollars.</li>
+ </ul>
+ <h2>Bounces, complaints and suppression</h2>
+ <div class="grid">
+  <div class="card"><h4>Hard bounce</h4><p>Address does not exist. Never send there again. Repeat sends tell Gmail you do not clean your list.</p></div>
+  <div class="card"><h4>Soft bounce</h4><p>Mailbox full or server busy. The provider retries for a while; stop after several failures.</p></div>
+  <div class="card"><h4>Complaint</h4><p>User pressed "Report spam". Remove them immediately. A rate above 0.3% gets you blocked.</p></div>
+  <div class="card"><h4>Suppression list</h4><p>The list of addresses you must not email (hard bounces, complaints, unsubscribes). Providers keep one; also mirror it in your own database through webhooks.</p></div>
+ </div>
+ <h2>Good transactional email</h2>
+ <ul>
+  <li><b>Queue and retry.</b> Do not send inside the web request. Put a job on a queue, answer the user, and let a worker send with retries and backoff. If the provider is down for a minute, nothing is lost.</li>
+  <li><b>Plain-text part.</b> Send HTML and a plain-text version together. It helps spam scores and accessibility.</li>
+  <li><b>Reset links:</b> a long random token, stored hashed, <b>single use</b>, expiring in 15 to 60 minutes. Show the same message whether or not the address exists, so attackers cannot learn who has an account.</li>
+  <li><b>One clear purpose</b> per email, a real From name, a short subject, one main button, and the plain link under it.</li>
+  <li><b>Test locally</b> with <b>Mailpit</b> (runs on your laptop and catches all mail) or <b>Mailtrap</b> (hosted test inbox). Never test against real customers' addresses.</li>
+  <li>Store the provider's message id with each send so you can debug "I never got it".</li>
+ </ul>
+ <figure class="code"><figcaption>Send through an email API (Resend, Node)</figcaption><pre>import { Resend } from "resend";
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+await resend.emails.send({
+  from: "Shop &lt;orders@mail.example.com&gt;",
+  to: user.email,
+  subject: "Reset your password",
+  html: `&lt;p&gt;Click &lt;a href="${link}"&gt;here&lt;/a&gt;. Valid 30 minutes.&lt;/p&gt;`,
+  text: `Reset your password: ${link} (valid 30 minutes)`,
+});</pre></figure>
+ <h2>Other channels</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Channel</th><th>How it works</th><th>Use for</th><th>Notes</th></tr></thead><tbody>
+  <tr><td><b>Web push</b></td><td>Browser asks permission, then your server sends through the browser's push service. Needs a service worker.</td><td>Alerts for returning visitors.</td><td>Ask only after a clear benefit; a blocked prompt is rarely re-allowed.</td></tr>
+  <tr><td><b>Mobile push</b></td><td>Your server sends to <b>APNs</b> (Apple) or <b>FCM</b> (Google), which wake the app on the phone. Firebase wraps both.</td><td>Native app messages.</td><td>Store a device token per user; delete tokens that error.</td></tr>
+  <tr><td><b>SMS</b></td><td>An SMS provider sends through phone carriers. Twilio is global; in Nepal use a local one such as <b>Sparrow SMS</b>, which fits Nepali networks and prices better.</td><td>One-time codes, delivery alerts.</td><td>Pay per message; SMS can be intercepted, so prefer an authenticator app for 2FA.</td></tr>
+  <tr><td><b>In-app</b></td><td>A "bell" list in your own UI, stored in your database.</td><td>Activity, comments, mentions.</td><td>Free and reliable; users see it only when they visit.</td></tr>
+ </tbody></table></div>
+ <p>Let users choose: add a settings page where each kind of notification can be turned off per channel. Send the most urgent ones through the channel users check most.</p>
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li>Sending as a <code>gmail.com</code> address through your own provider: DMARC fails.</li><li>Jumping to <code>p=reject</code> before reading reports.</li><li>Two SPF records instead of one.</li><li>Mixing newsletters and receipts on the same domain.</li><li>Buying an email list: instant spam complaints.</li><li>Sending in the web request, so a slow provider makes your page hang.</li><li>Reset links that never expire or work twice.</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Use a provider; never your own mail server.</li><li>Publish SPF, DKIM and DMARC. Start DMARC at <code>p=none</code>.</li><li>Separate transactional from marketing.</li><li>Queue, retry, honour bounces and unsubscribes.</li><li>Test locally with Mailpit or Mailtrap.</li></ul></div>
+ <div class="choices" data-l="email"></div>
+</article>
+<article id="payments" data-g="Build" data-t="Payments" hidden>
+ <p class="kicker">Build</p>
+ <h1>Payments</h1>
+ <div class="box short"><b class="t">In short</b>Never handle card numbers yourself. Send the customer to a provider's hosted checkout (Stripe Checkout, or eSewa and Khalti in Nepal), then <b>confirm on your server</b>, from a signed webhook or a server-side lookup, before you mark an order paid. The page the customer returns to is <b>not proof</b> of payment. Keep money as whole integers (cents, paisa), and take prices from your database, never from the browser.</div>
+ <h2>Who is involved</h2>
+ <div class="flow">
+  <div style="--c:var(--blue)">Customer<small>Pays with a card</small></div><i>›</i>
+  <div style="--c:var(--blue)">Merchant (you)<small>Sells the thing</small></div><i>›</i>
+  <div style="--c:var(--amber)">Payment provider<small>Stripe, Adyen</small></div><i>›</i>
+  <div style="--c:var(--amber)">Card network<small>Visa, Mastercard</small></div><i>›</i>
+  <div style="--c:var(--green)">Issuing bank<small>Customer's bank approves or declines</small></div>
+ </div>
+ <p>You talk only to the provider. It asks the card network, which asks the customer's bank. The answer travels back in a second or two. The money reaches your bank days later (often 2 to 7), minus the provider's fee (Stripe's US card rate is about 2.9% + 30 cents; check current prices). Stripe is not available to businesses registered in Nepal, so Nepali merchants often use local gateways, or a foreign-registered company for Stripe.</p>
+ <h2>Stripe Checkout, step by step</h2>
+ <ol class="steps">
+  <li><div><b>Create a pending order</b><p>Save an order in your database with status <code>pending</code>, the items and the total <b>calculated by your server</b> from your own price list.</p></div></li>
+  <li><div><b>Create a Checkout Session</b><p>Call Stripe from your server with line items, success and cancel URLs, and <code>metadata</code> holding your order id. Stripe returns a session with a <code>url</code>.</p></div></li>
+  <li><div><b>Redirect the customer</b><p>Send them to that Stripe-hosted page. They type the card there; it never touches your server.</p></div></li>
+  <li><div><b>Bank check: 3-D Secure</b><p>Many cards trigger <b>3DS</b>: the bank asks for an SMS code or app approval. Stripe shows the screens. In Europe and India this is required by law (SCA).</p></div></li>
+  <li><div><b>Customer lands on your success URL</b><p>Show "Thanks, we are confirming your payment". Do <b>not</b> mark the order paid here. Anyone can type that URL, or close the tab before reaching it.</p></div></li>
+  <li><div><b>Webhook arrives</b><p>Stripe POSTs <code>checkout.session.completed</code> to your server. <b>Verify the signature</b>, find the order from <code>metadata.orderId</code>, and mark it paid. Make this <b>idempotent</b>: webhooks can arrive twice, so if the order is already paid, do nothing.</p></div></li>
+  <li><div><b>Nightly reconcile</b><p>A job lists yesterday's Stripe payments and compares them with your orders, fixing any webhook that never arrived. Money and records must agree.</p></div></li>
+ </ol>
+ <figure class="code"><figcaption>Create the session (Node, server side)</figcaption><pre>import Stripe from "stripe";
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
+const order = await db.orders.create({ status: "pending", totalCents: calcTotal(cart) });
+
+const session = await stripe.checkout.sessions.create({
+  mode: "payment",
+  line_items: [{
+    quantity: 1,
+    price_data: {
+      currency: "usd",
+      unit_amount: order.totalCents,        // integer cents
+      product_data: { name: "Order #" + order.id },
+    },
+  }],
+  metadata: { orderId: String(order.id) },
+  success_url: "https://example.com/thanks?id=" + order.id,
+  cancel_url: "https://example.com/cart",
+});
+res.redirect(303, session.url);</pre></figure>
+ <figure class="code"><figcaption>Webhook handler: verify, then mark paid once</figcaption><pre>app.post("/webhooks/stripe", express.raw({ type: "application/json" }), async (req, res) =&gt; {
+  let event;
+  try {
+    event = stripe.webhooks.constructEvent(
+      req.body, req.headers["stripe-signature"], process.env.STRIPE_WEBHOOK_SECRET);
+  } catch (e) { return res.sendStatus(400); }
+
+  if (event.type === "checkout.session.completed") {
+    const id = event.data.object.metadata.orderId;
+    await db.orders.markPaidIfPending(id);   // does nothing if already paid
+  }
+  res.sendStatus(200);
+});</pre></figure>
+ <p>Use the raw request body for verification; if a JSON parser changes it first, the signature check fails.</p>
+ <h2>Local gateways: eSewa and Khalti</h2>
+ <p>Nepal's wallets follow the same pattern: create a pending order, <b>redirect</b> the customer to eSewa or Khalti with the amount and your order id, they pay, and the gateway redirects back with a reference. Your server then calls the gateway's <b>verify</b> or lookup API with that reference and checks three things: the status is complete, the amount equals your order total, and the reference was not used before. Only then mark paid. Never trust the redirect query string alone, because the customer can edit it. Use the sandbox accounts first and keep merchant secrets on the server.</p>
+ <h2>PCI DSS: why you never touch card numbers</h2>
+ <p><b>PCI DSS</b> is the security rulebook card networks impose on anyone who stores, processes or sends card data. Handling raw numbers means audits, network scans and large fines after a leak. With hosted checkout or provider-built card fields (Stripe Elements), the number goes from the customer's browser straight to the provider. You only see a token and the last four digits, which shrinks your duty to a short self-check form. Never log, store or email card numbers or the 3-digit CVC.</p>
+ <h2>Money in code</h2>
+ <ul>
+  <li><b>Integers in the smallest unit.</b> Store $19.99 as <code>1999</code> cents; NPR 1,500 as <code>150000</code> paisa. Floats break: <code>0.1 + 0.2</code> is <code>0.30000000000000004</code>.</li>
+  <li><b>Store the currency</b> next to every amount (<code>"usd"</code>, <code>"npr"</code>). Some currencies have 0 decimals (JPY) or 3 (KWD), so do not assume 100.</li>
+  <li><b>Never trust the browser's price.</b> The client sends product ids and quantities. Your server looks up prices and computes the total. A hidden field saying <code>price=1</code> is an easy attack.</li>
+  <li>Round once, at the end, always the same way. Record tax and discounts as separate lines.</li>
+ </ul>
+ <h2>Beyond the first payment</h2>
+ <div class="grid">
+  <div class="card"><h4>Refunds</h4><p>Done from the dashboard or API on a past payment, full or partial. Fees are usually not returned. Mark the order refunded when the <code>charge.refunded</code> webhook arrives.</p></div>
+  <div class="card"><h4>Disputes (chargebacks)</h4><p>The customer tells their bank "I did not make this". The bank pulls the money back and you have days to send proof (receipt, delivery, logs). Each dispute costs a fee, and too many get you banned. A clear name on the bank statement prevents many.</p></div>
+  <div class="card"><h4>Subscriptions</h4><p>Stripe Billing charges on a schedule. You react to webhooks: <code>invoice.paid</code> keeps access on, <code>invoice.payment_failed</code> starts recovery. Never calculate renewal dates yourself.</p></div>
+  <div class="card"><h4>Dunning</h4><p>Dunning means chasing failed renewals: retry the card over several days, email the user to update it, then downgrade. It recovers a large share of failed payments.</p></div>
+  <div class="card"><h4>Tax</h4><p>Selling abroad can mean VAT or GST. <b>Stripe Tax</b> calculates it but you still register and file. <b>Paddle</b> is a <b>merchant of record</b>: it legally sells for you, handles tax worldwide, and pays you the rest, for a higher fee.</p></div>
+ </div>
+ <h2>Testing</h2>
+ <ul>
+  <li>Use <b>test keys</b> (<code>sk_test_...</code>, <code>pk_test_...</code>). No real money moves.</li>
+  <li>Card <code>4242 4242 4242 4242</code>, any future date, any CVC: success. <code>4000 0000 0000 0002</code>: declined. <code>4000 0025 0000 3155</code>: asks for 3-D Secure.</li>
+  <li>Forward webhooks to your laptop: <code>stripe listen --forward-to localhost:3000/webhooks/stripe</code>. It prints a test webhook secret to put in your <code>.env</code>.</li>
+  <li>Test these cases: user closes the tab after paying; webhook sent twice; card declined; payment succeeds while your server is down.</li>
+ </ul>
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li><b>Marking paid on the success redirect.</b> Use the verified webhook.</li><li><b>Trusting a price from the browser.</b> Compute on the server.</li><li><b>No idempotency.</b> A repeated webhook ships the order twice.</li><li><b>Secret key in frontend code.</b> <code>sk_</code> keys stay on the server. The <b>publishable</b> key (<code>pk_</code>) is safe to expose.</li><li>Skipping the webhook signature check, so anyone can POST "paid".</li><li>Floats for money; no currency stored.</li><li>No reconcile job, so missed webhooks stay unpaid.</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Hosted checkout keeps card numbers away from you.</li><li>Pending order, session, redirect, verified webhook, paid.</li><li>Money is integer minor units plus currency.</li><li>The server decides the price; the webhook decides "paid".</li></ul></div>
+ <div class="choices" data-l="payments"></div>
+</article>
+<article id="testing" data-g="Ship and run" data-t="Testing and QA" hidden>
+ <p class="kicker">Ship and run</p>
+ <h1>Testing and QA</h1>
+ <div class="box short"><b class="t">In short</b>Testing means checking that the app does what it should, <b>before</b> your users find out it does not. Write many small fast tests (unit), some that check parts working together (integration), and a few that click through the real app (E2E). Run them automatically on every push. When you find a bug, report it so clearly that someone else can reproduce it in one minute.</div>
+
+ <h2>The testing pyramid</h2>
+ <div class="flow">
+  <div style="--c:var(--blue)">Unit<small>many, ms</small></div><i>›</i>
+  <div style="--c:var(--amber)">Integration<small>some, seconds</small></div><i>›</i>
+  <div style="--c:var(--green)">E2E<small>few, minutes</small></div>
+ </div>
+ <p>Picture a pyramid: a wide base of <b>unit tests</b>, a middle of <b>integration tests</b>, a small top of <b>end-to-end (E2E) tests</b>. The higher you go, the more realistic the test, but also the slower, the more expensive, and the more likely to break for silly reasons.</p>
+ <h3>Why this shape</h3>
+ <ul>
+  <li><b>Speed:</b> 1,000 unit tests run in seconds. 1,000 browser tests would take hours, so nobody would run them.</li>
+  <li><b>Precision:</b> when a unit test fails, you know which function broke. When an E2E test fails, the cause could be anywhere: the page, the API, the database, or a slow network.</li>
+  <li><b>Stability:</b> E2E tests depend on browsers, timing and data, so they fail randomly more often (see flaky tests below).</li>
+ </ul>
+ <h3>Why not only E2E?</h3>
+ <p>It feels right, because E2E is what a user does. But a suite of only E2E tests is slow, fragile and tells you little when it fails. Teams that do this stop trusting their tests and then stop running them. The opposite mistake, only unit tests, misses bugs where each part works alone but they do not fit together.</p>
+
+ <h2>Types of testing</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>What it checks</th><th>Tools</th></tr></thead><tbody>
+  <tr><td>Unit</td><td>One small function or component alone, for example "price with 10% discount".</td><td>Vitest, Jest (JavaScript), PHPUnit (PHP), Pytest (Python)</td></tr>
+  <tr><td>Integration</td><td>Several parts together, for example an API route plus a real test database.</td><td>The same runners, plus a test database</td></tr>
+  <tr><td>End-to-end (E2E)</td><td>A real browser doing a real user journey: sign up, add to cart, pay.</td><td>Playwright, Cypress</td></tr>
+  <tr><td>Smoke</td><td>A tiny check right after deploy: does the site open, can I log in? If not, stop and roll back.</td><td>A few Playwright tests, or a plain curl</td></tr>
+  <tr><td>Regression</td><td>Did a new change break something that used to work? Every old bug gets a test so it never returns.</td><td>The whole automated suite</td></tr>
+  <tr><td>UAT (user acceptance)</td><td>The client or real users confirm it does what they asked for. Done by people, not code.</td><td>A checklist, staging site, sign-off</td></tr>
+  <tr><td>Visual regression</td><td>Compares screenshots before and after to catch layout changes nobody meant.</td><td>Playwright screenshots, Percy, Chromatic</td></tr>
+  <tr><td>Accessibility</td><td>Keyboard use, screen reader labels, contrast, alt text.</td><td>axe, Lighthouse, a manual keyboard pass</td></tr>
+  <tr><td>Performance and load</td><td>Page speed, and how the server behaves with many users at once.</td><td>Lighthouse, k6</td></tr>
+  <tr><td>Security scanning</td><td>Known vulnerable libraries, common web holes, leaked secrets.</td><td>OWASP ZAP, Dependabot, npm audit</td></tr>
+  <tr><td>Cross-browser and device</td><td>Chrome, Safari, Firefox, small phones, old Android.</td><td>BrowserStack, Playwright projects, real devices</td></tr>
+ </tbody></table></div>
+
+ <h2>Arrange, act, assert</h2>
+ <p>Every good test has three parts, in this order:</p>
+ <ol class="steps">
+  <li><div><b>Arrange</b><p>Set up the situation: create the data, open the page, build the input.</p></div></li>
+  <li><div><b>Act</b><p>Do the one thing you are testing: call the function, click the button.</p></div></li>
+  <li><div><b>Assert</b><p>Check the result is what you expected. A test with no assert tests nothing.</p></div></li>
+ </ol>
+ <p>Test one behaviour per test, and name it like a sentence: "applies 10% discount over 100". When it fails, the name tells you what broke.</p>
+
+ <h2>Example: a unit test with Vitest</h2>
+ <figure class="code"><figcaption>price.test.js</figcaption><pre>import { describe, it, expect } from "vitest";
+import { applyDiscount } from "./price.js";
+
+describe("applyDiscount", () =&gt; {
+  it("takes 10% off orders over 100", () =&gt; {
+    // arrange
+    const total = 200;
+    // act
+    const result = applyDiscount(total);
+    // assert
+    expect(result).toBe(180);
+  });
+
+  it("leaves small orders alone", () =&gt; {
+    expect(applyDiscount(50)).toBe(50);
+  });
+
+  it("rejects negative totals", () =&gt; {
+    expect(() =&gt; applyDiscount(-1)).toThrow();
+  });
+});</pre></figure>
+ <p>Run with <code>npx vitest</code>. Notice the third test: the edges (zero, negative, empty, huge) are where bugs live, not the happy path.</p>
+
+ <h2>Example: an E2E test with Playwright</h2>
+ <figure class="code"><figcaption>login.spec.js</figcaption><pre>import { test, expect } from "@playwright/test";
+
+test("user can log in and see the dashboard", async ({ page }) =&gt; {
+  await page.goto("/login");
+  await page.getByLabel("Email").fill("qa@example.com");
+  await page.getByLabel("Password").fill("test-password-123");
+  await page.getByRole("button", { name: "Log in" }).click();
+
+  await expect(page).toHaveURL(/dashboard/);
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+});</pre></figure>
+ <h3>Why getByLabel and getByRole</h3>
+ <p>These find things the way a user (or a screen reader) does: "the field labelled Email", "the button called Log in". Selectors like <code>.btn-3 &gt; div:nth-child(2)</code> break whenever a designer changes the layout. Labels and roles survive redesigns, and if they cannot find your element, it often means the page is not accessible either. Playwright also waits for elements automatically, so you rarely need sleep commands.</p>
+
+ <h2>Writing a bug report</h2>
+ <p>A bug nobody can reproduce never gets fixed. Use the same template every time:</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>What to write</th></tr></thead><tbody>
+  <tr><td>Title</td><td>Short and specific: "Checkout button does nothing when cart has 10+ items". Not "checkout broken".</td></tr>
+  <tr><td>Environment</td><td>Site and version or build, browser and version, device, OS, screen size, logged-in role.</td></tr>
+  <tr><td>Steps</td><td>Numbered, from a clean start. Anyone should be able to follow them without asking you.</td></tr>
+  <tr><td>Expected</td><td>What should happen, and where that comes from (the spec, the design, the old behaviour).</td></tr>
+  <tr><td>Actual</td><td>What really happens, with the exact error text.</td></tr>
+  <tr><td>Frequency</td><td>Always, sometimes (3 of 5 tries), or once. Say if it only happens on one browser.</td></tr>
+  <tr><td>Evidence</td><td>Screenshot or short screen recording, console errors, network response, the failing URL.</td></tr>
+  <tr><td>Severity</td><td>How bad is the damage (see below).</td></tr>
+ </tbody></table></div>
+
+ <h2>Severity vs priority</h2>
+ <p><b>Severity</b> is how bad the bug is for the user. <b>Priority</b> is how soon the team should fix it. They are related but not the same, and QA usually sets severity while the product owner sets priority.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>Severity</th><th>Priority</th><th>Why</th></tr></thead><tbody>
+  <tr><td>Payment fails for every customer</td><td>High</td><td>High</td><td>Money is lost right now. Fix today.</td></tr>
+  <tr><td>Company logo missing on the home page the day of a big launch</td><td>Low</td><td>High</td><td>Nothing breaks, but the owner sees it at once. Fix now.</td></tr>
+  <tr><td>App crashes when someone enters a 5,000-character name</td><td>High</td><td>Low</td><td>Serious, but almost nobody does it. Schedule it.</td></tr>
+  <tr><td>Typo in the footer of an old FAQ page</td><td>Low</td><td>Low</td><td>Harmless. Fix when convenient.</td></tr>
+ </tbody></table></div>
+
+ <h2>Test data and environments</h2>
+ <ul>
+  <li><b>Never use real customer data</b> in tests or on staging. It is a privacy risk and a legal one (see the Privacy lesson). Use fake names and emails such as <code>qa+1@example.com</code>.</li>
+  <li><b>Seed the database:</b> a script that fills it with known, fake data, so every test run starts from the same place.</li>
+  <li><b>Payments:</b> use the provider's test mode. Stripe test mode accepts card <code>4242 4242 4242 4242</code> and never moves real money. Real keys never go into tests.</li>
+  <li><b>Separate environments:</b> local, staging (a copy of production for testing), production. Tests run on the first two. Never run destructive tests on production.</li>
+  <li><b>Reset between tests:</b> each test should create what it needs and not depend on another test having run first.</li>
+ </ul>
+
+ <h2>Flaky tests</h2>
+ <p>A flaky test passes sometimes and fails sometimes with no code change. They are poison: people learn to ignore red builds, and then a real failure gets ignored too.</p>
+ <ol class="steps">
+  <li><div><b>Find the cause, do not just retry</b><p>Most common: waiting a fixed time instead of waiting for the element, tests sharing data, tests depending on order, or a slow third-party service.</p></div></li>
+  <li><div><b>Wait for conditions</b><p>Use Playwright auto-waiting and <code>expect(...).toBeVisible()</code>, never <code>sleep(3000)</code>.</p></div></li>
+  <li><div><b>Isolate data</b><p>Each test makes its own user and cleans up. Do not share one account between tests.</p></div></li>
+  <li><div><b>Mock the outside world</b><p>Replace third-party APIs with fakes so their downtime is not your failure.</p></div></li>
+  <li><div><b>Quarantine, then fix</b><p>If you cannot fix it today, mark it skipped with a ticket so it stops blocking everyone. Never leave it ignored forever.</p></div></li>
+ </ol>
+
+ <h2>Tests in CI</h2>
+ <p>Tests only help if they run every time. In your CI pipeline: on every pull request run lint, unit and integration tests, and block merging if they fail. After deploying to staging run smoke and E2E tests. Keep the PR checks under about 10 minutes or people will work around them. Save screenshots, videos and traces from failed E2E runs as CI artifacts so you can see what happened without reproducing it.</p>
+ <figure class="code"><figcaption>.github/workflows/test.yml</figcaption><pre>name: test
+on: [pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npx vitest run
+      - run: npx playwright install --with-deps
+      - run: npx playwright test</pre></figure>
+
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li>Testing only the happy path and never empty, huge, wrong or repeated input.</li><li>Chasing 100% coverage. Coverage shows what code ran, not whether the checks are meaningful.</li><li>Tests that depend on each other or on the order they run.</li><li>Bug reports like "it does not work" with no steps or evidence.</li><li>Testing on your own fast laptop and one browser only.</li><li>Real customer data or real payment keys in a test environment.</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Many unit tests, some integration, few E2E.</li><li>Arrange, act, assert. One behaviour per test.</li><li>Find elements by label and role, not by CSS path.</li><li>A good bug report can be reproduced by a stranger.</li><li>Severity is damage, priority is urgency.</li><li>Fake data only. Fix flaky tests, do not ignore them.</li></ul></div>
+ <div class="choices" data-l="testing"></div>
+</article>
 <!-- ================= CICD ================= -->
 <article id="cicd" data-g="Ship and run" data-t="CI/CD" hidden>
  <p class="kicker">Ship and run</p>
@@ -958,6 +1673,79 @@ docker ps                    # running containers</pre></figure>
  <div class="choices" data-l="scale"></div>
 </article>
 
+<article id="privacy" data-g="Ship and run" data-t="Privacy and compliance" hidden>
+ <p class="kicker">Ship and run</p>
+ <h1>Privacy and compliance</h1>
+ <div class="box short"><b class="t">In short</b>If your app holds information about real people, laws decide how you may collect, use, store and delete it. The big one is <b>GDPR</b> in Europe, and it applies to you if you serve people in the EU, wherever you live. The basics: collect less, say why, get consent for tracking, let users see and delete their data, protect it, and tell people fast if it leaks.</div>
+ <div class="box warn"><b class="t">Not legal advice</b>This lesson explains ideas so you can build sensibly and ask good questions. Laws change and depend on your case. For a real product, get a lawyer to check your privacy policy and contracts.</div>
+
+ <h2>What counts as personal data</h2>
+ <p><b>PII</b> (personally identifiable information) is anything that can identify a person alone or combined with other data: name, email, phone, address, IP address, device id, cookies, photo, location. Under GDPR it is called <b>personal data</b> and is even wider than PII.</p>
+ <p><b>Sensitive data</b> needs extra care: health, religion, politics, sexual orientation, biometrics, children's data, government ID numbers, bank and card details. Avoid collecting it unless you truly must.</p>
+
+ <h2>GDPR core ideas, step by step</h2>
+ <ol class="steps">
+  <li><div><b>Lawful basis</b><p>You need a legal reason for each use of data: the user agreed (consent), you need it for a contract (shipping an order), a legal duty, or a genuine business interest. "We might use it later" is not a reason.</p></div></li>
+  <li><div><b>Data minimisation</b><p>Collect only what you need. If you do not need a birth date, do not ask. Data you never collected can never leak.</p></div></li>
+  <li><div><b>Purpose limitation</b><p>Use data only for the reason you told the user. Emails collected for receipts are not for marketing unless they agreed.</p></div></li>
+  <li><div><b>User rights</b><p>People can ask to <b>access</b> their data, <b>correct</b> it, <b>delete</b> it ("right to be forgotten") and <b>export</b> it in a common format. You must build ways to do all four, and answer within about one month.</p></div></li>
+  <li><div><b>Security</b><p>Protect data with sensible measures (see below). "We did not think of it" is not a defence.</p></div></li>
+  <li><div><b>72 hour breach notice</b><p>If personal data leaks, you must tell the regulator within 72 hours of finding out, and tell affected users if the risk to them is high.</p></div></li>
+  <li><div><b>Data processing agreements (DPA)</b><p>Every service that handles your users' data for you (hosting, email, analytics, payments) is a <b>processor</b>. You sign a DPA with each. Most big providers offer one to accept online.</p></div></li>
+  <li><div><b>International transfers</b><p>Sending EU data outside the EU needs a legal mechanism, such as the provider's standard contractual clauses or an adequacy decision. Choosing an EU hosting region avoids much of this.</p></div></li>
+ </ol>
+ <h3>Does it apply to me?</h3>
+ <p>Yes if you offer goods or services to people in the EU or track their behaviour, even if your company is in Nepal and your server is in the US. A shop that ships to Germany, or a site with EU visitors using analytics, is covered. Fines can reach 20 million euro or 4% of yearly worldwide turnover, whichever is higher. Small sites are rarely the first targets, but clients, payment providers and app stores increasingly demand compliance.</p>
+
+ <h2>Cookies and consent</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Cookie type</th><th>Examples</th><th>Consent needed?</th></tr></thead><tbody>
+  <tr><td>Strictly necessary</td><td>Login session, shopping cart, security, remembering your consent choice</td><td>No, but mention them in the policy</td></tr>
+  <tr><td>Preferences</td><td>Language, theme</td><td>Usually yes, unless the user clearly asked for it</td></tr>
+  <tr><td>Analytics</td><td>Google Analytics, Hotjar</td><td>Yes</td></tr>
+  <tr><td>Marketing</td><td>Meta Pixel, ad retargeting</td><td>Yes</td></tr>
+ </tbody></table></div>
+ <h3>Doing a consent banner properly</h3>
+ <ul>
+  <li><b>No trackers before consent.</b> Analytics and ad scripts must not load, and must not set cookies, until the user says yes.</li>
+  <li><b>Reject must be as easy as accept.</b> A big green Accept next to a tiny grey link hidden in settings is a "dark pattern" that regulators fine.</li>
+  <li><b>No pre-ticked boxes.</b> Silence or scrolling is not consent.</li>
+  <li><b>Let people change their mind</b> later with a visible link, and remember the choice.</li>
+  <li><b>Keep proof</b> of what was agreed and when.</li>
+ </ul>
+
+ <h2>Security duties</h2>
+ <ul>
+  <li><b>HTTPS everywhere</b>, so data is encrypted on the way.</li>
+  <li><b>Encrypted backups</b> and tested restores, stored separately from the live system.</li>
+  <li><b>Least privilege:</b> staff and services get only the access they need. A support agent does not need the database.</li>
+  <li><b>2FA on admin accounts</b> and on hosting, Git and email accounts.</li>
+  <li><b>No PII in logs or URLs.</b> Log user id 42, not the email. A URL like <code>/reset?email=a@b.com</code> ends up in browser history, logs and analytics.</li>
+  <li><b>Retention policy:</b> decide how long each kind of data is kept and delete it automatically after that. Old data is only liability.</li>
+ </ul>
+
+ <h2>If there is a breach</h2>
+ <ol class="steps">
+  <li><div><b>Contain</b><p>Stop the leak: revoke keys, rotate passwords, take the hole offline. Keep logs; do not wipe evidence.</p></div></li>
+  <li><div><b>Assess</b><p>What data, whose, how many people, since when, can it be misused?</p></div></li>
+  <li><div><b>Notify</b><p>Regulator within 72 hours when required. Affected users in plain words: what happened, what data, what you did, what they should do.</p></div></li>
+  <li><div><b>Fix and learn</b><p>Close the root cause, write down what happened and what changes so it cannot repeat.</p></div></li>
+ </ol>
+
+ <h2>Other rules you may meet</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Rule</th><th>Where</th><th>Short idea</th></tr></thead><tbody>
+  <tr><td>CCPA / CPRA</td><td>California, USA</td><td>Users can know what you collect, delete it, and opt out of its sale or sharing. Applies above certain size thresholds.</td></tr>
+  <tr><td>HIPAA</td><td>USA, health</td><td>Strict rules for patient health data held by healthcare providers and their vendors.</td></tr>
+  <tr><td>PCI DSS</td><td>Worldwide, card payments</td><td>Rules for handling card numbers. Easiest path: never touch card data, use Stripe or similar hosted fields.</td></tr>
+  <tr><td>ePrivacy</td><td>EU</td><td>The "cookie law": consent before non-essential cookies and tracking.</td></tr>
+  <tr><td>ADA</td><td>USA</td><td>Websites should be usable by people with disabilities; lawsuits over inaccessible sites are common.</td></tr>
+  <tr><td>European Accessibility Act (EAA)</td><td>EU, from June 2025</td><td>Many consumer products and services, including online shops, must meet accessibility standards.</td></tr>
+  <tr><td>Individual Privacy Act 2075 (2018)</td><td>Nepal</td><td>Recognises privacy as a right: personal data must be collected with consent and kept safe. Ask a Nepali lawyer about the details and any later rules.</td></tr>
+ </tbody></table></div>
+
+ <div class="box warn"><b class="t">Common mistakes</b><ul><li>Loading Google Analytics before the user clicks anything.</li><li>Copying production data to staging "to test with real cases".</li><li>Saying "delete" in the UI but keeping everything in the database and in backups forever.</li><li>Collecting fields "just in case".</li><li>Logging full request bodies with passwords and emails.</li><li>Pasting a privacy policy from another site that does not describe what your app does.</li></ul></div>
+ <div class="box remember"><b class="t">Remember</b><ul><li>Collect less, keep it shorter, protect it more.</li><li>GDPR follows the user, not your office address.</li><li>Consent for analytics and marketing, with an equal Reject button, and nothing loading before it.</li><li>Users can access, correct, delete and export their data.</li><li>Breach: 72 hours.</li><li>This is not legal advice; ask a lawyer.</li></ul></div>
+ <div class="choices" data-l="privacy"></div>
+</article>
 <!-- ================= CHECKLIST ================= -->
 <article id="checklist" data-g="Ship and run" data-t="Launch checklist" hidden>
  <p class="kicker">Ship and run</p>
@@ -1361,6 +2149,350 @@ const VS=[
  ["Product","Native app vs cross-platform or web app",["Native","Separate Swift (iOS) and Kotlin (Android) apps.","Heavy device features, top performance, games.","Two codebases, slower to ship."],["Cross-platform / PWA","React Native, Flutter or an installable web app (PWA): one codebase.","Most business apps.","Some device features and polish are harder."],"Start with a responsive web app or PWA; go cross-platform when you need the app stores.","design"]
 ];
 
+const FACTS={
+"Session vs JWT":[
+["State","Stateful: the server stores who is logged in","Stateless: the token itself carries who you are","Stateful means the server must remember you between requests. Upside: it can log you out or ban you instantly by deleting the record. Downside: every server needs access to the same shared store."],
+["Where data lives","Server memory, database or Redis; browser holds only an id","Inside the token, kept in the browser"],
+["Logout / revoke","Instant: delete the session","Hard: valid until it expires unless you keep a blocklist","Because a JWT needs no lookup, the server has no record to delete. That is why short expiry times matter."],
+["Scaling","Needs a shared session store across servers","Any server can verify it with the secret or public key"],
+["Typical use","Classic websites, admin panels","Mobile apps, APIs, service-to-service calls"]],
+"httpOnly cookie vs localStorage":[
+["Who can read it","Only the browser sends it; page JavaScript cannot read it","Any JavaScript on the page can read it","If an attacker injects a script (XSS), localStorage tokens are stolen at once. httpOnly cookies are out of reach."],
+["Sent to server","Automatically with every request to that site","Only when your code adds it to a request"],
+["Main risk","CSRF: another site tricks the browser into sending it","XSS: injected script steals it","Cookies are guarded with SameSite and CSRF tokens; localStorage has no equivalent guard."],
+["Size limit","About 4 KB","About 5 MB"],
+["Best for","Login tokens, session ids","Theme, drafts, UI preferences"]],
+"Authentication vs authorization":[
+["Question answered","Who are you?","What are you allowed to do?"],
+["When it runs","At login","On every request touching data","Login happens once, but each request could ask for someone else's data, so permission checks must repeat every time."],
+["Examples","Password, Google login, passkey, 2FA","Roles, permissions, owner checks"],
+["Failure code","401 Unauthorized (not logged in)","403 Forbidden (logged in, not allowed)"],
+["Typical bug","Weak passwords, no lockout","User 5 opens /orders/6 and sees another user's order","This bug is called broken access control and tops the OWASP list."]],
+"Your own login vs auth provider":[
+["Who stores passwords","You, as salted hashes","The provider"],
+["Setup effort","Days to weeks for resets, 2FA, lockouts","Hours: add their SDK or hosted page","Login has many edge cases (reset links, brute force, social login). A provider has already solved them."],
+["Cost","Free, but your time","Per-user monthly fee"],
+["Control","Full control over screens and data","Limited by what the provider allows; lock-in"],
+["Typical tools","Laravel, Django, Rails built-in auth","Clerk, Auth0, Supabase Auth, Firebase Auth"]],
+"API key vs OAuth":[
+["Who it identifies","The calling app","A specific user who clicked Allow"],
+["Lifetime","Long-lived until you rotate it","Short-lived access token plus refresh token","A short life limits damage if a token leaks. A leaked API key works until someone notices."],
+["Permissions","Usually all-or-nothing","Scopes: read calendar only, for example"],
+["If leaked","Full access to the account","Limited scope and soon expires"],
+["Typical use","Server-to-server calls, Stripe secret key","Sign in with Google, apps acting for a user"]],
+"HTTP vs HTTPS":[
+["Encryption","None: plain text","TLS encrypts everything in transit","Without encryption, anyone on shared Wi-Fi can read passwords or change the page on its way to you."],
+["Port","80","443"],
+["Certificate","Not needed","Needed; free from Let's Encrypt"],
+["Browser warning","Shows Not secure","Padlock"],
+["SEO and features","Penalised; blocked for many browser features","Required for service workers, geolocation, HTTP/2"]],
+"Env vars vs secrets manager":[
+["Where secrets live","Host dashboard or .env file","Encrypted central store (Vault, AWS, Doppler)"],
+["Rotation","Manual: edit and redeploy","Often automatic, with version history","Rotating a leaked key quickly limits damage. Doing it by hand across many services is slow and error-prone."],
+["Audit trail","Usually none","Records who read which secret"],
+["Cost and setup","Free, built in","Extra service to pay for and run"],
+["Best for","Small teams, few secrets","Many services, many people, compliance"]],
+"REST vs GraphQL":[
+["Endpoints","Many URLs, one per resource","One URL for everything"],
+["Data returned","Fixed shape the server decides","Exactly the fields the client asks for","REST can over-fetch (too much data) or under-fetch (needs several calls). GraphQL lets each screen ask for just what it needs."],
+["Caching","Easy with plain HTTP and CDNs","Harder: usually POST to one URL"],
+["Security risk","Standard rate limiting works","Deep or expensive queries can overload the server"],
+["Best for","Public APIs, simple CRUD","Complex screens, many client apps"]],
+"REST vs gRPC":[
+["Format","JSON text","Binary protobuf"],
+["Speed and size","Bigger, slower to parse","Smaller and fast","Binary messages cost less to send and parse, which matters at thousands of calls a second between services."],
+["Browser support","Works everywhere","Needs a proxy (gRPC-Web)"],
+["Contract","Optional (OpenAPI)","Strict schema required"],
+["Best for","Public and browser APIs","Internal service-to-service calls"]],
+"PUT vs PATCH":[
+["What it does","Replaces the whole resource","Changes only the sent fields"],
+["Missing fields","Wiped or reset","Left untouched","With PUT, forgetting one field in your request silently deletes that data. PATCH avoids this."],
+["Idempotent","Yes: same call twice gives same result","Not guaranteed"],
+["Payload size","Full object","Small"],
+["Example","Save a whole settings form","Toggle a flag, rename a title"]],
+"Offset vs cursor pagination":[
+["How it works","Skip N rows, take the next page","Continue after the last item seen"],
+["Speed on big tables","Slows down as the offset grows","Stays fast using an index","The database still counts past every skipped row with offset, so page 5000 is very slow."],
+["New rows arriving","Items repeat or vanish between pages","Stable position"],
+["Jump to page 57","Yes","No"],
+["Best for","Admin tables, small data","Feeds, infinite scroll, public APIs"]],
+"Sync vs async processing":[
+["Response","After the work finishes","Immediately with 202 Accepted"],
+["User waits","Yes","No; gets notified later","Slow work in a request can time out and ties up a server worker. A queue lets users carry on."],
+["Failure handling","User sees the error, retries by hand","Worker retries automatically"],
+["Complexity","Simple","Needs queue, worker, job status"],
+["Best for","Under about one second: save a form","Emails, imports, reports, AI calls"]],
+"Version in URL vs in header":[
+["Where the version is","In the path: /v1/users","In a header: Accept-Version: 1"],
+["Visibility","Obvious in logs and links","Hidden from the URL","A visible URL can be pasted, bookmarked and tested in a browser with no tools."],
+["Caching","Simple: different URLs","Needs Vary header"],
+["Browser testing","Easy","Needs a tool like curl or Postman"],
+["Best for","Public APIs","Tightly controlled internal clients"]],
+"Webhook vs polling":[
+["Who starts it","The other service calls you","You keep asking"],
+["Speed","Near instant","Delayed by the poll interval","Webhooks fire at the moment of the event. Polling only notices on its next check."],
+["Waste","None","Most requests return nothing new"],
+["Failure behaviour","Missed if you are down; provider may retry","Catches up on next poll","This is why many apps use webhooks plus a slow backup poll."],
+["Needs","Public URL, signature check, duplicate handling","Just a scheduler"]],
+"Server-Sent Events vs WebSocket":[
+["Direction","One way: server to browser","Two way"],
+["Protocol","Plain HTTP","Separate ws:// protocol","Plain HTTP passes through proxies and load balancers easily. WebSocket needs special handling."],
+["Reconnect","Built in, automatic","You write it yourself"],
+["Scaling","Easier","Needs pub/sub such as Redis across servers"],
+["Best for","Notifications, progress bars, streaming AI text","Chat, multiplayer, live cursors"]],
+"Cron vs queue":[
+["Trigger","The clock","An event or user action"],
+["Runs when no work exists","Yes","No","A cron job fires on schedule even if there is nothing to do. A queue only works when jobs arrive."],
+["Failure behaviour","Missed run if server is down; runs can overlap","Job waits and is retried"],
+["Needs","Just a scheduler","Broker (Redis, SQS) and an always-running worker"],
+["Example","Nightly report at 2 AM","Welcome email after sign-up"]],
+"Job queue vs event stream":[
+["Message life","Deleted once processed","Kept in a log for days or weeks","A kept log lets new readers replay old events. A queue forgets them."],
+["Consumers","Each job goes to one worker","Many readers each get every event"],
+["Replay","No","Yes"],
+["Tools","SQS, RabbitMQ, BullMQ","Kafka, Kinesis"],
+["Complexity","Low","High: costly to run","Most apps only need background jobs, so a queue is enough."]],
+"SQL vs NoSQL":[
+["Structure","Tables with fixed columns","Flexible documents or key-value items"],
+["Relations and joins","Strong, built in","Weak or manual","Orders link to users and products. SQL handles those links and keeps them correct."],
+["Transactions","Full ACID guarantees","Limited, varies by product"],
+["Scaling","Mostly scale up; scaling out takes work","Often built to scale out"],
+["Examples","PostgreSQL, MySQL","MongoDB, DynamoDB, Firestore"]],
+"SQLite vs PostgreSQL":[
+["Architecture","A file inside your app, no server","A database server"],
+["Concurrent writers","One at a time","Many at once","A website with many users writing at the same moment needs a server that handles that."],
+["Several app servers","Hard to share the file","Designed for it"],
+["Setup and cost","Zero","Hosting and backups needed"],
+["Best for","Prototypes, mobile, tests, small sites","Production web apps"]],
+"PostgreSQL vs MySQL":[
+["Features","Rich: JSON, full-text search, extensions","Simpler, fewer advanced features"],
+["Strictness","Strict about data types","More forgiving"],
+["Hosting availability","Common managed options","Everywhere, including cheap shared hosting"],
+["Ecosystem","Modern frameworks default to it","WordPress and PHP apps need it","WordPress is built for MySQL, so choosing it there avoids trouble."],
+["Best for","New projects","WordPress, existing MySQL systems"]],
+"ORM vs raw SQL":[
+["Code style","User.find(1)","SELECT * FROM users WHERE id=1"],
+["Speed to write","Fast for CRUD","Slower"],
+["Performance control","Hides the real queries","Full control","An ORM can fire hundreds of hidden queries (the N+1 problem). With raw SQL you see and tune each one."],
+["Security","Parameterised by default","You must parameterise to avoid SQL injection"],
+["Best for","Everyday app code","Reports and hot spots"]],
+"Normalize vs denormalize":[
+["Data copies","Each fact stored once","Facts copied into several places"],
+["Reads","Need joins, a bit slower","Fast, no joins"],
+["Writes","One place to update","Update every copy","Copies that drift apart give wrong answers. Normalizing prevents that by having one source of truth."],
+["Risk","Slow reads at huge scale","Stale or inconsistent data"],
+["Best for","App data by default","Dashboards, search, analytics"]],
+"Redis vs just the database":[
+["Storage","Disk: durable","Memory: very fast"],
+["Speed","Milliseconds","Under a millisecond"],
+["Data loss risk","Low","Higher unless persistence is on","Memory is wiped on restart, so Redis suits data you can rebuild: caches, counters, sessions."],
+["Queries","Rich SQL","Simple key lookups"],
+["Best for","Source of truth","Cache, sessions, rate limits, queues"]],
+"Cache vs no cache":[
+["Freshness","Always current","May be stale until it expires"],
+["Speed","Recomputed each time","Instant for repeat reads"],
+["Load on database","High","Low","Cache saves repeated work, so the database serves fewer identical queries."],
+["Complexity","None","Must decide expiry (TTL) and clearing","Cache invalidation is famously hard: clear too late and users see old data."],
+["Best for","Fast-changing data, low traffic","Read often, change rarely"]],
+"Files in the database vs object storage":[
+["File location","Bytes in a database column","Bucket (S3, R2); DB stores the link"],
+["Database size","Bloats quickly","Stays small","Big blobs slow backups and queries for everyone. Object storage is built for large files."],
+["Cost","Expensive per GB","Cheap per GB"],
+["Delivery","Through your app server","Direct, can sit behind a CDN"],
+["Private files","Via your app","Signed URLs with expiry"]],
+"Strong vs eventual consistency":[
+["What you read","Always the newest write","Maybe slightly old for a moment"],
+["Speed and availability","Slower, harder across regions","Faster, stays up more easily","Waiting for every copy to agree takes time. Eventual lets copies catch up later."],
+["Used for","Money, stock, bookings","Likes, views, feeds, search index"],
+["Risk","Slower under load","Briefly wrong numbers; conflicting writes"],
+["Examples","Single PostgreSQL primary","DynamoDB default reads, caches, replicas"]],
+"Backup vs replica":[
+["What it is","A saved copy from one moment","A live copy kept in sync"],
+["Protects against","Bad deletes, bugs, ransomware","Server or disk failure","A replica copies your mistakes instantly, so a bad DELETE hits it too. Only a backup lets you go back in time."],
+["Recovery time","Minutes to hours to restore","Seconds to fail over"],
+["Data loss","Changes since last backup","Almost none"],
+["Also helps","Compliance, history","Spreads read load"]],
+"VPS vs PaaS":[
+["Who manages the server","You: updates, security, backups","The platform"],
+["Setup","Install and configure everything","git push and it runs","A PaaS removes server chores so small teams can focus on the product."],
+["Cost pattern","Cheap fixed monthly fee","Rises with usage"],
+["Control","Full root access","Limited to what the platform allows"],
+["Examples","Hetzner, DigitalOcean, Linode","Vercel, Netlify, Render, Railway"]],
+"Always-on server vs serverless":[
+["Running","24/7 process","Runs per request, scales to zero"],
+["Billing","Pay while idle","Pay per call","Serverless costs nothing when no one visits, but gets pricey under heavy steady load."],
+["Cold start","None","Small delay on first call after idle"],
+["Limits","None much","Time limits, no long-lived connections"],
+["Best for","Steady load, WebSockets, long jobs","Spiky traffic, webhooks, small APIs"]],
+"Virtual machine vs Docker container":[
+["What it contains","Full operating system plus app","App and libraries only"],
+["Size","Gigabytes","Megabytes"],
+["Start time","Minutes","Seconds","Containers share the host operating system, so they are light and start fast."],
+["Isolation","Strong","Weaker, shares the host kernel"],
+["Best for","Different OS, strong isolation","Packaging apps to run identically everywhere"]],
+"Docker vs Kubernetes":[
+["Scope","Runs containers on one machine","Runs containers across many machines"],
+["Self-healing","Basic restart policy","Restarts and replaces failed containers automatically"],
+["Scaling","Manual","Automatic, with rolling updates","Once you have many servers, someone must place and restart containers. Kubernetes does that job."],
+["Complexity","Low","High; usually needs specialists"],
+["Best for","Dev, small apps","Many services, big traffic"]],
+"Reverse proxy vs load balancer":[
+["Main job","Front door: HTTPS, compression, routing","Spread traffic over several servers"],
+["Needs several servers","No","Yes","A reverse proxy helps even with one server. Balancing only makes sense with two or more."],
+["Health checks","Optional","Core feature: skips dead servers"],
+["Tools","Nginx, Caddy","Nginx, HAProxy, AWS ALB"],
+["Overlap","Many can do both","Often also terminate HTTPS"]],
+"Origin only vs CDN":[
+["Where content is served from","Your one server","Servers worldwide close to users"],
+["Speed for far users","Slow","Fast","Distance adds delay. A CDN keeps copies nearby."],
+["Load on origin","All of it","Much less"],
+["Attack protection","Weak","DDoS shielding and firewall"],
+["Watch out for","Single point of overload","Stale cache after deploys; never cache private pages"]],
+"Self-hosted vs managed service":[
+["Who runs it","You","The provider"],
+["Time cost","Updates, backups, outages","Almost none","Your hours are usually costlier than the service fee for small teams."],
+["Unit price","Cheap at huge scale","Higher"],
+["Control and data location","Full","Limited; some lock-in"],
+["Examples","Own Postgres or Redis on a VPS","RDS, Supabase, Upstash, SendGrid"]],
+"Vertical vs horizontal scaling":[
+["Method","Bigger machine","More machines"],
+["Effort","Quick, no code change","Needs a stateless app and load balancer"],
+["Limit","A hardware ceiling","Nearly unlimited","The biggest server only goes so far, but you can keep adding small ones."],
+["Failure","Single point of failure","Survives one machine dying"],
+["Cost curve","Gets steep at the top","Roughly linear"]],
+"Rate limiting vs throttling":[
+["Behaviour","Reject extra requests with 429","Slow requests down or queue them"],
+["Direction","Protects you from what others send","Protects others from what you send"],
+["User experience","Error, client must retry later","Slower but works"],
+["Risk","Real bursts get rejected","Queues can pile up"],
+["Typical use","Login forms, public API caps","Sending max 10 emails a second to a provider"]],
+"Monolith vs microservices":[
+["Deploys","One unit","Each service on its own","Independent deploys let separate teams ship without waiting on each other, at the price of more complexity."],
+["Data","One shared database","Each service owns its data"],
+["Failure behaviour","One bug can take everything down","Failures can be isolated, but network calls fail too"],
+["Debugging","Easy: one process","Hard: traces across services"],
+["Best for","Most new products and small teams","Large orgs with many teams"]],
+"Stateful vs stateless servers":[
+["What it means","The server remembers you between requests","The server forgets everything after each request","Stateless servers treat every request as new, so any server can answer it. That makes adding or restarting servers painless."],
+["Where data lives","Server memory or local disk","DB, Redis or object storage"],
+["Scaling","Hard: users stuck to one server (sticky sessions)","Easy: add servers behind a load balancer"],
+["Failure behaviour","Server restart loses sessions and uploads","Restart loses nothing","A crash of a stateful server drops users mid-task. A stateless one just gets replaced."],
+["Examples","WebSocket server, in-memory sessions","REST API with JWT or Redis sessions"]],
+"Logs vs metrics":[
+["What they are","Text records of single events","Numbers measured over time"],
+["Answers","Why did it fail?","Is something wrong, and how bad?","Metrics raise the alarm; logs help you find the cause."],
+["Volume and cost","Large and costly to store","Small and cheap"],
+["Used for","Debugging one problem","Dashboards and alerts"],
+["Tools","Loki, ELK, Sentry","Prometheus, Grafana, Datadog"]],
+"Single region vs multi-region":[
+["Setup","All in one area","Copies in several areas"],
+["Regional outage","Everything goes down","Another region takes over","Multi-region protects against a whole data center area failing, which is rare."],
+["Latency","Far users wait longer","Users hit a nearby region"],
+["Cost and complexity","Low","High; data sync is hard"],
+["Best for","Nearly every app, plus off-region backups","Strict uptime or global low latency"]],
+"Continuous delivery vs continuous deployment":[
+["Last step to production","A human clicks deploy","Automatic when tests pass"],
+["Speed","Slower, gated","Fastest"],
+["Risk","Lower, a person checks","Needs strong tests and monitoring","With no human gate, only automated tests stand between a bug and your users."],
+["Fits","Client sign-off, regulated work","Fast-moving products"],
+["Both need","CI, automated tests","CI, automated tests, quick rollback"]],
+"Blue-green vs canary deploys":[
+["Traffic switch","All at once","Gradual: 5%, then more"],
+["Rollback","Instant: flip back","Stop the rollout, send traffic back","Canary limits how many users a bad release can hurt."],
+["Extra resources","Double during the switch","A little extra"],
+["Bug impact","Hits everyone at once","Hits a small slice first"],
+["Needs","Two environments","Good metrics and traffic routing"]],
+"Merge vs rebase":[
+["History","Keeps real history with a merge commit","Straight line, rewritten commits"],
+["Safety","Safe on shared branches","Dangerous on shared commits","Rebase changes commit ids, so anyone who already pulled them ends up with conflicting history."],
+["Readability","Busy graph","Clean and linear"],
+["Conflicts","Resolved once","May resolve per commit"],
+["Use for","Merging PRs into main","Tidying your own branch"]],
+"Long-lived branch vs feature flag":[
+["Where unfinished code lives","On a separate branch","In main, switched off"],
+["Merge pain","Grows every day apart","Small, frequent merges","The longer a branch lives, the more main changes under it and the harder the merge."],
+["Release control","Merge means released","Turn on for some users, turn off instantly"],
+["Cleanup","Delete branch","Remove old flags or they pile up"],
+["Best for","Features done in a day or two","Big features, gradual rollouts"]],
+"Monorepo vs separate repos":[
+["Code layout","Everything in one repo","One repo per app"],
+["Sharing code","Easy: import directly","Publish packages or copy"],
+["Cross-app changes","One pull request","Several linked PRs","A change touching frontend and backend lands atomically in a monorepo."],
+["Tooling","Needs Turborepo or Nx as it grows","Simple per repo"],
+["Best for","One small team, shared code","Separate teams, separate release cycles"]],
+"Staging vs preview deploys":[
+["Lifetime","Long-lived shared copy","Temporary, one per pull request"],
+["Used for","Final release check","Reviewing one change","Previews stop changes from blocking each other, since each gets its own site."],
+["Data","Realistic, often a copy of production","Often fake or limited"],
+["Risk","Gets messy, one change can block others","Misses full integrations"],
+["Examples","staging.example.com","Vercel and Netlify PR links"]],
+"Unit tests vs end-to-end tests":[
+["Scope","One function in isolation","The whole app in a real browser"],
+["Speed","Milliseconds","Seconds to minutes","Slow tests get skipped, so keep most tests small and fast."],
+["Stability","Very stable","Can be flaky"],
+["Catches","Logic bugs","Broken flows between parts"],
+["Tools","Jest, Vitest, PHPUnit","Playwright, Cypress"]],
+"Compile vs build":[
+["Scope","One translation step","The whole recipe"],
+["What it does","TypeScript to JavaScript, C to machine code","Compile, bundle, minify, optimise images, write dist/","Compiling alone does not give a deployable site. Build produces the final output."],
+["Output","Translated code","Deployable folder"],
+["When you run it","Inside the build","npm run build before deploy"],
+["Related terms","Transpile: new JS to older JS","Bundle: many files into few; minify: shrink"]],
+"Server rendering vs client rendering":[
+["Who builds the HTML","The server per request","The browser, after downloading JavaScript"],
+["First paint","Fast: content arrives ready","Blank until JS loads","Search engines and slow phones see content sooner with server rendering."],
+["SEO","Good","Weaker"],
+["Server cost","Higher: work on every visit","Low: just static files"],
+["Best for","Public pages, product pages","Logged-in apps, dashboards"]],
+"Static generation vs server rendering":[
+["When HTML is built","Once at deploy time","On every request"],
+["Speed","Fastest: plain files from a CDN","Slower: server work each time","Prebuilt files need no computing, so they load quickly and cost little."],
+["Freshness","Stale until rebuilt (or ISR)","Always current"],
+["Cost","Very low","Higher server load"],
+["Best for","Blogs, docs, marketing","Per-user or minute-fresh data"]],
+"Library vs framework":[
+["Who is in control","You call the library","The framework calls your code","Called inversion of control: a framework sets the structure and you fill in the parts."],
+["Structure","You choose your own","Imposed conventions"],
+["Freedom","High","Lower"],
+["Learning","Learn the pieces you need","Learn the whole system"],
+["Examples","React, Lodash, Chart.js","Next.js, Laravel, Django"]],
+"JavaScript vs TypeScript":[
+["Types","None","Checked before running"],
+["Errors found","At runtime, maybe in front of users","While coding or in the build","Catching a typo before release is far cheaper than after users hit it."],
+["Setup","None","Compile step and config"],
+["Editor help","Basic","Great autocomplete and refactoring"],
+["Best for","Small scripts, prototypes","Team projects with a long life"]],
+"Build vs buy":[
+["Upfront cost","High: development time","Low: sign up and connect"],
+["Ongoing cost","Maintenance forever","Monthly fees","Every feature you build is a feature you must also fix, secure and update."],
+["Control","Total","Limited, some lock-in"],
+["Speed to launch","Slow","Fast"],
+["Best for","Your core differentiator","Payments, login, email, search"]],
+"MVP vs full product":[
+["Scope","Smallest thing that tests the idea","Every planned feature"],
+["Time to launch","Weeks","Months","Shipping early shows whether anyone wants it before you spend months."],
+["Risk","Rough edges","Building features nobody uses"],
+["Feedback","Real user data early","Late"],
+["Best for","New ideas, unclear demand","Replacing a known system with fixed needs"]],
+"No-code vs code":[
+["How it is built","Clicking in Webflow, Bubble, Retool, Zapier","Writing software"],
+["Speed to start","Hours to days","Weeks"],
+["Custom logic","Limited","Unlimited","No-code tools cover common patterns; unusual rules need code."],
+["Scale and cost","Gets costly, vendor limits","Cheaper at scale"],
+["Best for","Prototypes, internal tools, automations","Unique logic, long-lived products"]],
+"WordPress vs headless CMS":[
+["Architecture","Content and site together in one system","CMS stores content; separate frontend shows it"],
+["Editing","Page builders, familiar editor","Structured fields, no visual builder","Headless sends content to any site or app, but editors lose drag-and-drop layout."],
+["Speed","Slow without tuning","Fast with static or server rendering"],
+["Security upkeep","Constant plugin and core updates","Smaller attack surface"],
+["Examples","WordPress, Elementor","Sanity, Contentful, Strapi with Next.js or Astro"]],
+"Native app vs cross-platform or web app":[
+["Codebases","Separate iOS and Android","One shared codebase"],
+["Device features","Full access, best performance","Most features, some gaps","Games and heavy camera or sensor use need native speed and APIs."],
+["Cost and speed","Two teams, slower","One team, faster"],
+["Distribution","App stores","App stores, or just a link for a PWA"],
+["Examples","Swift, Kotlin","React Native, Flutter, PWA"]]
+};
 /* quiz: [lesson, question, options, correct index, explanation] */
 const QZ=[
  ['web','What does DNS do?',['Turns a domain name into an IP address','Encrypts traffic between browser and server','Stores the website\'s files','Compresses images'],0,'DNS is the phone book of the internet: example.com becomes an address like 93.184.215.14. HTTPS does the encrypting.'],
@@ -1420,6 +2552,343 @@ const QZ=[
  ['design','Payments for a new app: build or buy?',['Buy (Stripe or similar)','Build your own card processing','Ask users to send cash','Store card numbers in your database'],0,'Payments involve security rules, fraud and tax. Rent them; storing card numbers yourself brings heavy compliance duties.']
 ];
 
+/* abbreviations: [short, full form, plain meaning] */
+const ABBR=[
+ ['2FA','Two-Factor Authentication','A second proof at login, such as a code from an app.'],
+ ['ACID','Atomic, Consistent, Isolated, Durable','The four promises a database makes about transactions.'],
+ ['AI','Artificial Intelligence','Software that learns patterns, such as chatbots.'],
+ ['AKS','Azure Kubernetes Service','Microsoft\'s managed Kubernetes.'],
+ ['API','Application Programming Interface','URLs one program calls to talk to another.'],
+ ['AWS','Amazon Web Services','Amazon\'s cloud platform.'],
+ ['CD','Continuous Delivery / Deployment','Code that passes tests ships to servers automatically.'],
+ ['CDN','Content Delivery Network','Servers worldwide holding copies of your files.'],
+ ['CI','Continuous Integration','A robot tests and builds every push.'],
+ ['CLI','Command-Line Interface','Typing commands in a terminal instead of clicking.'],
+ ['CLS','Cumulative Layout Shift','How much a page jumps around while loading.'],
+ ['CMS','Content Management System','An admin panel to edit site content, such as WordPress.'],
+ ['CNAME','Canonical Name record','A DNS record pointing one name at another name.'],
+ ['CORS','Cross-Origin Resource Sharing','Browser rule on which sites may read your API.'],
+ ['CPU','Central Processing Unit','The processor that runs code.'],
+ ['CRUD','Create, Read, Update, Delete','The four basic things you do with data.'],
+ ['CSR','Client-Side Rendering','The browser builds the page with JavaScript.'],
+ ['CSRF','Cross-Site Request Forgery','Another site tricking a browser into sending a request to yours.'],
+ ['CSS','Cascading Style Sheets','The language for colours, fonts and layout.'],
+ ['CSV','Comma-Separated Values','A plain-text table, one row per line.'],
+ ['DB','Database','Where the app\'s data is stored.'],
+ ['DKIM','DomainKeys Identified Mail','Signs email to prove it came from your domain.'],
+ ['DMARC','Domain-based Message Authentication, Reporting and Conformance','Tells mail servers what to do with email that fails SPF or DKIM.'],
+ ['DNS','Domain Name System','Turns example.com into an IP address.'],
+ ['E2E','End-to-End (tests)','A robot clicks through the real app like a user.'],
+ ['ECS','Elastic Container Service','AWS service for running containers.'],
+ ['EKS','Elastic Kubernetes Service','AWS\'s managed Kubernetes.'],
+ ['ETag','Entity Tag','A version label so browsers can ask "has this changed?".'],
+ ['GKE','Google Kubernetes Engine','Google\'s managed Kubernetes.'],
+ ['GPG','GNU Privacy Guard','Keys for signing commits and encrypting files.'],
+ ['gRPC','gRPC Remote Procedure Calls','Fast binary API style made by Google.'],
+ ['HMAC','Hash-based Message Authentication Code','A signature made with a shared secret; proves who sent a webhook.'],
+ ['HSTS','HTTP Strict Transport Security','A header telling browsers to always use HTTPS for your site.'],
+ ['HTML','HyperText Markup Language','The structure of a web page.'],
+ ['HTTP','HyperText Transfer Protocol','How browsers and servers talk.'],
+ ['HTTPS','HTTP Secure','HTTP encrypted with TLS.'],
+ ['INP','Interaction to Next Paint','How quickly a page reacts to a click or tap.'],
+ ['IP','Internet Protocol (address)','The numeric address of a computer on the internet.'],
+ ['IPv4','Internet Protocol version 4','Addresses like 203.0.113.10.'],
+ ['IPv6','Internet Protocol version 6','Longer addresses like 2001:db8::1.'],
+ ['ISR','Incremental Static Regeneration','Static pages that rebuild themselves in the background.'],
+ ['JS','JavaScript','The programming language of the browser.'],
+ ['JSON','JavaScript Object Notation','The text format APIs use for data.'],
+ ['JSX','JavaScript XML','HTML-like code written inside React components.'],
+ ['JWT','JSON Web Token','A signed token proving who the user is.'],
+ ['K8s','Kubernetes','8 letters between the K and the s. Runs containers across many machines.'],
+ ['LCP','Largest Contentful Paint','When the main content of a page appears.'],
+ ['LTS','Long-Term Support','A version that gets fixes for years. Pick it for servers.'],
+ ['MVP','Minimum Viable Product','The smallest version that tests the idea with real users.'],
+ ['MX','Mail Exchange record','A DNS record saying where email is delivered.'],
+ ['NS','Name Server record','Which company\'s DNS servers are in charge of a domain.'],
+ ['NoSQL','Not only SQL','Databases that use documents or key-value pairs instead of tables.'],
+ ['OAuth','Open Authorization','"Log in with Google": a user grants an app limited access.'],
+ ['ORM','Object-Relational Mapping','A library that lets code use the database without writing SQL.'],
+ ['OS','Operating System','Windows, macOS, Linux.'],
+ ['PaaS','Platform as a Service','The host runs servers; you just push code. Vercel, Render.'],
+ ['PDF','Portable Document Format','A fixed-layout document file.'],
+ ['PHP','PHP: Hypertext Preprocessor','A server language used by WordPress and Laravel.'],
+ ['PR','Pull Request','A request to merge your branch after review.'],
+ ['PWA','Progressive Web App','A website that can be installed like an app.'],
+ ['QA','Quality Assurance','Testing that the work is correct before release.'],
+ ['RAM','Random Access Memory','Fast short-term memory of a computer.'],
+ ['RDS','Relational Database Service','AWS\'s managed SQL databases.'],
+ ['REST','Representational State Transfer','The common API style: nouns in URLs, actions as methods.'],
+ ['RPO','Recovery Point Objective','How much data you can afford to lose.'],
+ ['RTO','Recovery Time Objective','How long you can afford to be down.'],
+ ['S3','Simple Storage Service','AWS file storage in buckets.'],
+ ['SaaS','Software as a Service','Software you rent online, such as Stripe or Slack.'],
+ ['SEO','Search Engine Optimisation','Making pages easy for Google to find and rank.'],
+ ['SLA','Service Level Agreement','A promise of uptime or response time.'],
+ ['SMS','Short Message Service','Text messages to phones.'],
+ ['SPA','Single-Page Application','A site that loads once and redraws pages with JavaScript.'],
+ ['SPF','Sender Policy Framework','A DNS record listing who may send email for your domain.'],
+ ['SQL','Structured Query Language','The language for reading and changing database tables.'],
+ ['SQS','Simple Queue Service','AWS\'s message queue.'],
+ ['SSE','Server-Sent Events','A one-way live stream from server to browser.'],
+ ['SSG','Static Site Generation','HTML built once, at deploy time.'],
+ ['SSH','Secure Shell','An encrypted way to log in to another computer.'],
+ ['SSL','Secure Sockets Layer','The old name for TLS. People still say "SSL certificate".'],
+ ['SSO','Single Sign-On','One login that opens many apps, such as a company Google account.'],
+ ['SSR','Server-Side Rendering','The server builds the HTML for each request.'],
+ ['TCP','Transmission Control Protocol','Reliable delivery of data between computers.'],
+ ['TLS','Transport Layer Security','The encryption behind HTTPS.'],
+ ['TTL','Time To Live','How long something may be cached before it expires.'],
+ ['UI','User Interface','What people see and click.'],
+ ['URL','Uniform Resource Locator','A web address.'],
+ ['UX','User Experience','How easy and pleasant something is to use.'],
+ ['VM','Virtual Machine','A whole computer simulated inside another.'],
+ ['VPS','Virtual Private Server','A rented server you set up and manage yourself.'],
+ ['XSS','Cross-Site Scripting','An attacker\'s script running on your page.'],
+ ['YAML','YAML Ain\'t Markup Language','An indented config format used by CI files.']
+];
+const abbrIn=txt=>ABBR.filter(a=>new RegExp('(^|[^A-Za-z0-9])'+a[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'s?(?![A-Za-z0-9])').test(txt));
+const drawLegend=()=>{
+ const all=$('legendAll').checked,list=all?ABBR:abbrIn($(cur).textContent);
+ $('legendCount').textContent=list.length;
+ $('legendList').innerHTML=list.map(a=>`<div><b>${esc(a[0])}</b><i>${esc(a[1])}</i><small>${esc(a[2])}</small></div>`).join('')||'<p style="margin:0 0 8px">No abbreviations in this lesson.</p>';
+};
+$('legendAll').addEventListener('change',drawLegend);
+
+VS.push(
+ ["Networking","TCP vs UDP",["TCP","Opens a connection with a handshake, then delivers every byte in order and re-sends what is lost.","Web pages, APIs, databases, email, SSH: anything that must arrive complete.","Slower to start and a lost packet delays everything behind it."],["UDP","Sends packets with no connection and no re-send.","Live video, voice calls, games, DNS lookups, where a late packet is useless.","Data can be lost or arrive out of order, so your app must cope."],"Default: TCP. UDP only for real-time data, or when a protocol such as QUIC builds its own safety on top.","network"],
+ ["Networking","HTTP/1.1 vs HTTP/2",["HTTP/1.1","One request at a time per connection; browsers open several connections to go faster.","Old clients and tools, simple internal services.","Slow for pages with many files because requests wait in line."],["HTTP/2","Many requests share one connection, with compressed headers.","Almost every public website and API.","Still runs on TCP, so one lost packet can stall all streams. HTTP/3 fixes that."],"Default: let your host, Caddy, Nginx or Cloudflare serve HTTP/2 or 3. You rarely code for it.","network"],
+ ["Networking","Forward proxy vs reverse proxy",["Forward proxy","Sits in front of clients and sends their requests out to the internet.","Office filtering, hiding client addresses, caching for many users.","Does nothing for protecting or scaling your own servers."],["Reverse proxy","Sits in front of your servers and passes incoming requests to them.","HTTPS, caching, compression, and sharing ports 80 and 443 between apps (Nginx, Caddy, Cloudflare).","One more piece to configure, and it becomes a single point of failure if you run only one."],"Websites need a reverse proxy. A forward proxy is for controlling what users reach.","network"],
+ ["Networking","Layer 4 vs layer 7 load balancer",["Layer 4","Looks at IP and port only and forwards raw TCP or UDP.","Databases, game servers, non-HTTP traffic, maximum speed.","Cannot read URLs or cookies, so no routing by path."],["Layer 7","Reads the HTTP request, so it can route by URL, host or cookie and handle HTTPS.","Web apps and APIs, for example /api to one group and / to another.","Does more work per request, so slightly slower and costlier."],"Default for web apps: layer 7. Use layer 4 for non-HTTP traffic.","network"],
+ ["Networking","VPN vs SSH tunnel",["VPN","Joins your device to a whole private network through an encrypted tunnel.","Staff reaching many internal servers, or protecting traffic on public Wi-Fi.","More setup and a server to run; gives broad access if one device is stolen."],["SSH tunnel","Forwards one port through an SSH connection, for example a private database.","Quick, temporary access to a single service on a server you can already SSH into.","One tunnel per service; not meant for a whole team."],"One service, one person: SSH tunnel. Many people or many services: VPN.","network"],
+ ["Security","SSH key vs password",["SSH key","A key pair: the server holds the public key and your computer proves it owns the private key.","Every server. It is the standard way to log in.","You must guard the private key and keep a backup way in."],["Password","A secret you type, sent to the server to check.","Only for a first login before keys are set up, or a private test box.","Bots try thousands of guesses an hour, and a leaked password works anywhere."],"Default: ed25519 key with a passphrase, and turn passwords off after testing.","ssh"],
+ ["Security","SFTP vs FTP",["SFTP","File transfer over SSH, so everything is encrypted.","Uploading files to a server. Works with the same keys as SSH.","Needs an SSH account on the server."],["FTP","Old file transfer protocol that sends passwords and files as plain text.","Nothing new. Only legacy hosts that offer nothing else.","Anyone on the network can read your password and files."],"Always SFTP (or scp or rsync). Avoid plain FTP.","ssh"]
+);
+Object.assign(FACTS,{
+ "TCP vs UDP":[["Connection","Handshake first (SYN, SYN-ACK, ACK)","None, just send"],["Lost data","Re-sent automatically","Gone unless your app handles it"],["Order","Guaranteed","Not guaranteed"],["Speed","Slower start, more overhead","Fast, light"],["Typical use","HTTP, SSH, databases","Video calls, games, DNS","Real-time apps would rather skip a packet than wait for it."]],
+ "HTTP/1.1 vs HTTP/2":[["Requests per connection","One at a time","Many at once"],["Headers","Plain text, repeated each time","Compressed"],["Transport","TCP","TCP with TLS (HTTP/3 uses QUIC over UDP)"],["Effort for you","None","None, your host turns it on","Browsers pick the best version on their own."]],
+ "Forward proxy vs reverse proxy":[["Stands in front of","Clients","Servers"],["Who sets it up","The user or company network","The site owner"],["Main jobs","Filtering, anonymity, caching","HTTPS, load balancing, caching, hiding servers"],["Examples","Office web filter","Nginx, Caddy, Cloudflare"]],
+ "Layer 4 vs layer 7 load balancer":[["Sees","IP and port","Full HTTP request"],["Routes by","Address only","URL, host, headers, cookies"],["HTTPS handling","Passes it through","Can end HTTPS itself"],["Speed","Fastest","A little slower"],["Best for","Databases, games","Websites and APIs"]],
+ "VPN vs SSH tunnel":[["Covers","Whole network","One port"],["Setup","Server plus client software","One command"],["Good for","Teams, remote offices","Quick private DB access"],["Risk","Broad access if a device leaks","Small, but manual","An SSH tunnel is a tiny VPN for one service."]],
+ "SSH key vs password":[["Guessable","No, huge random number","Yes, bots try constantly"],["Secret travels the network","Never","Yes, sent to the server"],["Setup","Make a key pair once","Nothing"],["If stolen","Passphrase still protects it","Attacker is in"]],
+ "SFTP vs FTP":[["Encrypted","Yes, inside SSH","No, plain text"],["Port","22","21"],["Login","SSH keys or password","Password only, in the clear"],["Today","Standard","Legacy, avoid","Passwords sent in the clear are free for anyone on the path to read."]]
+});
+QZ.push(
+ ["network","A request fails with ECONNREFUSED. What does it most likely mean?",["A firewall silently dropped the packets","The computer answered but nothing is listening on that port","The domain name does not exist","The TLS certificate expired"],1,"REFUSED means the machine replied and said no listener. A silent drop gives ETIMEDOUT, a bad name gives ENOTFOUND."],
+ ["network","Why can Stripe not send a webhook to localhost:3000 on your laptop?",["Webhooks only work over UDP","Your laptop is behind NAT and has no public address for incoming traffic","Port 3000 is reserved","localhost needs HTTPS"],1,"NAT drops unsolicited incoming connections. Use ngrok or Cloudflare Tunnel to get a public URL that forwards to your machine."],
+ ["network","Which should you choose for a live voice call where a late packet is useless?",["TCP","UDP","FTP","SMTP"],1,"UDP skips re-sends, so audio keeps flowing. TCP would pause to recover old data."],
+ ["network","What does binding a server to 0.0.0.0 mean?",["It accepts connections on all network interfaces","It only accepts connections from the same computer","It disables the firewall","It uses IPv6"],0,"0.0.0.0 means listen on every address. 127.0.0.1 would allow only local connections. Combine 0.0.0.0 with a firewall."],
+ ["ssh","During SSH key login, what is sent over the network to prove who you are?",["Your private key","Your password hashed","A signature made with your private key","The public key only"],2,"The server sends a challenge and your computer signs it. The private key never leaves your machine."],
+ ["ssh","Before setting PasswordAuthentication no, what must you do first?",["Reboot the server","Test key login from a second terminal while the first stays open","Delete authorized_keys","Open port 21"],1,"If the key does not work and passwords are off, you are locked out. Keep a working session open until a fresh login succeeds."],
+ ["ssh","Which file mode is right for a private SSH key?",["777","755","644","600"],3,"600 means only the owner can read and write. SSH refuses keys that other users can read."],
+ ["ssh","You see REMOTE HOST IDENTIFICATION HAS CHANGED, and you did not rebuild the server. What should you do?",["Delete known_hosts and connect anyway","Stop and investigate, it may be an interception","Switch to password login","Use scp instead"],1,"A changed fingerprint means the server is different from last time. If you did not change it, someone may be in the middle."]
+);
+ABBR.push(
+ ["UDP","User Datagram Protocol","Fast sending with no connection and no re-send. Used for video, voice, games."],
+ ["NAT","Network Address Translation","The router lets many private devices share one public IP, and drops unsolicited incoming traffic."],
+ ["VPN","Virtual Private Network","An encrypted tunnel that joins your device to a private network."],
+ ["QUIC","Quick UDP Internet Connections","The UDP-based transport under HTTP/3. Fast connects, no head-of-line blocking."],
+ ["SFTP","SSH File Transfer Protocol","Encrypted file transfer over SSH."],
+ ["FTP","File Transfer Protocol","Old file transfer that sends passwords in plain text. Avoid it."],
+ ["LAN","Local Area Network","The private network at home or in an office."],
+ ["ICMP","Internet Control Message Protocol","The messages behind ping and traceroute."],
+ ["SYN","Synchronize","The first TCP handshake message: I want to talk."],
+ ["ACK","Acknowledgement","A TCP message meaning: I received it."],
+ ["MAC","Media Access Control (address)","A hardware address of a network card, used on the local link."],
+ ["SMTP","Simple Mail Transfer Protocol","How email is sent between servers."],
+ ["ufw","Uncomplicated Firewall","A simple firewall tool on Ubuntu."],
+ ["scp","Secure Copy","Copies a file over SSH."],
+ ["sudo","Superuser Do","Run one command with admin rights."]
+);
+VS.push(
+["Security","Hashing vs encryption",["Hashing","A one-way fingerprint of data. You cannot get the original back.","Storing passwords, checking files were not changed, finding duplicates.","Cannot recover the data. Fast hashes like SHA-256 are wrong for passwords."],["Encryption","Scrambles data with a key. The key holder can unscramble it.","Data you must read again later: files, backups, private fields, web traffic.","Whoever gets the key gets the data, so key storage becomes the hard part."],"Passwords: slow salted hash (argon2 or bcrypt). Data you need to read back: encryption (AES).","crypto"],
+["Security","Encoding vs encryption",["Encoding","Changes the format so data fits somewhere. Anyone can reverse it.","Putting bytes in JSON or a URL: Base64, URL encoding.","Gives no secrecy at all. Base64 is not protection."],["Encryption","Hides data behind a secret key.","Anything private: tokens at rest, files, messages.","Needs key management, and slower than plain encoding."],"Encode to make data fit. Encrypt to make data secret. Never mix them up.","crypto"],
+["Security","Symmetric vs asymmetric encryption",["Symmetric (AES)","One shared key locks and unlocks. Very fast.","Encrypting the actual data: disks, databases, web traffic.","Both sides need the same key, and sharing it safely is hard."],["Asymmetric (RSA, Ed25519)","A public key and a private key. What one does, the other undoes.","Sharing keys, proving identity, signing, certificates.","Slow and limited in size, so not for bulk data."],"Use both, like TLS does: asymmetric to agree on a key, symmetric to carry the data.","crypto"],
+["Security","HS256 vs RS256 JWT signing",["HS256","Signed with one shared secret (HMAC).","One app signs and checks its own tokens.","Every service that checks tokens can also forge them."],["RS256","Signed with a private key, checked with a public key.","Many services or outside parties check tokens made by one login service.","More setup: key pairs, public key publishing (JWKS), rotation."],"HS256 for a single app. RS256 or similar when other services only need to verify.","crypto"],
+["Security","OAuth 2 vs OpenID Connect",["OAuth 2","Lets an app get a limited token to call an API for a user.","Reading a user's calendar or repos from another service.","Does not say who the user is in a standard way."],["OpenID Connect","Adds an ID token and user info on top of OAuth 2.","Login: Log in with Google, Microsoft or your company.","Still needs OAuth for API access, plus ID token checks."],"Login: OIDC. Calling APIs for a user: OAuth 2. Most apps use both together.","identity"],
+["Security","OIDC vs SAML",["OIDC","Login with JSON and JWT over plain HTTP.","New apps, SPAs and mobile apps.","Some big companies still only support SAML."],["SAML","Login with signed XML documents, mostly in enterprises.","A business customer demands it, or the IdP only speaks SAML.","XML signing is fiddly, bugs are common, not mobile friendly."],"OIDC by default. Add SAML when enterprise customers ask for it.","identity"],
+["Security","Password vs passkey",["Password","A secret you remember and type. The site stores a hash.","Fallback and old systems.","Can be guessed, reused, leaked or phished."],["Passkey","A key pair on your device, unlocked by fingerprint, face or PIN.","Any site that supports WebAuthn.","Needs device support and a recovery plan if the device is lost."],"Offer passkeys first, keep passwords as fallback with MFA.","identity"],
+["Security","Authenticator app vs SMS codes",["Authenticator app (TOTP)","Shows a 6-digit code made on your phone, changing every 30 seconds.","Standard MFA for most apps.","A fake site can still trick you into typing the code."],["SMS codes","A code arrives by text message.","Users with no smartphone app, or as a last fallback.","SIM swaps and text interception make it the weakest MFA."],"Authenticator app over SMS. Hardware key or passkey is stronger still.","identity"]
+);
+Object.assign(FACTS,{
+"Hashing vs encryption":[
+["Reversible?","No. One-way.","Yes, with the key.","This is why hashes suit passwords: even you cannot read them."],
+["Needs a key?","No. Passwords need a salt.","Yes.",""],
+["Output size","Always the same length.","About the same as the input.",""],
+["Typical tools","SHA-256, bcrypt, argon2.","AES-256, ChaCha20.",""]],
+"Encoding vs encryption":[
+["Secret?","No. Anyone can decode.","Yes, only key holders can read.","Base64 looks scrambled but a single command reverses it."],
+["Needs a key?","No.","Yes.",""],
+["Purpose","Format and compatibility.","Confidentiality.",""],
+["Examples","Base64, URL encoding.","AES, RSA.",""]],
+"Symmetric vs asymmetric encryption":[
+["Keys","One shared key.","Public key plus private key.",""],
+["Speed","Very fast.","Hundreds of times slower.","That is why TLS only uses asymmetric crypto at the start."],
+["Typical job","Encrypt the data.","Share keys, sign, prove identity.",""],
+["Main problem","Sharing the key safely.","Slow, size limits.",""]],
+"HS256 vs RS256 JWT signing":[
+["Key type","One shared secret.","Private key signs, public key verifies.",""],
+["Who can forge tokens?","Anyone holding the secret.","Only the holder of the private key.","With RS256, an API can check tokens without being able to create them."],
+["Key sharing","Secret copied to every verifier.","Public key can be published (JWKS).",""],
+["Best fit","One app, one backend.","Login service plus many APIs.",""]],
+"OAuth 2 vs OpenID Connect":[
+["Answers","May this app call this API?","Who just logged in?","OAuth alone says nothing standard about identity."],
+["Main token","Access token.","ID token (a signed JWT).",""],
+["Concern","Authorization.","Authentication.",""],
+["Scope used","Custom, like calendar.read.","openid, email, profile.",""]],
+"OIDC vs SAML":[
+["Format","JSON and JWT.","XML.",""],
+["Age","2014.","2005.","Older does not mean bad: SAML is deeply embedded in big companies."],
+["Mobile and SPA","Works well.","Awkward.",""],
+["Effort to build","Low.","High.",""]],
+"Password vs passkey":[
+["What is stored","A hash on the server.","Only a public key on the server.","A breach of the server leaks nothing an attacker can log in with."],
+["Phishing","Can be typed into a fake site.","Browser ties the key to the real domain.",""],
+["Reuse","Often reused across sites.","Unique per site.",""],
+["User effort","Remember and type.","Fingerprint, face or PIN.",""]],
+"Authenticator app vs SMS codes":[
+["Code travels by","Nothing: made on your phone.","Phone network.","Texts can be intercepted or moved to another SIM."],
+["Needs signal?","No.","Yes.",""],
+["SIM swap risk","None.","High.",""],
+["Setup","Scan a QR code once.","Just a phone number.",""]]
+});
+QZ.push(
+["crypto","A developer stores user passwords with SHA-256 and no salt. What is the main problem?",["SHA-256 is too slow","It is fast and unsalted, so rainbow tables and GPU guessing crack it","SHA-256 output is too short","Hashes cannot be stored in a database"],1,"Fast hashes let attackers guess billions of passwords a second, and no salt means precomputed tables work. Use argon2 or bcrypt."],
+["crypto","Which one gives real secrecy?",["Base64","URL encoding","AES encryption with a protected key","SHA-256"],2,"Base64 and URL encoding have no key. SHA-256 is one-way and cannot be read back. AES with a protected key keeps data secret."],
+["crypto","In an HTTPS handshake, what is the asymmetric part used for?",["Encrypting every page","Agreeing on a shared key and proving the server's identity","Compressing data","Storing cookies"],1,"Asymmetric crypto is slow. TLS uses it to agree on a secret and check the certificate, then switches to fast symmetric AES for the data."],
+["crypto","You need a password reset token. Which is correct?",["Math.random().toString(36)","The user id plus the date","crypto.randomUUID() or secrets.token_urlsafe(32)","A SHA-256 hash of the email"],2,"Tokens must be unguessable. Math.random is predictable, and ids or hashes of known data can be guessed. Use the secure random generator."],
+["identity","Why was the Implicit flow deprecated?",["It was too slow","Tokens came back in the URL and could leak, and PKCE does the job safely","It needs a client secret","It only works on mobile"],1,"Putting tokens in the redirect URL exposed them in history, logs and referrers. Authorization Code with PKCE replaced it."],
+["identity","What does the state parameter protect against?",["Expired tokens","Forged callbacks that start a login the user never asked for","Weak passwords","Slow networks"],1,"You save a random state before redirecting and check it matches on return. A mismatch means the callback was not started by your app."],
+["identity","Your app needs to know who logged in. What should you validate and use?",["The access token","The refresh token","The ID token: signature, iss, aud, exp and nonce","The authorization code"],2,"The ID token is made for identity. Check its signature and iss, aud, exp and nonce. An access token is for APIs, not proof of who someone is."],
+["identity","Which MFA method is phishing-proof?",["SMS code","TOTP code from an app","Passkey (WebAuthn)","Security question"],2,"Passkeys are bound to the real domain, so a fake site gets nothing to steal. Codes typed by the user can be relayed by a phishing page."]
+);
+ABBR.push(
+["PKCE","Proof Key for Code Exchange","An extra secret in the OAuth login flow so a stolen code is useless."],
+["SAML","Security Assertion Markup Language","An older XML-based way for companies to do single sign-on."],
+["OIDC","OpenID Connect","A login layer on top of OAuth 2 that tells your app who the user is."],
+["TOTP","Time-based One-Time Password","The 6-digit code in an authenticator app that changes every 30 seconds."],
+["MFA","Multi-Factor Authentication","Logging in with two or more proofs, such as a password plus a code."],
+["OTP","One-Time Password","A code that works only once."],
+["AES","Advanced Encryption Standard","The fast, standard way to encrypt data with one shared key."],
+["RSA","Rivest-Shamir-Adleman","A public-key method used for signing and sharing keys."],
+["SHA","Secure Hash Algorithm","A family of hash functions. SHA-256 makes a 256-bit fingerprint."],
+["ECDHE","Elliptic Curve Diffie-Hellman Ephemeral","A key exchange where both sides reach one shared secret using temporary keys."],
+["CA","Certificate Authority","A trusted company that signs website certificates."],
+["IdP","Identity Provider","The service that logs users in for many apps, like Okta or Entra ID."],
+["JWKS","JSON Web Key Set","A web address that lists the public keys used to check a provider's tokens."],
+["HS256","HMAC with SHA-256","A JWT signing method using one shared secret."],
+["RS256","RSA signature with SHA-256","A JWT signing method using a private and a public key."],
+["WebAuthn","Web Authentication","The browser standard behind passkeys and hardware security keys."],
+["FIDO2","Fast Identity Online 2","The standard for passkeys and hardware keys that cannot be phished."],
+["KMS","Key Management Service","A cloud service that holds encryption keys and uses them for you."],
+["UUID","Universally Unique Identifier","A long random id that is practically never repeated."],
+["MD5","Message-Digest 5","An old, broken hash. Do not use it for anything security related."],
+["PIN","Personal Identification Number","A short secret code used to unlock a device."],
+["SIM","Subscriber Identity Module","The card that ties a phone to a number. A SIM swap steals that number."]
+);
+VS.push(
+["Product","Transactional vs marketing email",["Transactional","One-to-one mail triggered by a user action: receipt, password reset, shipping notice.","Anything the user expects right after doing something in your app.","Not the place for promotions; adding them can break rules and hurt trust."],["Marketing","One-to-many mail: newsletters, sales, product news, sent with consent.","Announcements and campaigns to people who opted in.","Gets more spam complaints and needs unsubscribe links, so it can damage the reputation your resets depend on."],"Keep them on separate streams or sub-domains: Postmark or Resend for transactional, Brevo, Mailchimp or Klaviyo for marketing.","email"],
+["Product","SMTP vs email API",["SMTP","The classic mail protocol. Your app logs in to the provider's mail server and hands over a message.","Existing software that only supports SMTP, such as WordPress plugins or old frameworks.","Slower, harder to read errors, no rich data back, and many hosts block outgoing mail ports."],["Email API","One HTTPS request with JSON to the provider, which replies with a message id and clear errors.","New code: easier retries, templates, tags and webhooks for bounces.","Ties your code to one provider's library, so switching takes a small rewrite."],"Use the provider's API in new code; use SMTP only when a tool leaves no choice.","email"],
+["Product","Hosted checkout vs embedded card fields",["Hosted checkout","Customer pays on a page run by the provider (Stripe Checkout, eSewa, Khalti).","Almost every new shop or SaaS: fastest, safest, keeps you out of most PCI DSS work.","Less control over the look, and the customer briefly leaves your site."],["Embedded card fields","Provider-made inputs (Stripe Elements) sit inside your own page.","You need a fully branded flow or custom steps in one page.","More code to build and test; you still handle 3DS, errors and PCI self-checks."],"Start with hosted checkout. Move to embedded fields only when design needs it.","payments"],
+["Product","One-time payment vs subscription",["One-time payment","Customer pays once for an item or service.","Physical goods, tickets, courses, single purchases.","No steady income, and you must win every new sale."],["Subscription","Customer is charged again every month or year until they cancel.","Software, memberships and anything used continuously.","Adds renewals, failed cards, dunning, proration, cancel flows and tax questions."],"One-time unless the value is ongoing. Use Stripe Billing for subscriptions; do not build billing yourself.","payments"]
+);
+Object.assign(FACTS,{
+"Transactional vs marketing email":[
+["Trigger","A user action in your app","You decide to send a campaign"],
+["Consent","Implied by the action","Explicit opt-in required","Laws and the Gmail and Yahoo rules expect proof of consent for marketing."],
+["Unsubscribe","Not needed for the core message","Required, one click","Marketing without it gets reported as spam, which hurts delivery."],
+["Speed","Seconds; a slow reset email loses the user","Scheduled or batched"],
+["Risk if misused","Missing mail blocks logins and sales","Spam complaints and a blocked domain","Mixing both on one domain lets marketing complaints drag receipts into spam."]
+],
+"SMTP vs email API":[
+["Connection","Open a mail session on port 587","One HTTPS POST"],
+["Errors","Cryptic codes like 550","Clear JSON error messages"],
+["Extras","Little beyond the message","Templates, tags, tracking, webhooks","Webhooks tell you about bounces and complaints, so you can clean your list."],
+["Best for","Legacy tools","New apps"]
+],
+"Hosted checkout vs embedded card fields":[
+["Card number touches","Only the provider's page","Provider's fields inside your page","Both keep raw numbers off your server; hosted needs less proof."],
+["PCI DSS effort","Smallest self-check","Still small, but more rules apply"],
+["Build time","About an hour","Days"],
+["Look and feel","Limited branding","Fully yours"],
+["3-D Secure","Shown for you","You wire it in","Banks may demand a code; embedded flows must show that step."]
+],
+"One-time payment vs subscription":[
+["Charges","One","Repeating until cancelled"],
+["Webhooks to handle","Payment completed","Paid, failed, cancelled, updated","Each renewal outcome should change what the user can access."],
+["Failure handling","Customer retries","Dunning emails and retries over days","Without dunning, many paying users silently lapse."],
+["Tax and legal","Per sale","Per renewal plus cancellation rules","VAT or GST can change as the customer moves."]
+]
+});
+QZ.push(
+["email","Your password-reset emails land in spam right after a newsletter went out. What is the most likely cause?",["Passwords are too long","Marketing and transactional mail share one domain and reputation","MX records are missing","The reset link is too short"],1,"Spam complaints from the newsletter damaged the shared sender reputation. Keep marketing and transactional mail on separate streams or sub-domains."],
+["email","Which DMARC policy should you start with on a domain that already sends mail?",["p=reject","p=quarantine","p=none","No DMARC record"],2,"p=none only monitors and sends you reports. You find every legitimate sender first, then move to quarantine and finally reject."],
+["email","Why send reset emails from a background queue, not inside the web request?",["Email is not allowed in web requests","The page stays fast and a provider outage can be retried without losing mail","Queues make links expire sooner","It removes the need for DKIM"],1,"A queue plus retries means a slow or failing provider never hangs the user's page and no email is lost."],
+["payments","A customer returns to your success URL after paying. What should you do?",["Mark the order paid immediately","Wait for the verified webhook before marking paid","Ask the browser to send the amount","Email the card number to support"],1,"The success URL can be visited by anyone or skipped by the customer. Only a signature-verified webhook (or server-side lookup) proves payment."],
+["payments","How should you store 19.99 USD?",["19.99 as a float","The text 19.99","1999 as an integer with the currency usd","2000 rounded up"],2,"Integers in minor units avoid float errors. Always store the currency next to the amount."],
+["payments","Stripe sends the same checkout.session.completed webhook twice. What protects you?",["Idempotent handling: ignore it if the order is already paid","Deleting the webhook secret","Making the success URL longer","Using the publishable key"],0,"Webhooks are delivered at least once. Checking the current order state first keeps a repeat from shipping twice."],
+["payments","Which key may be placed in frontend JavaScript?",["The secret key sk_live_...","The webhook signing secret","The publishable key pk_...","The database password"],2,"Publishable keys are designed to be public and can only start flows. Secret and signing keys must stay on the server."]
+);
+ABBR.push(
+["SMTP","Simple Mail Transfer Protocol","The standard way mail servers hand email to each other."],
+["IMAP","Internet Message Access Protocol","How a mail app reads and syncs your inbox from a server."],
+["TXT","Text record","A DNS record holding plain text, used for SPF, DKIM and DMARC."],
+["APNs","Apple Push Notification service","Apple's system that delivers push messages to iPhones."],
+["FCM","Firebase Cloud Messaging","Google's system that delivers push messages to Android and web."],
+["PCI DSS","Payment Card Industry Data Security Standard","Security rules for anyone who handles card data."],
+["3DS","3-D Secure","Extra step where the bank asks you to confirm a card payment, often with a code."],
+["SCA","Strong Customer Authentication","European rule requiring two proofs for many online payments."],
+["CVC","Card Verification Code","The 3 or 4 digit security code on a card."],
+["VAT","Value Added Tax","A sales tax added at each step of a supply chain."],
+["GST","Goods and Services Tax","A sales tax used in places like India, Australia and Canada."]
+);
+VS.push(
+["Testing","Manual vs automated testing",["Manual","A person uses the app and checks it by eye, following a checklist or exploring freely.","New features, usability, look and feel, one-off checks and finding surprises.","Slow, boring to repeat, and people skip steps. Does not scale to every release."],["Automated","Code that runs the checks for you, on every change.","Things you check again and again: login, checkout, calculations, old bugs.","Costs time to write and maintain, and cannot judge whether something feels good."],"Use both: automate the repeated and critical checks, test new and visual things by hand.","testing"],
+["Testing","Mocks vs real services in tests",["Mock","A fake stand-in for a service, such as a fake payment API that always answers OK.","Unit tests, slow or paid services, and simulating failures like timeouts.","The mock can drift from the real service and your tests pass while production breaks."],["Real service","The real database or API, usually a test instance.","Integration and E2E tests where the connection itself is what you are checking.","Slower, can be flaky or cost money, and needs careful test data."],"Mock the outside world in unit tests. Use a real test database for integration tests.","testing"],
+["Testing","Load test vs stress test",["Load test","Simulates the expected number of users to see if speed stays acceptable.","Before a launch or sale, to confirm you handle normal and busy days.","Passing does not tell you what happens above the expected peak."],["Stress test","Pushes past the limit until something breaks, to learn the breaking point and how it fails.","Planning capacity, and checking the system recovers instead of corrupting data.","Needs a safe test environment, since it can take things down."],"Load test for expected traffic. Stress test once, to learn your limits.","testing"],
+["Data","Soft delete vs hard delete",["Soft delete","Mark the row as deleted (a deleted_at column) and hide it, but keep it.","Undo, audit trails, orders and invoices that must stay for accounting.","Data is still there, so it is not really gone for a privacy erasure request. Queries must always filter it out."],["Hard delete","Remove the row for good.","A user asks for erasure, or data has passed its retention period.","No undo. Related rows must be handled, and backups still hold old copies until they expire."],"Soft delete for business records and undo. Hard delete (or anonymise) personal data when the law or user requires it.","privacy"],
+["Data","Opt-in vs opt-out consent",["Opt-in","Nothing happens until the user actively agrees, for example by ticking an empty box.","Required in the EU for analytics, marketing cookies and marketing email.","Fewer people sign up, so your numbers are smaller but honest."],["Opt-out","Enabled by default; the user must act to turn it off.","Only where the law allows it, such as some US rules for sale of data.","In the EU, pre-ticked boxes do not count as consent and can bring fines."],"Opt-in for EU users and as a safe default everywhere.","privacy"],
+["Data","Auto-increment ID vs UUID",["Auto-increment ID","The database counts up: 1, 2, 3.","Simple apps, internal tables, easy to read and fast to index.","Guessable: /orders/6 invites trying /orders/7. Reveals how many records you have and is awkward when merging databases."],["UUID","A long random id like 3f2b8c1e-....","Public ids in URLs, data created on several servers or offline, merging systems.","Bigger, harder to read, and random ones can slow some indexes. Still does not replace checking permissions."],"Auto-increment inside, UUID for ids exposed to users. Always check ownership either way.","db"],
+["Data","Optimistic vs pessimistic locking",["Optimistic","Do not lock. On save, check a version number; if someone else changed the row, reject and retry.","Conflicts are rare, such as editing a profile or a document.","If conflicts are common, users keep seeing failed saves and retries."],["Pessimistic","Lock the row when reading, so nobody else can change it until you finish.","Conflicts are likely and costly, such as the last seat or last item in stock.","Others wait, locks held too long cause slowdowns, and two locks can deadlock."],"Optimistic by default. Pessimistic for scarce items like tickets and stock.","db"],
+["Infrastructure","Edge functions vs regional functions",["Edge function","Code that runs in many cities close to the user.","Redirects, auth checks, A/B tests, personalisation and fast responses worldwide.","Limited runtime, less access to Node features, and the database may be far away, which cancels the speed gain."],["Regional function","Code that runs in one chosen region, usually near your database.","Heavy work, many database calls, full Node libraries.","Users far from that region wait longer for each request."],"Regional near the database by default. Edge for light work that needs no database.","hosting"]
+);
+Object.assign(FACTS,{
+"Manual vs automated testing":[["Speed of one run","Minutes to hours","Seconds to minutes"],["Cost over time","Grows with every release","High to write, low to repeat","Automation pays off when a check is repeated many times."],["Finds","Usability and surprises","Known regressions"],["Setup","None","Tools, code, upkeep"]],
+"Mocks vs real services in tests":[["Speed","Very fast","Slower"],["Realism","Only as true as your fake","Real behaviour"],["Cost","Free","Can cost money or need setup"],["Good for","Simulating errors","Checking real connections","A fake can drift from the real service, so keep a few real tests."]],
+"Load test vs stress test":[["Question","Do we cope with normal peak?","Where and how do we break?"],["Load level","Expected traffic","Beyond the limit"],["Result","Pass or fail on speed","Limit and failure behaviour"],["When","Before launches","Capacity planning"]],
+"Soft delete vs hard delete":[["Undo","Possible","Not possible"],["Privacy erasure","Not enough alone","Meets the request"],["Query effort","Must filter deleted rows","None"],["Storage","Grows forever","Frees space","Soft-deleted rows still hold personal data, so purge or anonymise them on a schedule."]],
+"Opt-in vs opt-out consent":[["Default","Off","On"],["EU rules","Required for tracking","Not valid for tracking"],["Sign-up numbers","Lower","Higher"],["Trust","High","Lower","Regulators treat silence as no consent."]],
+"Auto-increment ID vs UUID":[["Guessable","Yes","No"],["Size","Small","Larger (16 bytes)"],["Created where","Only the database","Anywhere, even offline"],["Readability","Easy","Hard","Hiding the id is not security; still check permissions on every request."]],
+"Optimistic vs pessimistic locking":[["Waiting","None","Others wait for the lock"],["Conflict handling","Reject and retry","Prevented up front"],["Best when","Conflicts are rare","Conflicts are common"],["Risk","Failed saves","Slowdowns and deadlocks"]],
+"Edge functions vs regional functions":[["Location","Many cities","One region"],["Latency to user","Lowest","Depends on distance"],["Latency to database","Often high","Low if same region"],["Runtime limits","Strict","Looser","Pick the place that is near whatever data the function needs."]]
+});
+QZ.push(
+["testing","In the testing pyramid, which kind of test should you have the most of?",["End-to-end tests","Unit tests","Manual tests","Load tests"],1,"Unit tests are fast, cheap and point to the exact failure, so they form the wide base. E2E tests are slow and fragile, so you keep few."],
+["testing","Why does Playwright advise getByRole and getByLabel over CSS selectors?",["They run faster","They match how users find things and survive layout changes","CSS selectors do not work in Playwright","They skip waiting"],1,"Labels and roles describe what the user sees, so a redesign does not break the test. They also nudge you toward an accessible page."],
+["testing","A typo on the home page the morning of a client launch. Which is right?",["High severity, high priority","Low severity, high priority","High severity, low priority","Low severity, low priority"],1,"Nothing is broken (low severity), but the owner will see it and it is easy to fix, so it is fixed first (high priority)."],
+["testing","A test fails one run in five with no code change. Best first step?",["Add sleep(5000) everywhere","Delete the test","Find the cause, for example fixed waits or shared data","Re-run until green"],2,"Flaky tests have a cause, often timing or shared data. Wait for conditions and isolate data. Retrying hides the problem."],
+["privacy","You are in Nepal and your shop sells to customers in Germany. Does GDPR apply?",["No, only to companies in the EU","Yes, because you serve people in the EU","Only if you have an EU office","Only for fines above 1 million"],1,"GDPR follows the user. Offering goods or services to people in the EU brings you under it, wherever you are based."],
+["privacy","Which cookie needs consent before it is set?",["Login session cookie","Shopping cart cookie","Analytics cookie","Remembering your cookie choice"],2,"Strictly necessary cookies do not need consent. Analytics and marketing cookies do, and must not load before the user agrees."],
+["privacy","Personal data leaks. What is the usual deadline to notify the regulator under GDPR?",["24 hours","72 hours","30 days","There is none"],1,"Within 72 hours of becoming aware, when the breach risks people's rights. Affected users are told if the risk is high."],
+["db","Why are UUIDs often used for ids shown in URLs?",["They are smaller than numbers","They are hard to guess, unlike 1, 2, 3","They remove the need for permission checks","They make queries faster"],1,"Sequential ids invite guessing /orders/7. UUIDs are not guessable, but you must still check ownership on the server."],
+["db","Two people may buy the last concert ticket at the same moment. Which locking fits best?",["Optimistic, because conflicts are rare","Pessimistic, because the conflict is likely and costly","No locking at all","Soft delete"],1,"For scarce items, lock the row first so only one buyer succeeds. Optimistic locking suits cases where clashes are rare."]
+);
+ABBR.push(
+["PII","Personally Identifiable Information","Any data that can point to a real person, such as name, email or phone."],
+["GDPR","General Data Protection Regulation","The EU privacy law. It applies to anyone serving people in the EU."],
+["DPA","Data Processing Agreement","A contract with a service that handles your users' data for you."],
+["CCPA","California Consumer Privacy Act","California law giving people rights over their data."],
+["CPRA","California Privacy Rights Act","The 2023 update that strengthened CCPA."],
+["HIPAA","Health Insurance Portability and Accountability Act","US rules for protecting patient health data."],
+["PCI DSS","Payment Card Industry Data Security Standard","Security rules for anyone handling card numbers."],
+["EAA","European Accessibility Act","EU law requiring many digital products and services to be accessible, from June 2025."],
+["ADA","Americans with Disabilities Act","US law; websites are expected to be usable by people with disabilities."],
+["EU","European Union","The group of European countries whose laws such as GDPR apply to their residents."],
+["UUID","Universally Unique Identifier","A long random id that is practically never repeated."],
+["OWASP","Open Worldwide Application Security Project","A nonprofit that publishes web security guides and tools such as ZAP."],
+["UAT","User Acceptance Testing","The client or users confirm the app does what they asked for."],
+["WCAG","Web Content Accessibility Guidelines","The standard checklist for accessible websites."]
+);
+{const m=new Map();ABBR.forEach(a=>{if(!m.has(a[0]))m.set(a[0],a)});ABBR.splice(0,ABBR.length,...[...m.values()].sort((a,b)=>a[0].localeCompare(b[0])))}
 /* ---------- render static data ---------- */
 $('codes').innerHTML=CODES.map(r=>`<div><b>${r[0]}</b>${esc(r[1])}</div>`).join('');
 $('cliTable').tBodies[0].innerHTML=CLI.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td></tr>`).join('');
@@ -1438,7 +2907,9 @@ const drawTerms=()=>{const f=$('termFilter').value.trim().toLowerCase();$('terms
 
 /* trade-off cards */
 const side=(s,c)=>`<div class="side" style="--c:${c}"><b>${esc(s[0])}</b><p>${esc(s[1])}</p><p><em>Pick it when:</em> ${esc(s[2])}</p><p><em>Why not:</em> ${esc(s[3])}</p></div>`;
-const vsCard=v=>`<div class="vs"><h4>${esc(v[1])} <span class="tag">${esc(v[0])}</span></h4><div class="ab">${side(v[2],'var(--blue)')}${side(v[3],'var(--red)')}</div><p class="def"><b>Usual choice:</b> ${esc(v[4])}</p></div>`;
+const factsTable=v=>{const F=FACTS[v[1]];if(!F)return '';
+ return `<div class="scroll"><table class="facts"><caption>Key facts</caption><thead><tr><th></th><th>${esc(v[2][0])}</th><th>${esc(v[3][0])}</th></tr></thead><tbody>${F.map(f=>`<tr class="${f[3]?'has-why':''}"><th scope="row">${esc(f[0])}</th><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>${f[3]?`<tr class="why"><td colspan="3">${esc(f[3])}</td></tr>`:''}`).join('')}</tbody></table></div>`};
+const vsCard=v=>`<div class="vs"><h4>${esc(v[1])} <span class="tag">${esc(v[0])}</span></h4><div class="ab">${side(v[2],'var(--blue)')}${side(v[3],'var(--red)')}</div>${factsTable(v)}<p class="def"><b>Usual choice:</b> ${esc(v[4])}</p></div>`;
 document.querySelectorAll('.choices').forEach(el=>{const list=VS.filter(v=>v[5]===el.dataset.l);if(list.length)el.innerHTML=`<h2>Choices in this topic</h2><p>Both sides of each decision, so you can say why you picked one and not the other.</p><div class="vsgrid">${list.map(vsCard).join('')}</div>`});
 const VS_TOPICS=['All',...new Set(VS.map(v=>v[0]))];
 let vsTopic='All';
@@ -1494,6 +2965,7 @@ const show=id=>{
  $('topTitle').textContent=LESSONS.find(l=>l.id===id).t;
  document.title=(id==='start'?'':LESSONS.find(l=>l.id===id).t+' · ')+'Web dev cheat code';
  drawMenu();drawFoot();
+ $('legend').open=false;$('legendAll').checked=false;drawLegend();
  document.body.classList.remove('menu');$('menuBtn').setAttribute('aria-expanded','false');
  if(id==='sim')draw();
  save();
